@@ -19,18 +19,23 @@ function put(k,v){return idb().then(function(d){return new Promise(function(res)
 function $(i){return document.getElementById(i)}
 function show(html){document.open();document.write(html);document.close()}
 async function dec(buf,key){var u=new Uint8Array(buf);var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(16,28)},key,u.slice(28));return new TextDecoder().decode(pt)}
-async function fetchEnc(){var r=await fetch("app.enc?"+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("net");return r.arrayBuffer()}
+async function fetchEnc(v){var r=await fetch("app.enc?v="+encodeURIComponent(v));if(!r.ok)throw new Error("net");return r.arrayBuffer()}
 async function start(){
-  var key=await get("key"),html=await get("html"),buf=null;
-  try{buf=await fetchEnc()}catch(e){}
-  if(key&&buf){try{var h=await dec(buf,key);put("html",h);return show(h)}catch(e){await put("key",null);await put("html",null);key=null;html=null}}
+  var key=await get("key"),html=await get("html"),sver=await get("ver"),rv=null,buf=null;
+  try{var r0=await fetch("ver.json?"+Date.now(),{cache:"no-store"});if(r0.ok)rv=(await r0.text()).trim()}catch(e){}
+  if(key&&html&&rv&&rv===sver)return show(html);
+  if(key&&rv){$("m").textContent="جاري تحميل التحديث...";
+    try{buf=await fetchEnc(rv);$("m").textContent="جاري فتح التطبيق...";var h=await dec(buf,key);await put("html",h);await put("ver",rv);return show(h)}catch(e){await put("key",null);await put("html",null);await put("ver",null);key=null;html=null}}
   if(key&&html)return show(html);
-  if(!buf){$("m").textContent="مفيش اتصال. افتح التطبيق مرة وانت على الإنترنت.";return}
+  if(!rv){$("m").textContent="مفيش اتصال. افتح التطبيق مرة وانت على الإنترنت.";return}
   $("m").textContent="اكتب كود الفتح (مرة واحدة بس على التليفون ده)";$("f").style.display="block";$("p").focus();
   $("f").onsubmit=async function(ev){ev.preventDefault();$("e").textContent="";var pw=$("p").value.trim().toLowerCase().replace(/[\s-]/g,"");if(!pw)return;
-    try{var u=new Uint8Array(buf);var km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+    try{$("m").textContent="جاري التحميل...";if(!buf)buf=await fetchEnc(rv);
+      $("m").textContent="جاري التحقق من الكود، ممكن ياخد ثواني أول مرة...";
+      var u=new Uint8Array(buf);var km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
       var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u.slice(0,16),iterations:600000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
-      var h=await dec(buf,k);await put("key",k);await put("html",h);show(h)}catch(e){$("e").textContent="الكود غلط. جرب تاني."}};
+      $("m").textContent="جاري فتح التطبيق...";
+      var h=await dec(buf,k);await put("key",k);await put("html",h);await put("ver",rv);show(h)}catch(e){$("m").textContent="اكتب كود الفتح (مرة واحدة بس على التليفون ده)";$("e").textContent="الكود غلط أو الشبكة فصلت. جرب تاني."}};
 }
 start();
 })();
