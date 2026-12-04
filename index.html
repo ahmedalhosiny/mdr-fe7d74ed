@@ -30,7 +30,7 @@ async function start(){
   $("m").textContent="اكتب كود الفتح (مرة واحدة بس على التليفون ده)";$("f").style.display="block";$("p").focus();
   $("f").onsubmit=async function(ev){ev.preventDefault();$("e").textContent="";var pw=$("p").value.trim().toLowerCase().replace(/[\s-]/g,"");if(!pw)return;
     try{var u=new Uint8Array(buf);var km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
-      var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u.slice(0,16),iterations:250000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+      var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u.slice(0,16),iterations:600000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
       var h=await dec(buf,k);await put("key",k);await put("html",h);show(h)}catch(e){$("e").textContent="الكود غلط. جرب تاني."}};
 }
 start();
