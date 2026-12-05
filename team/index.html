@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>عروض وطلبات مدار</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="عروض مدار"><meta name="theme-color" content="#ede9e2"><meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" sizes="180x180" href="icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>مدار - عروض وطلبات</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مدار عروض"><meta name="theme-color" content="#ede9e2"><meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" sizes="180x180" href="../icon.png"><link rel="icon" href="../icon.png">
 <style>body{margin:0;background:#ede9e2;color:#1f1d1a;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
 .c{background:#fbf9f5;border-radius:24px;padding:28px 22px;width:min(92vw,380px);box-shadow:0 1px 3px #0001;text-align:center}
 h1{font-size:22px;margin:0 0 6px}p{color:#6b655d;font-size:15px;margin:6px 0 14px}
 input{width:100%;box-sizing:border-box;font-size:20px;padding:12px;border:1px solid #ddd6ca;border-radius:12px;text-align:center;direction:ltr;letter-spacing:2px;background:#fff}
 button{margin-top:12px;width:100%;font-size:18px;padding:13px;border:0;border-radius:12px;background:#1f1d1a;color:#fbf9f5;font-family:inherit}
 #e{color:#8f2e2e;font-size:15px;min-height:20px;margin-top:10px}</style></head><body>
-<div class="c" id="c"><img src="icon.png" alt="شعار مدار" width="72" height="72" style="border-radius:16px;display:block;margin:0 auto 10px"><h1>شركة مدار للعدد والأدوات</h1><p id="m">جاري التحميل...</p>
+<div class="c" id="c"><img src="../icon.png" alt="شعار مدار" width="72" height="72" style="border-radius:16px;display:block;margin:0 auto 10px"><h1>مدار: عروض أسعار وطلبات شراء</h1><p id="m">جاري التحميل...</p>
 <form id="f" style="display:none"><input id="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="كود الفتح"><button type="submit">افتح</button></form><div id="e"></div></div>
 <script>
 (function(){
@@ -28,14 +28,14 @@ async function start(){
     try{buf=await fetchEnc(rv);$("m").textContent="جاري فتح التطبيق...";var h=await dec(buf,key);await put("html",h);await put("ver",rv);return show(h)}catch(e){await put("key",null);await put("html",null);await put("ver",null);key=null;html=null}}
   if(key&&html)return show(html);
   if(!rv){$("m").textContent="مفيش اتصال. افتح التطبيق مرة وانت على الإنترنت.";return}
-  $("m").textContent="اكتب كود الفتح (مرة واحدة بس على التليفون ده)";$("f").style.display="block";$("p").focus();
+  $("m").textContent="اكتب كود الفتح اللي اتبعتلك (مرة واحدة بس على الجهاز ده)";$("f").style.display="block";$("p").focus();
   $("f").onsubmit=async function(ev){ev.preventDefault();$("e").textContent="";var pw=$("p").value.trim().toLowerCase().replace(/[\s-]/g,"");if(!pw)return;
     try{$("m").textContent="جاري التحميل...";if(!buf)buf=await fetchEnc(rv);
       $("m").textContent="جاري التحقق من الكود، ممكن ياخد ثواني أول مرة...";
       var u=new Uint8Array(buf);var km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
       var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u.slice(0,16),iterations:600000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
       $("m").textContent="جاري فتح التطبيق...";
-      var h=await dec(buf,k);await put("key",k);await put("html",h);await put("ver",rv);show(h)}catch(e){$("m").textContent="اكتب كود الفتح (مرة واحدة بس على التليفون ده)";$("e").textContent="الكود غلط أو الشبكة فصلت. جرب تاني."}};
+      var h=await dec(buf,k);await put("key",k);await put("html",h);await put("ver",rv);show(h)}catch(e){$("m").textContent="اكتب كود الفتح اللي اتبعتلك (مرة واحدة بس على الجهاز ده)";$("e").textContent="الكود غلط أو الشبكة فصلت. جرب تاني."}};
 }
 start();
 })();
