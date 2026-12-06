@@ -1,9 +1,9 @@
 (function(){
 var LV=[{n:1,title:'The Verb To Be',ar:'أنا / أنت / هو / هي',month:2,color:'c1',sessions:[
 {t:'Capital Letter and Full Stop',ar:'الحرف الكبير والنقطة',goal:'يعرف إن الجملة تبدأ بحرف كبير وتنتهي بنقطة، ويعرّف بنفسه.',
- dlg:[['Hamza','Hello! My name is Hamza.'],['Omar','Hi, Hamza. My name is Omar.'],['Hamza','How old are you?'],['Omar','I am seven.'],['Hamza','I am seven too!']],
+ dlg:[['Hamza','Hello! My name is Hamza.'],['Omar','Hi, Hamza. My name is Omar.'],['Hamza','How old are you?'],['Omar','I am seven years old.'],['Hamza','I am seven too!']],
  pat:['My name is Hamza.'],pata:'الجملة تبدأ بحرف كبير (M) وتنتهي بنقطة (.) .',
- speak:[['What is your name?','My name is Hamza.'],['How old are you?','I am seven.'],['How are you?','I am fine, thank you.']],
+ speak:[['What is your name?','My name is Hamza.'],['How old are you?','I am seven years old.'],['How are you?','I am fine, thank you.']],
  game:'اصطياد الحرف الكبير: اكتب (أو اطبع) ٣ جمل بدون حرف كبير ونقطة، وحمزة يصلحها بالقلم. كل جملة بنجمة.',
  quiz:[['Which is correct?',['my name is Hamza','My name is Hamza.','my name is hamza.'],1],['Which is correct?',['I am seven','i am seven.','I am seven.'],2],['A sentence starts with a ___ letter.',['small','big','red'],1],['A sentence ends with a ___.',['full stop','star','heart'],0]],
  words:[['friend','صديق'],['name','اسم'],['old','عمر / كبير']]},
@@ -50,7 +50,7 @@ var LV=[{n:1,title:'The Verb To Be',ar:'أنا / أنت / هو / هي',month:2,c
  quiz:[['___ you happy?',['Is','Are','Am'],1],['___ he tall?',['Is','Are','Am'],0],['___ they friends?',['Is','Are','Am'],1],['___ it a dog?',['Are','Is','Am'],1]],
  words:[['hungry','جعان'],['yes','أيوه'],['no','لا'],['home','بيت']]}
 ],
-exam:{pass:14,total:20,A:[['Hello! How are you?','I am fine, thank you.'],['How old are you?','I am seven.'],['Is your mom kind?','Yes, she is kind.'],['Are you a boy or a girl?','I am a boy.'],['Are we friends?','Yes, we are friends.'],['Are you tired?','No, I am not tired. / Yes, I am tired.'],['Who is he? (point to dad)','He is my dad.']],
+exam:{pass:14,total:20,A:[['Hello! How are you?','I am fine, thank you.'],['How old are you?','I am seven years old.'],['Is your mom kind?','Yes, she is kind.'],['Are you a boy or a girl?','I am a boy.'],['Are we friends?','Yes, we are friends.'],['Are you tired?','No, I am not tired. / Yes, I am tired.'],['Who is he? (point to dad)','He is my dad.']],
  B:'احكي ٣ جمل عن نفسك (أو اكتبها): My name is... I am... I am not...',Bm:'My name is Hamza. I am seven. I am not tired.',
  C:'اقرأ بصوت عالي: "This is my dad. He is tall. This is my mom. She is kind. We are happy."'}}];
 window.LEVELS=LV;
