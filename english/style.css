@@ -97,3 +97,7 @@ a.ext{color:#0a6;font-weight:700}
 .sayw .ok{color:#2f8a46}.sayw .miss{color:#d22b2b;background:#ffe3e3;border-radius:8px;padding:0 6px;text-decoration:underline wavy #d22b2b}
 .saystars{font-size:34px;margin:4px 0}.sayhint{font-size:15px;opacity:.8;margin:4px 0}.sayst{font-size:13px;opacity:.65;text-align:center;margin-top:6px}
 .bigrow{display:flex;flex-direction:column;gap:10px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#2b2118;color:#fff;padding:10px 16px;border-radius:14px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.sq{min-width:44px!important;height:44px!important;font-size:20px!important}
+.lplay{border:0;background:#fff4e2;border-radius:99px;min-width:44px;height:44px;font-size:20px;cursor:pointer}

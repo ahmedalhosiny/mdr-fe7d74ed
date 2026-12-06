@@ -21,12 +21,9 @@ var player=null,curKey='';
 var listeners=[];
 function emit(k){curKey=k;listeners.forEach(function(f){f(k)})}
 function play(key,onErr){
- if(!player){player=new Audio();player.preload='auto';player.addEventListener('ended',function(){emit('')})}
- if(curKey===key&&!player.paused){player.pause();emit('');return}
- try{player.pause();player.src='a/'+key+'.mp3';player.muted=false;player.volume=1;emit(key);
-  var p=player.play();if(p&&p.catch)p.catch(function(){emit('');onErr&&onErr('ما اشتغل الصوت. تأكد أن الجوال مو على الصامت وارفع الصوت، ثم اضغط مرة ثانية.')})
- }catch(e){emit('');onErr&&onErr('تعذر تشغيل الصوت.')}}
-function stopAudio(){if(player){player.pause()}emit('');}
+ if(curKey===key){AUD.stop();emit('');return}
+ emit(key);AUD.play('a/'+key+'.mp3',{onend:function(){emit('')},onerr:function(){emit('');onErr&&onErr('ما اشتغل الصوت. تأكد أن الجوال مو على الصامت وارفع الصوت، ثم اضغط مرة ثانية.')}})}
+function stopAudio(){AUD.stop();emit('');}
 function bindPhrases(root){
  root.querySelectorAll('[data-k]').forEach(function(b){
   b.addEventListener('click',function(){var m=root.querySelector('#msg-'+b.dataset.id);if(m)m.textContent='';play(b.dataset.k,function(t){if(m)m.textContent=t})})});
@@ -77,14 +74,14 @@ function day(w,d){
  if(d===0)h+='<div class="card"><h3>🎯 هدف الأسبوع</h3><p>'+esc(wk.goal)+'</p></div>';
  h+='<div class="card steps"><h3>⏱ '+total+' دقايق</h3>'+di.plan.map(function(p){return '<div class="st"><span class="min">'+p[0]+'د</span><span>'+esc(p[1])+'</span></div>'}).join('')+'</div>';
  h+='<div class="card"><h3>🔊 اضغط الصورة أو الجملة وتسمعها</h3>'+di.focus.map(function(k){return phraseCard(wk,k)}).join('')+'</div>';
- if(di.dlg>=0&&wk.scripts[di.dlg]){var s=wk.scripts[di.dlg];h+='<div class="card"><h3>💬 حوار اليوم: '+esc(s.name)+'</h3>'+s.lines.map(function(l){return '<div class="line" data-w="'+l.who+'"><span class="who">'+(l.who==='You'?'أنت':'حمزة')+'</span><span class="en">'+esc(l.en)+'</span><span class="ar">'+esc(l.ar)+'</span></div>'}).join('')+'</div>'}
+ if(di.dlg>=0&&wk.scripts[di.dlg]){var s=wk.scripts[di.dlg];h+='<div class="card"><h3>💬 حوار اليوم: '+esc(s.name)+'</h3>'+s.lines.map(function(l){return '<div class="line" data-w="'+l.who+'"><span class="who">'+(l.who==='You'?'أنت':'حمزة')+'</span><span class="en">'+esc(l.en)+' <button class="lplay" data-say="'+esc(l.en)+'" aria-label="اسمع">🔊</button></span><span class="ar">'+esc(l.ar)+'</span></div>'}).join('')+'</div>'}
  if(qs>0)h+='<div id="quiz"></div>';
  if(d===4)h+='<div class="card"><h3>🏆 مراجعة نهاية الأسبوع</h3><ul class="l"><li>علّم كل جملة: قالها لوحده، بمساعدة، أو لسه.</li><li>٥ من ٦ لوحده: انتقل للأسبوع الجاي.</li><li>أقل: أعد الأسبوع، وبدون ضغط.</li></ul></div>';
  if(d>=4)h+='<div class="card"><h3>🎲 لعبة الأسبوع</h3><p>'+esc(wk.game)+'</p></div>';
  h+='<button class="btn'+(S.done[i]?' done':'')+'" id="fin">'+(S.done[i]?'✅ خلصنا هذا الدرس':'خلصنا درس اليوم ✅')+'</button>';
  var pw=i>0?i-1:-1,nx=i<23?i+1:-1;
  h+='<div class="pager" style="margin-top:12px">'+(pw>=0?'<a class="btn alt" href="#/day/'+Math.floor(pw/6)+'/'+(pw%6)+'">▶ السابق</a>':'<span></span>')+(nx>=0?'<a class="btn alt" href="#/day/'+Math.floor(nx/6)+'/'+(nx%6)+'">التالي ◀</a>':'<span></span>')+'</div></div>';
- app.innerHTML=h;bindPhrases(app);
+ app.innerHTML=h;bindPhrases(app);app.querySelectorAll('.lplay').forEach(function(b){b.onclick=function(){CALL.say(b.dataset.say,.8)}});
  if(qs>0)quiz($('#quiz'),wk,D.quizIds[d],di.t,i);
  $('#fin').onclick=function(){S.done[i]=1;S.days[today()]=1;save();this.className='btn done';this.textContent='✅ برافو حمزة! خلصنا الدرس';setTimeout(function(){location.hash='#/'},900)}}
 function buildQ(ph,ids,seed){return ids.map(function(ix,qi){var oth=[];ph.forEach(function(_,k){if(k!==ix)oth.push(k)});

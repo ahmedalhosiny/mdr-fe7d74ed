@@ -69,12 +69,14 @@ function tts(text,rate,done){
  if(!TTS){setTimeout(f,900);return}
  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=(voice&&voice.lang)||'en-US';if(voice)u.voice=voice;u.rate=rate||.7;u.pitch=1.1;u.onend=f;u.onerror=f;speechSynthesis.speak(u)}catch(e){f()}}
 function say(text,rate,done,mode){
- var id=(mode==='slow'?AV.s:AV.n)[text];
- if(!id)return tts(text,mode==='slow'?Math.min(rate||.6,.6):(rate||.72),done);
+ var slow=mode==='slow'||(rate&&rate<.7),idN=AV.n[text],idS=AV.s[text],u=null,r=1;
+ if(slow){if(idS)u=idS;else if(idN){u=idN;r=.75}}else{u=idN||idS}
  var fin=false,f=function(){if(fin)return;fin=true;done&&done()};
- try{var A=getAudio();A.onended=f;A.onerror=function(){if(!fin){fin=true;tts(text,rate,done)}};A.src='a/c/'+id+'.mp3';var p=A.play();setTimeout(function(){if(!fin&&A.paused&&A.currentTime===0){fin=true;tts(text,rate,done)}},4000);if(p&&p.catch)p.catch(function(){if(!fin){fin=true;tts(text,rate,done)}})}catch(e){tts(text,rate,done)}}
-function getAudio(){if(!cp)cp=new Audio();return cp}
-function unlockAudio(){try{var A=getAudio();A.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';var p=A.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+ var fb=function(){if(fin)return;if(!TTS){if(window.AUD)AUD.toast('الجملة دي لسه ما اتسجلتش بصوت');setTimeout(f,900);return}tts(text,slow?.6:(rate||.72),f)};
+ if(!u)return fb();
+ AUD.play('a/c/'+u+'.mp3',{rate:r,onend:f,onerr:fb})}
+function getAudio(){return AUD.el}
+function unlockAudio(){AUD.unlock()}
 function chain(items,done){var k=0;(function nx(){if(k>=items.length)return done&&done();var it=items[k++];say(it[0],it[1],function(){setTimeout(nx,350)},it[2])})()}
 function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=0;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
 function words(s){return String(s).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g,' ').split(/\s+/).filter(Boolean)}
@@ -90,7 +92,7 @@ function start(el,w,ci){unlockAudio();
  var call=CALLS[w][ci],turns=call.turns,wk=W[w],E_=E;
  var state={i:0,stars:0,res:[],mic:!!SR,sec:0,tm:null,rec:null,live:true,tries:0};
  function esc(s){return E.esc(s)}
- function stop(){state.live=false;clearInterval(state.tm);ring(false);try{speechSynthesis.cancel()}catch(e){}try{state.rec&&state.rec.abort()}catch(e){}}
+ function stop(){AUD.stop();state.live=false;clearInterval(state.tm);ring(false);try{speechSynthesis.cancel()}catch(e){}try{state.rec&&state.rec.abort()}catch(e){}}
  window.__callStop=stop;
  function incoming(){
   el.innerHTML='<div class="phone ring"><div class="av">🧑‍🏫</div><div class="nm">Mister Sam</div><div class="st">مكالمة واردة... 📞</div><div class="sm2">'+esc(call.t)+' · أسبوع '+wk.n+'</div>'+
