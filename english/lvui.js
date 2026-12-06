@@ -5,13 +5,15 @@ function esc(s){return E().esc(s)}
 function st(){var S=E().S;S.lv=S.lv||{};S.lvx=S.lvx||{};return S}
 function rec(n,i){var S=st(),k=n+'_'+i;S.lv[k]=S.lv[k]||{dl:0,sp:[0,0,0],gm:0,qz:[null,null,null,null],done:0,pts:0};return S.lv[k]}
 function pts(r){var p=r.dl+r.gm+r.sp.reduce(function(a,b){return a+b},0);r.qz.forEach(function(q){if(q&&q.first&&q.ok)p++});return p+(r.done?1:0)}
-function say(t,rate){if(window.CALL&&CALL.say)CALL.say(t,rate||.85)}
+function say(t,rate){if(window.CALL&&CALL.say)CALL.say(t,rate||.85,null,rate&&rate<.7?'slow':undefined)}
 function sp(t){return '<button class="sq" data-say="'+esc(t)+'" aria-label="🔊">🔊</button><button class="sq" data-say="'+esc(t)+'" data-r="0.6" aria-label="بطيء">🐢</button>'}
 function bindSay(root){root.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(e){e.stopPropagation();say(b.dataset.say,b.dataset.r?+b.dataset.r:.85)}})}
 function rerender(fn){var y=window.scrollY;fn();window.scrollTo(0,y)}
 function nextSession(n){for(var i=0;i<7;i++){var r=(st().lv[n+'_'+i]);if(!r||!r.done)return i}return 7}
-function homeCard(){var n=1,L=LV[0],i=nextSession(n);var x=st().lvx[n];
- return '<a class="card callrow '+L.color+'" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-top:12px" href="#/level/'+n+'"><span style="font-size:34px">'+(x&&x.pass?'🏅':'📘')+'</span><span style="flex:1"><b>الشهر ٢، المستوى '+n+': '+esc(L.title)+'</b><br><span class="sm">'+(i<7?'الدرس التالي: '+(i+1)+' · '+esc(L.sessions[i].t):'الامتحان الشهري')+'</span></span><span>◀</span></a>'}
+function curLevel(){for(var k=1;k<LV.length;k++){var x=st().lvx[k];if(!(x&&x.pass))return k}return LV.length}
+function lvCard(n){var L=LV[n-1],i=nextSession(n);var x=st().lvx[n];
+ return '<a class="card callrow '+L.color+'" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-top:12px" href="#/level/'+n+'"><span style="font-size:34px">'+(x&&x.pass?'🏅':'📘')+'</span><span style="flex:1"><b>الشهر '+L.month+'، المستوى '+n+': '+esc(L.title)+'</b><br><span class="sm">'+(i<7?'الدرس التالي: '+(i+1)+' · '+esc(L.sessions[i].t):'الامتحان الشهري')+'</span></span><span>◀</span></a>'}
+function homeCard(){var c=curLevel(),h=lvCard(c);if(c<LV.length)h+=lvCard(c+1);return h}
 function list(app,n){
  var L=LV[n-1],S=st(),x=S.lvx[n],h='<div class="hero '+L.color+'"><span class="ico">'+(x&&x.pass?'🏅':'📘')+'</span><div><div class="n">الشهر '+L.month+' · المستوى '+n+'</div><div class="t">'+esc(L.title)+'</div><div class="s">'+esc(L.ar)+'</div></div></div>';
  h+='<p class="sm" style="margin:0 4px 10px">٨ دروس: ٧ دروس وامتحان الشهر. كل درس ١٠ نقاط. درس واحد في اليوم، حوالي ١٠ إلى ١٥ دقيقة.</p><div class="'+L.color+'">';
