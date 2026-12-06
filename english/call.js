@@ -61,11 +61,19 @@ function pickVoice(){if(!TTS)return;var vs=speechSynthesis.getVoices()||[];var e
  var pref=['Samantha','Daniel','Google US English','Google UK English','Karen','Alex'];for(var i=0;i<pref.length;i++){for(var j=0;j<en.length;j++){if(en[j].name.indexOf(pref[i])>=0){voice=en[j];return}}}
  voice=en[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0]||null}
 if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(text,rate,done){
+var AV={n:{},s:{}},cp=null;
+try{var xr=new XMLHttpRequest();xr.open('GET','a/c/avail.json?'+Date.now(),false);xr.send();if(xr.status===200)AV=JSON.parse(xr.responseText)}catch(e){}
+function tts(text,rate,done){
  var fin=false,f=function(){if(fin)return;fin=true;clearTimeout(tm);done&&done()};
- var tm=setTimeout(f,Math.max(3500,text.length*140/(rate||.85)));
+ var tm=setTimeout(f,Math.max(4500,text.length*190/(rate||.7)));
  if(!TTS){setTimeout(f,900);return}
- try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=(voice&&voice.lang)||'en-US';if(voice)u.voice=voice;u.rate=rate||.85;u.pitch=1.05;u.onend=f;u.onerror=f;speechSynthesis.speak(u)}catch(e){f()}}
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=(voice&&voice.lang)||'en-US';if(voice)u.voice=voice;u.rate=rate||.7;u.pitch=1.1;u.onend=f;u.onerror=f;speechSynthesis.speak(u)}catch(e){f()}}
+function say(text,rate,done,mode){
+ var id=(mode==='slow'?AV.s:AV.n)[text];
+ if(!id)return tts(text,mode==='slow'?Math.min(rate||.6,.6):(rate||.72),done);
+ var fin=false,f=function(){if(fin)return;fin=true;done&&done()};
+ try{if(cp){cp.pause()}cp=new Audio('a/c/'+id+'.mp3');cp.onended=f;cp.onerror=function(){if(!fin){fin=true;tts(text,rate,done)}};var p=cp.play();if(p&&p.catch)p.catch(function(){if(!fin){fin=true;tts(text,rate,done)}})}catch(e){tts(text,rate,done)}}
+function chain(items,done){var k=0;(function nx(){if(k>=items.length)return done&&done();var it=items[k++];say(it[0],it[1],function(){setTimeout(nx,350)},it[2])})()}
 function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=0;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
 function words(s){return String(s).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g,' ').split(/\s+/).filter(Boolean)}
 function judge(turn,heard){
@@ -105,17 +113,17 @@ function start(el,w,ci){
   document.getElementById('end').onclick=function(){finish(true)};
   var nm=document.getElementById('nomic');if(nm)nm.onclick=function(){state.mic=false;try{state.rec&&state.rec.abort()}catch(e){}turn(true)};
   var sd=document.getElementById('said');if(sd)sd.onclick=function(){try{state.rec&&state.rec.abort()}catch(e){}pass(true)};
-  if(mode==='manual'){document.getElementById('rep').onclick=function(){say(t.ans,.8)};document.getElementById('ok').onclick=function(){pass(true)};document.getElementById('skip').onclick=function(){fail(true)}}}
+  if(mode==='manual'){document.getElementById('rep').onclick=function(){say(t.ans,.6,null,'slow')};document.getElementById('ok').onclick=function(){pass(true)};document.getElementById('skip').onclick=function(){fail(true)}}}
  function turn(noSay){
   if(!state.live)return;if(state.i>=turns.length)return finish(false);
   state.tries=0;var t=turns[state.i];
   render('sam');
-  say(t.say,.85,function(){if(!state.live)return;setTimeout(function(){state.mic?listen():manualMode()},350)})}
+  say(t.say,.72,function(){if(!state.live)return;setTimeout(function(){state.mic?listen():manualMode()},800)})}
  function manualMode(){render('manual')}
  function listen(){
   if(!state.live)return;var t=turns[state.i];render('listen');
   var r=new SR();state.rec=r;r.lang='en-US';r.interimResults=true;r.maxAlternatives=4;r.continuous=false;
-  var heard=[],got=false,idx=state.i,timer=setTimeout(function(){try{r.stop()}catch(e){}},8000);
+  var heard=[],got=false,idx=state.i,timer=setTimeout(function(){try{r.stop()}catch(e){}},11000);
   r.onresult=function(e){state.ab=0;heard=[];var last=e.results[e.results.length-1];for(var k=0;k<last.length;k++)heard.push(last[k].transcript);
    var hd=document.getElementById('heard');if(hd)hd.textContent='"'+heard[0]+'"'};
   r.onerror=function(e){clearTimeout(timer);if(idx!==state.i)return;got=true;
@@ -126,13 +134,13 @@ function start(el,w,ci){
  function pass(manual){
   var t=turns[state.i];state.stars++;state.res.push({s:t.ans,ok:1});
   var p=PRAISE[state.i%PRAISE.length];render('sam','<b>'+p+' ⭐</b>');
-  say(p,.9,function(){state.i++;setTimeout(turn,300)})}
+  setTimeout(function(){if(!state.live)return;say(p,.8,function(){state.i++;setTimeout(turn,900)})},900)}
  function fail(manual){
   var t=turns[state.i];state.tries++;
-  if(!manual&&state.tries<2&&state.mic){render('sam','قريب! اسمع وقلّدني 👂');say('Try again. Say: '+t.ans,.7,function(){setTimeout(listen,300)});return}
+  if(!manual&&state.tries<2&&state.mic){render('sam','قريب! اسمع وقلّدني 👂');setTimeout(function(){if(!state.live)return;chain([['Try again.',.72],[t.ans,.6,'slow']],function(){setTimeout(listen,700)})},800);return}
   state.res.push({s:t.ans,ok:0});
   render('sam','ولا يهمك! اسمعها: <b dir="ltr">'+esc(t.ans)+'</b>');
-  say('That is okay. Listen. '+t.ans,.7,function(){state.i++;setTimeout(turn,300)})}
+  setTimeout(function(){if(!state.live)return;chain([['That is okay. Listen.',.72],[t.ans,.6,'slow']],function(){state.i++;setTimeout(turn,900)})},800)}
  function finish(early){
   stop();var tot=turns.length,ok=state.stars,best='c'+w+'_'+ci;
   if(!early||state.res.length){E.S.calls=E.S.calls||{};var o=E.S.calls[best]||{n:0,best:0};o.n++;o.best=Math.max(o.best,ok);o.of=tot;E.S.calls[best]=o;E.S.days[(function(){var t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()})()]=1;E.save()}
@@ -140,7 +148,7 @@ function start(el,w,ci){
   h+='<p class="big" style="text-align:center">'+(early&&!state.res.length?'قفلت بدري، ولا يهمك.':ok===tot?'ممتاز يا حمزة! كل الجمل صح!':ok>=Math.ceil(tot*.6)?'شاطر! كمل كده.':'بكرة نعيدها ونتحسن.')+'</p><div class="card" style="text-align:start"><h3>الجمل</h3>'+(state.res.length?state.res.map(function(r){return '<div class="rs">'+(r.ok?'✅':'🔁')+' <bdi dir="ltr">'+esc(r.s)+'</bdi></div>'}).join(''):'<p class="sm">لم تكتمل أي جملة.</p>')+'</div>';
   h+='<button class="btn" id="again">📞 اتصل تاني</button><a class="btn alt" style="margin-top:10px" href="#/">🏠 الرئيسية</a></div>';
   el.innerHTML=h;document.getElementById('again').onclick=function(){start(el,w,ci)};
-  if(!early)say('Goodbye, Hamza! See you!',.85)}
+  if(!early)say('Goodbye, Hamza! See you!',.72)}
  incoming()}
 window.CALL={say:say,CALLS:CALLS,start:start,supports:{sr:!!SR,tts:TTS}};
 })();
