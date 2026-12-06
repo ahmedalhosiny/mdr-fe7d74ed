@@ -116,6 +116,12 @@ function start(el,w,ci){unlockAudio();
   var nm=document.getElementById('nomic');if(nm)nm.onclick=function(){state.mic=false;try{state.rec&&state.rec.abort()}catch(e){}turn(true)};
   var sd=document.getElementById('said');if(sd)sd.onclick=function(){try{state.rec&&state.rec.abort()}catch(e){}pass(true)};
   if(mode==='manual'){document.getElementById('rep').onclick=function(){say(t.ans,.6,null,'slow')};document.getElementById('ok').onclick=function(){pass(true)};document.getElementById('skip').onclick=function(){fail(true)}}}
+ var AI_URL='https://sam-teacher.masrybadran.workers.dev/';
+ function askAI(t,said,cb){
+  var done=false,fin=function(v){if(!done){done=true;cb(v)}};
+  try{var ac=window.AbortController?new AbortController():null;setTimeout(function(){fin(null);try{ac&&ac.abort()}catch(e){}},2800);
+  fetch(AI_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({said:said,question:t.say,topic:'greetings',turn:state.i,model:t.ans}),signal:ac?ac.signal:undefined})
+  .then(function(r){return r.json()}).then(function(j){fin(j&&j.ok&&j.reply&&!/go back to our lesson/i.test(j.reply)?j.reply:null)}).catch(function(){fin(null)})}catch(e){fin(null)}}
  function turn(noSay){
   if(!state.live)return;if(state.i>=turns.length)return finish(false);
   state.tries=0;var t=turns[state.i];
@@ -131,12 +137,12 @@ function start(el,w,ci){unlockAudio();
   r.onerror=function(e){clearTimeout(timer);if(idx!==state.i)return;got=true;
    if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='language-not-supported'){state.mic=false;render('manual','المايك مش شغال هنا، كملنا بالأزرار.');setTimeout(function(){},0);return}
    if(e.error==='aborted'){state.ab=(state.ab||0)+1;if(state.ab<=2){setTimeout(function(){if(state.live&&idx===state.i)listen()},900);return}state.mic=false;render('manual','المايك ما اشتغلش، كملنا بالأزرار.');return}fail()};
-  r.onend=function(){clearTimeout(timer);if(got||idx!==state.i||!state.live)return;got=true;if(judge(t,heard))pass();else fail()};
+  r.onend=function(){clearTimeout(timer);if(got||idx!==state.i||!state.live)return;got=true;if(judge(t,heard)){if(t.any&&heard[0]&&!/goodbye|bye/i.test(t.say+t.ans)){render('sam');askAI(t,heard[0],function(rep){if(idx!==state.i||!state.live)return;pass(false,rep)})}else pass()}else fail()};
   try{speechSynthesis.cancel()}catch(e){}try{r.start()}catch(e){state.mic=false;render('manual')}}
- function pass(manual){
+ function pass(manual,rep){
   var t=turns[state.i];state.stars++;state.res.push({s:t.ans,ok:1});
-  var p=PRAISE[state.i%PRAISE.length];render('sam','<b>'+p+' ⭐</b>');
-  setTimeout(function(){if(!state.live)return;say(p,.8,function(){state.i++;setTimeout(turn,900)})},900)}
+  var p=rep||PRAISE[state.i%PRAISE.length];render('sam','<b>'+esc(p)+' ⭐</b>');
+  setTimeout(function(){if(!state.live)return;say(p,rep?.78:.8,function(){state.i++;setTimeout(turn,900)})},900)}
  function fail(manual){
   var t=turns[state.i];state.tries++;
   if(!manual&&state.tries<2&&state.mic){render('sam','قريب! اسمع وقلّدني 👂');setTimeout(function(){if(!state.live)return;chain([['Try again.',.72],[t.ans,.6,'slow']],function(){setTimeout(listen,700)})},800);return}
