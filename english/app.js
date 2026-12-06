@@ -5,7 +5,9 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){re
 var S=load(); S.done=S.done||{}; S.quiz=S.quiz||{}; S.days=S.days||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var $=function(s){return document.querySelector(s)}, app=$('#app');
+
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+window.ENG={get S(){return S},save:function(){save()},esc:esc};
 function idx(w,d){return w*6+d}
 function nextDay(){for(var i=0;i<24;i++){if(!S.done[i])return i}return 23}
 function today(){var t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()}
@@ -41,6 +43,8 @@ function home(){
  h+='<p class="sm" style="margin:0 4px 10px">'+esc(di.x)+'</p>';
  h+='<a class="btn" href="#/day/'+w+'/'+d+'">'+(fin?'راجع آخر درس ◀':'ابدأ درس اليوم ◀')+'</a>';
  if(S.days[today()]&&!fin)h+='<p class="sm" style="text-align:center;margin-top:10px">🎉 خلصتوا درس اليوم. الدرس اللي فوق هو التالي، كملوا بكرة.</p>';
+
+ h+='<a class="btn callbtn" style="margin-top:12px" href="#/call/'+w+'/'+(d<3?0:1)+'">📞 كلّم مستر سام (مكالمة اليوم)</a>';
  h+='<div class="card" style="margin-top:18px"><h3>⏱ كل يوم ١٠ دقايق</h3><p class="sm">ابدأوا بجملة التحية، راجعوا، ٣ جمل جديدة، حوار، وختام. اضغط ابدأ وكل شيء قدامك.</p></div>';
  h+='<div class="card"><h3>🎯 هدف الأسبوع '+wk.n+'</h3><p>'+esc(wk.goal)+'</p></div>';
  app.innerHTML=h;listeners=[]}
@@ -50,6 +54,10 @@ function plan(){
   for(var d=0;d<6;d++){var i=idx(w,d);h+='<a class="dcell'+(S.done[i]?' ok':'')+(i===n?' cur':'')+'" href="#/day/'+w+'/'+d+'">'+(S.done[i]?'✓':(d+1))+'</a>'}
   h+='</div></div>'}
  h+='<p class="sm">اليوم ٣ وـ٥ وـ٦ فيها اختبارات. الدرس المكتمل يتلون بالأخضر.</p>';
+ app.innerHTML=h;listeners=[]}
+function callList(){
+ setTab('call');var h='<div class="card"><h3>📞 مكالمات مع مستر سام</h3><p class="sm">مستر سام بيتصل ويسأل حمزة بالإنجليزي، وحمزة يرد بصوته. الأسئلة من جمل الأسابيع. كل مكالمة دقيقتين.</p><p class="sm">'+(CALL.supports.sr?'المايك مدعوم على الجهاز ده. لو ما اشتغل، المكالمة تكمل بالأزرار.':'⚠️ الجهاز ده ما يدعمش التعرف على الصوت، فالمكالمة بالأزرار (قل الجملة بصوت عالي ثم اضغط ✅). افتح الرابط في Chrome أو Safari.')+'</p></div>';
+ for(var w=0;w<4;w++){CALL.CALLS[w].forEach(function(c,ci){var r=(S.calls||{})['c'+w+'_'+ci];h+='<a class="card callrow c'+W[w].n+'" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit" href="#/call/'+w+'/'+ci+'"><span style="font-size:34px">📞</span><span style="flex:1"><b>'+esc(c.t)+'</b><br><span class="sm">أسبوع '+W[w].n+' · '+c.turns.length+' أسئلة'+(r?' · أفضل نتيجة '+r.best+'/'+r.of+' ⭐':'')+'</span></span><span>◀</span></a>'}) }
  app.innerHTML=h;listeners=[]}
 function more(){
  setTab('more');var h='<div class="card"><h3>🗺️ خطة السنة</h3><p class="sm">الأسابيع الأربعة الأولى جاهزة في التطبيق. باقي المراحل خطة للأب، وتتحول لدروس هنا مع الوقت.</p></div>';
@@ -98,8 +106,10 @@ function quiz(el,wk,ids,title,dayI){
   var n=$('#qn');if(n)n.onclick=function(){if(i+1>=qs.length){done=true;var k='q'+dayI;S.quiz[k]=Math.max(S.quiz[k]||0,score);save()}else{i++;pick=null}r()}}
  r()}
 function route(){
- stopAudio();var h=location.hash||'#/',m;window.scrollTo(0,0);
+ stopAudio();if(window.__callStop)window.__callStop();var h=location.hash||'#/',m;window.scrollTo(0,0);
  if((m=h.match(/^#\/day\/(\d)\/(\d)$/))&&W[+m[1]]&&D.dayInfo[+m[2]])return day(+m[1],+m[2]);
+ if((m=h.match(/^#\/call\/(\d)\/(\d)$/))&&window.CALL&&CALL.CALLS[+m[1]]&&CALL.CALLS[+m[1]][+m[2]]){setTab('call');return CALL.start(app,+m[1],+m[2])}
+ if(h==='#/call')return callList();
  if(h==='#/plan')return plan();if(h==='#/more')return more();return home()}
 window.addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
