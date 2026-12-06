@@ -40,7 +40,7 @@ function home(){
  h+='<div class="hero c'+wk.n+'" style="margin-top:14px"><span class="ico">'+di.icon+'</span><div><div class="n">'+(fin?'خلصت الأربع أسابيع! 🎉':'درس اليوم · أسبوع '+wk.n+' · يوم '+(d+1))+'</div><div class="t">'+di.t+'</div><div class="s">'+esc(wk.title)+'</div></div></div>';
  h+='<p class="sm" style="margin:0 4px 10px">'+esc(di.x)+'</p>';
  h+='<a class="btn" href="#/day/'+w+'/'+d+'">'+(fin?'راجع آخر درس ◀':'ابدأ درس اليوم ◀')+'</a>';
- if(S.done[n]===undefined&&S.days[today()])h+='<p class="sm" style="text-align:center;margin-top:10px">خلصتوا درس اليوم! درس بكرة يفتح تلقائيا.</p>';
+ if(S.days[today()]&&!fin)h+='<p class="sm" style="text-align:center;margin-top:10px">🎉 خلصتوا درس اليوم. الدرس اللي فوق هو التالي، كملوا بكرة.</p>';
  h+='<div class="card" style="margin-top:18px"><h3>⏱ كل يوم ١٠ دقايق</h3><p class="sm">ابدأوا بجملة التحية، راجعوا، ٣ جمل جديدة، حوار، وختام. اضغط ابدأ وكل شيء قدامك.</p></div>';
  h+='<div class="card"><h3>🎯 هدف الأسبوع '+wk.n+'</h3><p>'+esc(wk.goal)+'</p></div>';
  app.innerHTML=h;listeners=[]}
