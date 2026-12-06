@@ -29,7 +29,7 @@ function bind(root){
   function done(r){mb.classList.remove('rec');mb.firstChild.nextSibling.nodeValue='قولها!';
    if(!r){res.innerHTML='<div class="sayhint">ما سمعتش حاجة. اضغط وقولها تاني 🎤</div>';return}
    var h='<div class="sayw" dir="ltr">'+r.tw.map(function(w,k){return '<span class="'+(r.hit[k]?'ok':'miss')+'">'+esc(w)+'</span>'}).join(' ')+'</div><div class="saystars">'+starStr(r.stars)+'</div><div class="sayhint" dir="ltr">'+esc(r.said)+'</div>'+(r.stars<3?'<div class="sayhint">الكلمات الحمرا محتاجة تعاد 👆</div>':'<div class="sayhint">برافو حمزة! 🎉</div>');
-   res.innerHTML=h;if(r.stars===3&&window.CONF)CONF.go(60);var S=st();if((S[t]||0)<r.stars){S[t]=r.stars;E().save();stt.textContent='أحسن نتيجة: '+starStr(r.stars)}}
+   res.innerHTML=h;window.dispatchEvent(new CustomEvent('sayres',{detail:{text:t,stars:r.stars}}));if(r.stars===3&&window.CONF)CONF.go(60);var S=st();if((S[t]||0)<r.stars){S[t]=r.stars;E().save();stt.textContent='أحسن نتيجة: '+starStr(r.stars)}}
   mb.onclick=function(){
    if(!SR){res.innerHTML='<div class="sayhint">المايك مش شغال هنا. قول الجملة بصوت عالي ثم اضغط:</div><button class="btn alt" data-a="d">✅ قلتها بصوت عالي</button>';res.querySelector('[data-a=d]').onclick=function(){done({stars:3,tw:toks(t),hit:toks(t).map(function(){return true}),said:'(بدون مايك)'})};return}
    if(rec){try{rec.stop()}catch(e){}return}

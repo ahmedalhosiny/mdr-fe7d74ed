@@ -45,7 +45,7 @@ function home(){
  h+=LVUI.homeCard();
  h+='<div class="card" style="margin-top:18px"><h3>⏱ كل يوم ١٠ دقايق</h3><p class="sm">ابدأوا بجملة التحية، راجعوا، ٣ جمل جديدة، حوار، وختام. اضغط ابدأ وكل شيء قدامك.</p></div>';
  h+='<div class="card"><h3>🎯 هدف الأسبوع '+wk.n+'</h3><p>'+esc(wk.goal)+'</p></div>';
- app.innerHTML=h;listeners=[]}
+ app.innerHTML=h;listeners=[];if(window.EXTRA)EXTRA.homeExtras()}
 function plan(){
  setTab('plan');var n=nextDay(),h='';
  for(var w=0;w<4;w++){var wk=W[w];h+='<div class="card wk c'+wk.n+'"><h4>'+D.icons[w]+' أسبوع '+wk.n+' · <bdi dir="ltr">'+esc(wk.title)+'</bdi></h4><div class="sm">'+esc(wk.goal)+'</div><div class="grid">';
@@ -105,7 +105,7 @@ function quiz(el,wk,ids,title,dayI){
   var n=$('#qn');if(n)n.onclick=function(){if(i+1>=qs.length){done=true;if(score>=Math.ceil(qs.length*.6)&&window.CONF)CONF.go(score===qs.length?90:50);var k='q'+dayI;S.quiz[k]=Math.max(S.quiz[k]||0,score);save()}else{i++;pick=null}r()}}
  r()}
 function route(){
- stopAudio();if(window.__callStop)window.__callStop();var h=location.hash||'#/',m;window.scrollTo(0,0);
+ stopAudio();if(window.__callStop)window.__callStop();var h=location.hash||'#/',m;window.scrollTo(0,0);if(window.EXTRA&&EXTRA.route(h,app))return;
  if((m=h.match(/^#\/day\/(\d)\/(\d)$/))&&W[+m[1]]&&D.dayInfo[+m[2]])return day(+m[1],+m[2]);
  if((m=h.match(/^#\/call\/(\d)\/(\d)$/))&&window.CALL&&CALL.CALLS[+m[1]]&&CALL.CALLS[+m[1]][+m[2]]){setTab('call');return CALL.start(app,+m[1],+m[2])}
  if(h==='#/call')return callList();
