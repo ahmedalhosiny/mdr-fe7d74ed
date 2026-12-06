@@ -116,13 +116,13 @@ function start(el,w,ci){
   if(!state.live)return;var t=turns[state.i];render('listen');
   var r=new SR();state.rec=r;r.lang='en-US';r.interimResults=true;r.maxAlternatives=4;r.continuous=false;
   var heard=[],got=false,idx=state.i,timer=setTimeout(function(){try{r.stop()}catch(e){}},8000);
-  r.onresult=function(e){heard=[];var last=e.results[e.results.length-1];for(var k=0;k<last.length;k++)heard.push(last[k].transcript);
+  r.onresult=function(e){state.ab=0;heard=[];var last=e.results[e.results.length-1];for(var k=0;k<last.length;k++)heard.push(last[k].transcript);
    var hd=document.getElementById('heard');if(hd)hd.textContent='"'+heard[0]+'"'};
   r.onerror=function(e){clearTimeout(timer);if(idx!==state.i)return;got=true;
    if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='language-not-supported'){state.mic=false;render('manual','المايك مش شغال هنا، كملنا بالأزرار.');setTimeout(function(){},0);return}
-   if(e.error==='no-speech'||e.error==='aborted'){if(e.error==='aborted')return;fail()}else fail()};
+   if(e.error==='aborted'){state.ab=(state.ab||0)+1;if(state.ab<=2){setTimeout(function(){if(state.live&&idx===state.i)listen()},900);return}state.mic=false;render('manual','المايك ما اشتغلش، كملنا بالأزرار.');return}fail()};
   r.onend=function(){clearTimeout(timer);if(got||idx!==state.i||!state.live)return;got=true;if(judge(t,heard))pass();else fail()};
-  try{r.start()}catch(e){state.mic=false;render('manual')}}
+  try{speechSynthesis.cancel()}catch(e){}try{r.start()}catch(e){state.mic=false;render('manual')}}
  function pass(manual){
   var t=turns[state.i];state.stars++;state.res.push({s:t.ans,ok:1});
   var p=PRAISE[state.i%PRAISE.length];render('sam','<b>'+p+' ⭐</b>');
@@ -142,5 +142,5 @@ function start(el,w,ci){
   el.innerHTML=h;document.getElementById('again').onclick=function(){start(el,w,ci)};
   if(!early)say('Goodbye, Hamza! See you!',.85)}
  incoming()}
-window.CALL={CALLS:CALLS,start:start,supports:{sr:!!SR,tts:TTS}};
+window.CALL={say:say,CALLS:CALLS,start:start,supports:{sr:!!SR,tts:TTS}};
 })();

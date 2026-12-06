@@ -18,12 +18,15 @@ info.push('speechRecognition: '+(SR?'yes':'NO'));info.push('speechSynthesis: '+(
 document.getElementById('info').textContent=info.join(' | ');
 function $(i){return document.getElementById(i)}
 $('t1').onclick=function(){try{var u=new SpeechSynthesisUtterance('Hello, my name is Hamza.');u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('st').textContent='خطأ صوت: '+e}};
-$('t2').onclick=function(){
+var tries=0;
+function go(){
  if(!SR){$('st').textContent='❌ المتصفح ده ما يدعمش التعرف على الصوت'+(sa?' (جرب تفتحه من سفاري مش من أيقونة الشاشة الرئيسية)':'');return}
  var r=new SR();r.lang='en-US';r.interimResults=true;r.maxAlternatives=3;r.continuous=false;
  r.onstart=function(){$('st').textContent='🎙️ بسمع... تكلم دلوقتي';$('out').textContent='...'};
  r.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;$('out').textContent=t};
- r.onerror=function(e){$('st').textContent='❌ خطأ: '+e.error+(e.error==='not-allowed'||e.error==='service-not-allowed'?' (المايك أو الإملاء مقفول: افتح إعدادات الجهاز واسمح للمتصفح بالمايك، وفعّل الإملاء Dictation على الآيفون)':'')};
+ r.onerror=function(e){if(e.error==='aborted'&&tries<2){tries++;$('st').textContent='⏳ جاري التحضير... (محاولة '+(tries+1)+')';setTimeout(go,900);return}$('st').textContent='❌ خطأ: '+e.error+(e.error==='not-allowed'||e.error==='service-not-allowed'?' (المايك أو الإملاء مقفول: افتح إعدادات الجهاز واسمح للمتصفح بالمايك، وفعّل الإملاء Dictation على الآيفون)':'')};
  r.onend=function(){if(/بسمع/.test($('st').textContent))$('st').textContent='⏹️ خلص. لو الكلام فوق صح: يشتغل ✅'};
- try{r.start()}catch(e){$('st').textContent='❌ '+e}};
+ try{speechSynthesis.cancel()}catch(e){}
+ setTimeout(function(){try{r.start()}catch(e){$('st').textContent='❌ '+e}},400)}
+$('t2').onclick=function(){tries=0;go()};
 </script></body></html>

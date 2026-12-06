@@ -45,6 +45,7 @@ function home(){
  if(S.days[today()]&&!fin)h+='<p class="sm" style="text-align:center;margin-top:10px">🎉 خلصتوا درس اليوم. الدرس اللي فوق هو التالي، كملوا بكرة.</p>';
 
  h+='<a class="btn callbtn" style="margin-top:12px" href="#/call/'+w+'/'+(d<3?0:1)+'">📞 كلّم مستر سام (مكالمة اليوم)</a>';
+ h+=LVUI.homeCard();
  h+='<div class="card" style="margin-top:18px"><h3>⏱ كل يوم ١٠ دقايق</h3><p class="sm">ابدأوا بجملة التحية، راجعوا، ٣ جمل جديدة، حوار، وختام. اضغط ابدأ وكل شيء قدامك.</p></div>';
  h+='<div class="card"><h3>🎯 هدف الأسبوع '+wk.n+'</h3><p>'+esc(wk.goal)+'</p></div>';
  app.innerHTML=h;listeners=[]}
@@ -53,6 +54,7 @@ function plan(){
  for(var w=0;w<4;w++){var wk=W[w];h+='<div class="card wk c'+wk.n+'"><h4>'+D.icons[w]+' أسبوع '+wk.n+' · <bdi dir="ltr">'+esc(wk.title)+'</bdi></h4><div class="sm">'+esc(wk.goal)+'</div><div class="grid">';
   for(var d=0;d<6;d++){var i=idx(w,d);h+='<a class="dcell'+(S.done[i]?' ok':'')+(i===n?' cur':'')+'" href="#/day/'+w+'/'+d+'">'+(S.done[i]?'✓':(d+1))+'</a>'}
   h+='</div></div>'}
+ h+=LVUI.homeCard();
  h+='<p class="sm">اليوم ٣ وـ٥ وـ٦ فيها اختبارات. الدرس المكتمل يتلون بالأخضر.</p>';
  app.innerHTML=h;listeners=[]}
 function callList(){
@@ -110,6 +112,8 @@ function route(){
  if((m=h.match(/^#\/day\/(\d)\/(\d)$/))&&W[+m[1]]&&D.dayInfo[+m[2]])return day(+m[1],+m[2]);
  if((m=h.match(/^#\/call\/(\d)\/(\d)$/))&&window.CALL&&CALL.CALLS[+m[1]]&&CALL.CALLS[+m[1]][+m[2]]){setTab('call');return CALL.start(app,+m[1],+m[2])}
  if(h==='#/call')return callList();
+ if((m=h.match(/^#\/level\/(\d+)$/))&&LEVELS[+m[1]-1]){setTab('plan');return LVUI.list(app,+m[1])}
+ if((m=h.match(/^#\/lv\/(\d+)\/(exam|\d)$/))&&LEVELS[+m[1]-1]){setTab('plan');return m[2]==='exam'?LVUI.exam(app,+m[1]):LVUI.session(app,+m[1],+m[2])}
  if(h==='#/plan')return plan();if(h==='#/more')return more();return home()}
 window.addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
