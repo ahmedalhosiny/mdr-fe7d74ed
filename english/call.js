@@ -158,5 +158,5 @@ function start(el,w,ci){unlockAudio();
   el.innerHTML=h;document.getElementById('again').onclick=function(){start(el,w,ci)};
   if(!early)say('Goodbye, Hamza! See you!',.72)}
  incoming()}
-window.CALL={say:say,CALLS:CALLS,start:start,supports:{sr:!!SR,tts:TTS}};
+window.CALL={unlock:unlockAudio,tts:tts,SR:SR,say:say,CALLS:CALLS,start:start,supports:{sr:!!SR,tts:TTS}};
 })();

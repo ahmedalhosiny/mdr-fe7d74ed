@@ -44,6 +44,7 @@ function home(){
  h+='<a class="btn" href="#/day/'+w+'/'+d+'">'+(fin?'راجع آخر درس ◀':'ابدأ درس اليوم ◀')+'</a>';
  if(S.days[today()]&&!fin)h+='<p class="sm" style="text-align:center;margin-top:10px">🎉 خلصتوا درس اليوم. الدرس اللي فوق هو التالي، كملوا بكرة.</p>';
 
+ h+='<a class="btn callbtn" style="margin-top:12px;background:#2e7d32" href="#/free">💬 كلام حر مع مستر سام (اسأله أي سؤال)</a>';
  h+='<a class="btn callbtn" style="margin-top:12px" href="#/call/'+w+'/'+(d<3?0:1)+'">📞 كلّم مستر سام (مكالمة اليوم)</a>';
  h+=LVUI.homeCard();
  h+='<div class="card" style="margin-top:18px"><h3>⏱ كل يوم ١٠ دقايق</h3><p class="sm">ابدأوا بجملة التحية، راجعوا، ٣ جمل جديدة، حوار، وختام. اضغط ابدأ وكل شيء قدامك.</p></div>';
@@ -111,6 +112,7 @@ function route(){
  stopAudio();if(window.__callStop)window.__callStop();var h=location.hash||'#/',m;window.scrollTo(0,0);
  if((m=h.match(/^#\/day\/(\d)\/(\d)$/))&&W[+m[1]]&&D.dayInfo[+m[2]])return day(+m[1],+m[2]);
  if((m=h.match(/^#\/call\/(\d)\/(\d)$/))&&window.CALL&&CALL.CALLS[+m[1]]&&CALL.CALLS[+m[1]][+m[2]]){setTab('call');return CALL.start(app,+m[1],+m[2])}
+ if(h==='#/free'&&window.FREE){setTab('free');return FREE.start(app)}
  if(h==='#/call')return callList();
  if((m=h.match(/^#\/level\/(\d+)$/))&&LEVELS[+m[1]-1]){setTab('plan');return LVUI.list(app,+m[1])}
  if((m=h.match(/^#\/lv\/(\d+)\/(exam|\d)$/))&&LEVELS[+m[1]-1]){setTab('plan');return m[2]==='exam'?LVUI.exam(app,+m[1]):LVUI.session(app,+m[1],+m[2])}
