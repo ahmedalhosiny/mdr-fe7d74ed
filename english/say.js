@@ -41,5 +41,5 @@ function bind(root){
    r.onerror=function(e){clearTimeout(tm);rec=null;if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){mb.classList.remove('rec');mb.firstChild.nextSibling.nodeValue='قولها!';res.innerHTML='<div class="sayhint">المايك مش مسموح. افتح الرابط من Safari واسمح بالمايك.</div>';return}done(null)};
    r.onend=function(){clearTimeout(tm);if(!rec)return;rec=null;done(alts.length?score(t,alts):null)};
    try{r.start()}catch(e){rec=null;done(null)}}})}
-window.SAYC={card:card,bind:bind,stars:starStr,SR:!!SR};
+window.SAYC={score:score,toks:toks,card:card,bind:bind,stars:starStr,SR:!!SR};
 })();

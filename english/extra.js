@@ -20,7 +20,7 @@ setInterval(function(){if(document.hidden||Date.now()-lastAct>60000)return;var m
 function sayStars(){var s=0,o=S().say||{};for(var k in o)s+=o[k];return s}
 function quizStars(){var s=0,q=S().quiz||{};for(var k in q)s+=q[k];return s}
 function doneN(){var n=Object.keys(S().done||{}).length,l=S().lv||{};for(var k in l)if(l[k]&&l[k].done)n++;return n}
-function total(){return quizStars()+sayStars()+doneN()*2}
+function total(){return quizStars()+sayStars()+doneN()*2+(S().stories?Object.keys(S().stories).length*3:0)}
 var STK=[['🦄',5],['🚀',10],['🐶',18],['🦁',28],['🐼',40],['🦖',55],['🌟',75],['🏆',100],['🐲',130],['👑',170]];
 var HATS=[['','بدون',0],['🧢','كاب',10],['🎉','حفلة',25],['🎓','تخرّج',45],['👑','تاج',80],['🎩','قبعة',120]];
 function hat(){var h=S().hat||'';return HATS.some(function(x){return x[0]===h&&total()>=x[2]})?h:''}
@@ -59,14 +59,14 @@ function parent(app){tabs('more');var m=S().min||{},bars=[],mx=10,i,d,k,v;
  h+='<a class="btn alt" href="#/">رجوع</a>';app.innerHTML=h}
 /* ---------- stickers & owl ---------- */
 function rewards(app){tabs('home');var tt=total(),w=hat(),h='<div class="owlhero"><div class="owlbox"><img class="oimg" src="icons/owl.jpg" alt="" width="150" height="150">'+(w?'<span class="hat">'+w+'</span>':'')+'</div><div class="obub">عندك '+tt+' ⭐ · كل نجمة بتفتح حاجة جديدة!</div></div>';
- h+='<div class="card"><h3>🎩 لبس البومة</h3><div class="hats">'+HATS.map(function(x){var ok=tt>=x[2],on=(S().hat||'')===x[0];return '<button class="hatb'+(on?' on':'')+(ok?'':' lock')+'" data-h="'+x[0]+'" data-n="'+x[2]+'"><span class="e">'+(x[0]||'🚫')+'</span><small>'+(ok?x[1]:'🔒 '+x[2]+'⭐')+'</small></button>'}).join('')+'</div></div>';
+ h+='<div class="card"><h3>🎩 لبس البومة</h3><div class="hats">'+HATS.map(function(x){var ok=tt>=x[2],on=(S().hat||'')===x[0]&&ok;return '<button class="hatb'+(on?' on':'')+(ok?'':' lock')+'" data-h="'+x[0]+'" data-n="'+x[2]+'"><span class="e">'+(x[0]||'🚫')+'</span><small>'+(ok?x[1]:'🔒 '+x[2]+'⭐')+'</small></button>'}).join('')+'</div></div>';
  h+='<div class="card"><h3>🌟 ستيكراتي</h3><div class="stk">'+STK.map(function(x){var ok=tt>=x[1];return '<div class="sk2'+(ok?'':' lock')+'"><span class="e">'+(ok?x[0]:'❓')+'</span><small>'+(ok?'✓':x[1]+'⭐')+'</small></div>'}).join('')+'</div></div><a class="btn alt" href="#/">رجوع</a>';
  app.innerHTML=h;app.querySelectorAll('.hatb').forEach(function(b){b.onclick=function(){if(b.classList.contains('lock')){if(window.AUD)AUD.toast('محتاج '+b.dataset.n+' نجمة عشان تفتحها');SND.no();return}S().hat=b.dataset.h;E.save();SND.ok();rewards(app)}})}
 /* ---------- home hooks ---------- */
 function homeExtras(){var app=$('#app');if(!app||location.hash!==''&&location.hash!=='#/')return;var o=app.querySelector('.owlhero .oimg');if(!o||app.querySelector('.hat'))return;
  var w=hat(),bx=document.createElement('div');bx.className='owlbox';o.parentNode.insertBefore(bx,o);bx.appendChild(o);if(w){var s=document.createElement('span');s.className='hat';s.textContent=w;bx.appendChild(s)}
  var n=dueList().length,st=app.querySelector('.stats'),x='';
- if(st){x='<div class="pills">'+(n?'<a class="pill hot" href="#/review">🔁 مراجعة جاهزة ('+n+')</a>':(pending()?'<span class="pill">🔁 مراجعة بكرة</span>':''))+'<a class="pill" href="#/rewards">🎁 جوائزي ('+total()+'⭐)</a><a class="pill" href="#/parent">👨‍👩‍👦 ولي الأمر</a></div>';st.insertAdjacentHTML('beforebegin',x)}}
+ if(st){x='<div class="pills">'+(n?'<a class="pill hot" href="#/review">🔁 مراجعة جاهزة ('+n+')</a>':(pending()?'<span class="pill">🔁 مراجعة بكرة</span>':''))+'<a class="pill" href="#/stories">🎭 قصص</a><a class="pill" href="#/rewards">🎁 جوائزي ('+total()+'⭐)</a><a class="pill" href="#/parent">👨‍👩‍👦 ولي الأمر</a></div>';st.insertAdjacentHTML('beforebegin',x)}}
 function route(h,app){
  if(h!=='#/review')cur=null;
  if(h==='#/review'){review(app);return true}
