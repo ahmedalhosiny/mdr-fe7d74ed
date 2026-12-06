@@ -1,0 +1,53 @@
+/* v18 Muse-style decor: soft blue, chunky rounded, white cards, game tiles */
+:root{--bg:#e6f3ff;--ink:#1b2f5b;--mut:#5a6f95;--bd:#cfe3f7;--blue:#1e6fe0;--teal:#0fa89a;--org:#f28a1a}
+body{background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito","SF Arabic",-apple-system,"Segoe UI",Tahoma,sans-serif;font-weight:600;letter-spacing:.1px}
+h1,h2,h3,.btn,.t,.big,.brand,.nm,.qq{font-weight:800}
+.top{background:#fff;color:var(--ink);box-shadow:0 2px 12px rgba(30,111,224,.12)}
+.brand{color:var(--ink)}.ver{background:var(--bg);color:var(--blue);font-weight:800}
+.tabs{background:#fff;border-top:0;box-shadow:0 -4px 16px rgba(30,111,224,.12);border-radius:22px 22px 0 0}
+.tabs a{color:#8da2c4}.tabs a.on{color:var(--blue)}
+.card{background:#fff;border:2px solid var(--bd)!important;border-radius:26px;box-shadow:0 8px 20px rgba(30,111,224,.10),0 3px 0 var(--bd)!important;padding:16px 18px}
+.card h3{font-size:18px;color:var(--ink)}
+.sm,.hero .n,.line .who,.ph .ar,.line .ar,.stat span{color:var(--mut)}
+.hero{background:#fff!important;border:2px solid var(--bd);border-radius:28px;box-shadow:0 8px 20px rgba(30,111,224,.10)}
+.hero .ico{background:var(--bg);border-radius:20px;padding:8px}
+.c1,.c2,.c3,.c4{--a:#dcecff;--b:#cfe3f7}
+.stat{background:#fff;border:2px solid var(--bd);border-radius:22px;box-shadow:0 4px 0 var(--bd)}
+.stat b{color:var(--blue)}
+.bar{background:#d3e5f8;height:14px}.bar i{background:linear-gradient(90deg,#1e6fe0,#0fa89a)}
+.btn{background:var(--blue);box-shadow:0 5px 0 #154fa3;border-radius:22px;min-height:58px;font-size:19px;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #154fa3}
+.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:0 4px 0 #b9d3f5}
+.btn.done{background:#2fa65a;box-shadow:0 5px 0 #217a42}
+.callbtn{background:var(--teal)!important;box-shadow:0 5px 0 #0a7a70!important}
+.btn.go{background:var(--org);box-shadow:0 5px 0 #b8610a}
+.pcard{background:#fff;border:2px solid var(--bd);border-radius:24px;box-shadow:0 6px 16px rgba(30,111,224,.10)}
+.ph,.slow{border:2px solid var(--bd);border-radius:18px;box-shadow:0 3px 0 var(--bd)}
+.ph.play,.slow.play{background:#dcecff}
+.opt{border:2px solid var(--bd);border-radius:20px;box-shadow:0 4px 0 var(--bd);background:#fff;color:var(--ink)}
+.opt.r{background:#d8f5e4;border-color:#2fa65a}.opt.w{background:#ffe1e1;border-color:#e05c5c}
+.qd{background:#d3e5f8}.qd.d{background:var(--teal)}.qd.c{background:var(--org)}
+.min{background:var(--bg);color:var(--blue)}
+.dcell{background:#fff;border:2px solid var(--bd);color:var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--bd)}
+.dcell.ok{background:#2fa65a;border-color:#217a42;color:#fff}.dcell.cur{outline:3px solid var(--org)}
+.line[data-w=Child] .en{color:var(--teal)}
+.chips{background:linear-gradient(var(--bg) 80%,rgba(230,243,255,0))}
+.chip{background:#fff;border:2px solid var(--bd);color:var(--ink);box-shadow:0 3px 0 var(--bd)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 #154fa3}.chip.dn{border-color:#2fa65a;color:#217a42}
+.sayc{border:2px solid var(--bd);border-radius:26px;box-shadow:0 8px 20px rgba(30,111,224,.10)}
+.sayt{color:var(--ink)}
+.sq,.lplay{background:#dcecff;color:var(--blue)}
+.owlhero .obub{background:#fff;border-color:var(--bd);color:var(--ink);box-shadow:0 4px 0 var(--bd)}
+.owlhero .obub:before{border-bottom-color:var(--bd)}
+.owlhero .oimg{border-color:#fff}
+details summary{color:var(--blue)}
+.phone{background:linear-gradient(#1e4fa8,#16356f);border-radius:32px;box-shadow:0 10px 24px rgba(30,79,168,.35)}
+.phone .card{color:var(--ink)}
+.rd{background:#e5484d}.gr{background:#2fa65a}
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:104px;border-radius:26px;color:#fff;text-decoration:none;font-weight:800;font-size:18px;box-shadow:0 6px 0 rgba(0,0,0,.18);text-align:center;padding:10px}
+.tile .e{font-size:38px;line-height:1}.tile small{font-size:12px;font-weight:700;opacity:.9}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile.b{background:var(--blue)}.tile.t{background:var(--teal)}.tile.o{background:var(--org)}.tile.n{background:#27408b}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:120}

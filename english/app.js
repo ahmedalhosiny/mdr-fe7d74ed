@@ -38,10 +38,10 @@ function home(){
  h+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
  h+='<div class="hero c'+wk.n+'" style="margin-top:14px"><span class="ico">'+di.icon+'</span><div><div class="n">'+(fin?'خلصت الأربع أسابيع! 🎉':'درس اليوم · أسبوع '+wk.n+' · يوم '+(d+1))+'</div><div class="t">'+di.t+'</div><div class="s">'+esc(wk.title)+'</div></div></div>';
  h+='<p class="sm" style="margin:0 4px 10px">'+esc(di.x)+'</p>';
- h+='<a class="btn" href="#/day/'+w+'/'+d+'">'+(fin?'راجع آخر درس ◀':'ابدأ درس اليوم ◀')+'</a>';
+ h+='<div class="tiles"><a class="tile b" href="#/day/'+w+'/'+d+'"><span class="e">📘</span>درس اليوم<small>Today</small></a><a class="tile t" href="#/call/'+w+'/'+(d<3?0:1)+'"><span class="e">📞</span>كلّم مستر سام<small>Talk</small></a><a class="tile o" href="#/plan"><span class="e">📅</span>الأسابيع<small>Weeks</small></a><a class="tile n" href="#/level/2"><span class="e">🏆</span>المستويات<small>Levels</small></a></div>';
+ h+='<a class="btn go" href="#/day/'+w+'/'+d+'">'+(fin?'راجع آخر درس ◀':'ابدأ درس اليوم ◀')+'</a>';
  if(S.days[today()]&&!fin)h+='<p class="sm" style="text-align:center;margin-top:10px">🎉 خلصتوا درس اليوم. الدرس اللي فوق هو التالي، كملوا بكرة.</p>';
 
- h+='<a class="btn callbtn" style="margin-top:12px" href="#/call/'+w+'/'+(d<3?0:1)+'">📞 كلّم مستر سام (مكالمة اليوم)</a>';
  h+=LVUI.homeCard();
  h+='<div class="card" style="margin-top:18px"><h3>⏱ كل يوم ١٠ دقايق</h3><p class="sm">ابدأوا بجملة التحية، راجعوا، ٣ جمل جديدة، حوار، وختام. اضغط ابدأ وكل شيء قدامك.</p></div>';
  h+='<div class="card"><h3>🎯 هدف الأسبوع '+wk.n+'</h3><p>'+esc(wk.goal)+'</p></div>';
@@ -83,7 +83,7 @@ function day(w,d){
  h+='<div class="pager" style="margin-top:12px">'+(pw>=0?'<a class="btn alt" href="#/day/'+Math.floor(pw/6)+'/'+(pw%6)+'">▶ السابق</a>':'<span></span>')+(nx>=0?'<a class="btn alt" href="#/day/'+Math.floor(nx/6)+'/'+(nx%6)+'">التالي ◀</a>':'<span></span>')+'</div></div>';
  app.innerHTML=h;bindPhrases(app);app.querySelectorAll('.lplay').forEach(function(b){b.onclick=function(){CALL.say(b.dataset.say,.8)}});
  if(qs>0)quiz($('#quiz'),wk,D.quizIds[d],di.t,i);
- $('#fin').onclick=function(){S.done[i]=1;S.days[today()]=1;save();this.className='btn done';this.textContent='✅ برافو حمزة! خلصنا الدرس';setTimeout(function(){location.hash='#/'},900)}}
+ $('#fin').onclick=function(){if(window.CONF)CONF.go(90);S.done[i]=1;S.days[today()]=1;save();this.className='btn done';this.textContent='✅ برافو حمزة! خلصنا الدرس';setTimeout(function(){location.hash='#/'},1700)}}
 function buildQ(ph,ids,seed){return ids.map(function(ix,qi){var oth=[];ph.forEach(function(_,k){if(k!==ix)oth.push(k)});
  var d1=oth[(qi+seed)%oth.length],d2=oth[(qi+seed+2)%oth.length]===d1?oth[(qi+seed+1)%oth.length]:oth[(qi+seed+2)%oth.length];
  var arr=[d1,d2];arr.splice([1,0,2,2,0,1][(qi+seed*2)%6],0,ix);return {idx:ix,mode:qi%2===0?'listen':'read',opts:arr}})}
@@ -102,7 +102,7 @@ function quiz(el,wk,ids,title,dayI){
   h+='</div>';el.innerHTML=h;
   var l=$('#ql');if(l)l.onclick=function(){play(key(q.idx))};
   el.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(pick!==null)return;pick=+b.dataset.o;if(pick===q.idx)score++;if(q.mode==='read')play(key(q.idx));r()}});
-  var n=$('#qn');if(n)n.onclick=function(){if(i+1>=qs.length){done=true;var k='q'+dayI;S.quiz[k]=Math.max(S.quiz[k]||0,score);save()}else{i++;pick=null}r()}}
+  var n=$('#qn');if(n)n.onclick=function(){if(i+1>=qs.length){done=true;if(score>=Math.ceil(qs.length*.6)&&window.CONF)CONF.go(score===qs.length?90:50);var k='q'+dayI;S.quiz[k]=Math.max(S.quiz[k]||0,score);save()}else{i++;pick=null}r()}}
  r()}
 function route(){
  stopAudio();if(window.__callStop)window.__callStop();var h=location.hash||'#/',m;window.scrollTo(0,0);

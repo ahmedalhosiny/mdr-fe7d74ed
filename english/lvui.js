@@ -43,7 +43,7 @@ function session(app,n,i){
  document.getElementById('gm').onclick=function(){r.gm=r.gm?0:1;r.pts=pts(r);E().save();re()};
  app.querySelectorAll('[data-sp]').forEach(function(b){b.onclick=function(){var k=+b.dataset.sp;r.sp[k]=r.sp[k]?0:1;r.pts=pts(r);E().save();re()}});
  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var k=+b.dataset.q,o=+b.dataset.o,q=s.quiz[k],a=r.qz[k],ok=o===q[2];if(!a)r.qz[k]={ok:ok,first:ok,pick:o};else if(!a.ok)r.qz[k]={ok:ok,first:false,pick:o};r.pts=pts(r);E().save();re()}});
- document.getElementById('fin').onclick=function(){r.done=1;r.pts=pts(r);var t=new Date();E().S.days[t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()]=1;E().save();location.hash='#/level/'+n}}
+ document.getElementById('fin').onclick=function(){if(window.CONF)CONF.go(90);r.done=1;r.pts=pts(r);var t=new Date();E().S.days[t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()]=1;E().save();location.hash='#/level/'+n}}
 function exam(app,n){
  var L=LV[n-1],ex=L.exam,S=st();S.lvx[n+'_d']=S.lvx[n+'_d']||{A:[null,null,null,null,null,null,null],B:null,C:null};var d=S.lvx[n+'_d'];
  function score(){var a=d.A.reduce(function(x,y){return x+(y||0)},0);return a+(d.B||0)+(d.C||0)}
