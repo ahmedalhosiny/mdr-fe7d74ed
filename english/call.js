@@ -72,7 +72,9 @@ function say(text,rate,done,mode){
  var id=(mode==='slow'?AV.s:AV.n)[text];
  if(!id)return tts(text,mode==='slow'?Math.min(rate||.6,.6):(rate||.72),done);
  var fin=false,f=function(){if(fin)return;fin=true;done&&done()};
- try{if(cp){cp.pause()}cp=new Audio('a/c/'+id+'.mp3');cp.onended=f;cp.onerror=function(){if(!fin){fin=true;tts(text,rate,done)}};var p=cp.play();if(p&&p.catch)p.catch(function(){if(!fin){fin=true;tts(text,rate,done)}})}catch(e){tts(text,rate,done)}}
+ try{var A=getAudio();A.onended=f;A.onerror=function(){if(!fin){fin=true;tts(text,rate,done)}};A.src='a/c/'+id+'.mp3';var p=A.play();if(p&&p.catch)p.catch(function(){if(!fin){fin=true;tts(text,rate,done)}})}catch(e){tts(text,rate,done)}}
+function getAudio(){if(!cp)cp=new Audio();return cp}
+function unlockAudio(){try{var A=getAudio();A.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';var p=A.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function chain(items,done){var k=0;(function nx(){if(k>=items.length)return done&&done();var it=items[k++];say(it[0],it[1],function(){setTimeout(nx,350)},it[2])})()}
 function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=0;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
 function words(s){return String(s).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g,' ').split(/\s+/).filter(Boolean)}
@@ -84,7 +86,7 @@ function judge(turn,heard){
 function ring(on){
  if(!on){clearInterval(ring.t);return}
  try{var C=window.AudioContext||window.webkitAudioContext;ring.c=ring.c||new C();var c=ring.c;var b=function(){var o=c.createOscillator(),g=c.createGain();o.frequency.value=480;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.4)};b();ring.t=setInterval(b,1400)}catch(e){}}
-function start(el,w,ci){
+function start(el,w,ci){unlockAudio();
  var call=CALLS[w][ci],turns=call.turns,wk=W[w],E_=E;
  var state={i:0,stars:0,res:[],mic:!!SR,sec:0,tm:null,rec:null,live:true,tries:0};
  function esc(s){return E.esc(s)}
@@ -95,7 +97,7 @@ function start(el,w,ci){
   '<div class="acts"><button class="rd" id="dec">✖</button><button class="gr" id="ans">📞</button></div><p class="hintl">'+(SR?'اضغط الأخضر وتكلم مع مستر سام. محتاج مايك.':'المتصفح ده ما يدعمش المايك: هتكلمه وتختار بالأزرار.')+'</p></div>';
   ring(true);
   document.getElementById('dec').onclick=function(){stop();location.hash='#/call'};
-  document.getElementById('ans').onclick=function(){ring(false);state.live=true;begin()}}
+  document.getElementById('ans').onclick=function(){unlockAudio();ring(false);state.live=true;begin()}}
  function top(){return '<div class="ctop"><span class="tm" id="tm">'+('0'+Math.floor(state.sec/60)).slice(-2)+':'+('0'+state.sec%60).slice(-2)+'</span><span>Mister Sam 🧑‍🏫</span><span>⭐ '+state.stars+'</span></div>'}
   function begin(){
   state.tm=setInterval(function(){state.sec++;var t=document.getElementById('tm');if(t)t.textContent=('0'+Math.floor(state.sec/60)).slice(-2)+':'+('0'+state.sec%60).slice(-2)},1000);
