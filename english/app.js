@@ -37,7 +37,7 @@ function setTab(t){document.querySelectorAll('#tabs a').forEach(function(a){a.cl
 function home(){
  setTab('home');var n=nextDay(),w=Math.floor(n/6),d=n%6,wk=W[w],di=D.dayInfo[d];
  var all=doneCount(),pct=Math.round(all/24*100),fin=all>=24;
- var h='<div class="stats"><div class="stat"><b>'+streak()+'🔥</b><span>أيام متتالية</span></div><div class="stat"><b>'+all+'/24</b><span>دروس خلصت</span></div><div class="stat"><b>'+stars()+'⭐</b><span>نجوم الاختبار</span></div></div>';
+ var h='<div class="owlhero"><img class="oimg" src="icons/owl.jpg" alt="المستر البومة" width="150" height="150"><br><div class="obub">'+(streak()>1?'أهلاً حمزة! '+streak()+' أيام ورا بعض، برافو! ':'أهلاً حمزة! ')+'جاهز نتكلم إنجليزي النهاردة؟ 🦉</div></div><div class="stats"><div class="stat"><b>'+streak()+'🔥</b><span>أيام متتالية</span></div><div class="stat"><b>'+all+'/24</b><span>دروس خلصت</span></div><div class="stat"><b>'+stars()+'⭐</b><span>نجوم الاختبار</span></div></div>';
  h+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
  h+='<div class="hero c'+wk.n+'" style="margin-top:14px"><span class="ico">'+di.icon+'</span><div><div class="n">'+(fin?'خلصت الأربع أسابيع! 🎉':'درس اليوم · أسبوع '+wk.n+' · يوم '+(d+1))+'</div><div class="t">'+di.t+'</div><div class="s">'+esc(wk.title)+'</div></div></div>';
  h+='<p class="sm" style="margin:0 4px 10px">'+esc(di.x)+'</p>';
