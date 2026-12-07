@@ -65,3 +65,6 @@ details summary{color:var(--blue)}
 .sbub{display:flex;gap:10px;align-items:center;background:#eef6ff;border:2px solid var(--bd);border-radius:22px;padding:10px;margin:8px 0}.sbub img{border-radius:50%;flex:0 0 52px}.sbub>div{flex:1}.sbub .en{font-size:19px;font-weight:800;text-align:left}.sbub.me{background:#fff4e2;border-color:#f6d9a6;flex-direction:row-reverse}
 .sopt{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left}.sopt .oe{font-size:28px}
 .hats{grid-template-columns:repeat(3,minmax(0,1fr))}.stk{grid-template-columns:repeat(5,minmax(0,1fr))}.hatb,.sk2{min-width:0;overflow:hidden}.hatb small,.sk2 small{font-size:11px}
+
+a,button,.tile,.opt,.chip,.sb{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.goal{margin:6px 4px 10px;font-size:14px;color:#1d3b66}.gbar{height:10px;background:#d6e8fb;border-radius:9px;overflow:hidden;margin-top:4px}.gbar i{display:block;height:100%;background:#0fa89a;border-radius:9px}
