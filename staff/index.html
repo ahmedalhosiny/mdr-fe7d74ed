@@ -115,7 +115,8 @@ body.night .win .cloud{opacity:.35}
 .plantbox .leaf:nth-child(2){height:32px; animation-delay:.5s; background:#57b379}
 .plantbox .leaf:nth-child(3){animation-delay:1s}
 .frames{display:flex; gap:8px}
-.frame{width:34px; height:42px; border-radius:6px; border:3px solid #3a2c1e; background:linear-gradient(145deg,#22304e,#1a2438); display:grid; place-items:center; font-size:14px}
+.frame{width:34px; height:42px; border-radius:6px; border:3px solid #3a2c1e; background:linear-gradient(145deg,#22304e,#1a2438); display:grid; place-items:center}
+.frame svg{width:18px; height:18px; display:block}
 .sign{margin-top:10px; text-align:center; position:relative; z-index:2}
 .sign .plaque{display:inline-block; background:#1b2130; border:1px solid var(--line); border-inline-start:4px solid var(--blue); border-radius:10px; padding:6px 18px; font-size:13px; font-weight:800; position:relative}
 .sign .plaque::before,.sign .plaque::after{content:""; position:absolute; top:-10px; width:2px; height:10px; background:#3a4360}
@@ -237,7 +238,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
       <div class="fan"><div class="cord"></div><div class="hub"></div><div class="blades"><i></i><i></i><i></i></div></div>
       <div class="wall-row">
         <div class="win"><i class="glass"></i><span class="sun"></span><span class="moon"></span><span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><svg class="cloud" width="34" height="16" viewBox="0 0 34 16"><path d="M6 14 a5 5 0 0 1 2-9 a6 6 0 0 1 11-2 a5 5 0 0 1 9 3 a4 4 0 0 1 -1 8 z" fill="#f4f6fb"/></svg></div>
-        <div class="frames"><div class="frame">🏆</div><div class="frame">📜</div></div>
+        <div class="frames"><div class="frame"><svg viewBox="0 0 24 24" fill="none" stroke="#e9b44c" stroke-width="1.8" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1 -10 0z"/><path d="M7 5H4.5a2.5 2.5 0 0 0 2.6 4M17 5h2.5a2.5 2.5 0 0 1 -2.6 4"/><line x1="12" y1="14" x2="12" y2="17"/><path d="M8.5 20h7l-1-3h-5z"/></svg></div><div class="frame"><svg viewBox="0 0 24 24" fill="none" stroke="#8baaf9" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="4" width="12" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="12.5" x2="15" y2="12.5"/><line x1="9" y1="16" x2="13" y2="16"/></svg></div></div>
         <div class="clockw"><span class="h" id="chH"></span><span class="m" id="chM"></span></div>
         <div class="shelf"><div class="books" id="books"></div><div class="plank"></div></div>
         <div class="plantbox"><div><span class="leaf"></span><span class="leaf"></span><span class="leaf"></span></div><div class="pot"></div></div>
@@ -429,12 +430,12 @@ function walkerSVG(){
  </svg>`;}
 /* zone wall decor */
 function zoneDeco(z){
- if(z==='z1')return `<div class="frames"><div class="frame">💡</div><div class="frame">🎨</div></div><div class="shelf"><div class="books"><i style="height:20px;background:#4a75e6"></i><i style="height:24px;background:#8baaf9"></i><i style="height:18px;background:#e9b44c"></i></div><div class="plank"></div></div>`;
- if(z==='z2')return `<svg width="46" height="42" viewBox="0 0 46 42"><rect x="4" y="2" width="38" height="38" rx="5" fill="#11151f" stroke="#2a3350"/><rect class="led" x="10" y="8" width="6" height="3" fill="#6fcf97"/><rect class="led" x="10" y="15" width="6" height="3" fill="#4a75e6" style="animation-delay:.4s"/><rect class="led" x="10" y="22" width="6" height="3" fill="#e9b44c" style="animation-delay:.8s"/><rect class="led" x="10" y="29" width="6" height="3" fill="#6fcf97" style="animation-delay:1.2s"/><line x1="20" y1="9" x2="36" y2="9" stroke="#2a3350" stroke-width="2"/><line x1="20" y1="16" x2="36" y2="16" stroke="#2a3350" stroke-width="2"/><line x1="20" y1="23" x2="36" y2="23" stroke="#2a3350" stroke-width="2"/><line x1="20" y1="30" x2="36" y2="30" stroke="#2a3350" stroke-width="2"/></svg><div class="frames"><div class="frame">📦</div></div>`;
- if(z==='z3')return `<svg width="70" height="34" viewBox="0 0 70 34"><rect x="2" y="12" width="66" height="16" rx="8" fill="#2a3350"/><rect x="6" y="4" width="58" height="12" rx="6" fill="#31405e"/><rect x="10" y="16" width="16" height="8" rx="4" fill="#3a4767"/><rect x="44" y="16" width="16" height="8" rx="4" fill="#3a4767"/></svg><div class="frames"><div class="frame">☕</div></div>`;
+ if(z==='z1')return `<div class="frames"><div class="frame"><svg viewBox="0 0 24 24" fill="none" stroke="#e9b44c" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 -3.5 10.9c.8.6 1.5 1.6 1.5 2.6v.5h4v-.5c0-1 .7-2 1.5-2.6A6 6 0 0 0 12 3z"/><line x1="10" y1="20" x2="14" y2="20"/></svg></div><div class="frame"><svg viewBox="0 0 24 24" fill="none" stroke="#8baaf9" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-.8 2-1.8 0-1.4-1.2-1.8-1.2-3 0-1 .8-1.7 2-1.7h1.7A4.5 4.5 0 0 0 21 10c-.5-4-4.5-7-9-7z" stroke-linecap="round"/><circle cx="7.5" cy="11" r="1.1" fill="#4a75e6" stroke="none"/><circle cx="10.5" cy="7" r="1.1" fill="#4a75e6" stroke="none"/><circle cx="15" cy="7" r="1.1" fill="#4a75e6" stroke="none"/></svg></div></div><div class="shelf"><div class="books"><i style="height:20px;background:#4a75e6"></i><i style="height:24px;background:#8baaf9"></i><i style="height:18px;background:#3a5fc0"></i></div><div class="plank"></div></div>`;
+ if(z==='z2')return `<svg width="46" height="42" viewBox="0 0 46 42"><rect x="4" y="2" width="38" height="38" rx="5" fill="#11151f" stroke="#2a3350"/><rect class="led" x="10" y="8" width="6" height="3" fill="#6fcf97"/><rect class="led" x="10" y="15" width="6" height="3" fill="#4a75e6" style="animation-delay:.4s"/><rect class="led" x="10" y="22" width="6" height="3" fill="#e9b44c" style="animation-delay:.8s"/><rect class="led" x="10" y="29" width="6" height="3" fill="#6fcf97" style="animation-delay:1.2s"/><line x1="20" y1="9" x2="36" y2="9" stroke="#2a3350" stroke-width="2"/><line x1="20" y1="16" x2="36" y2="16" stroke="#2a3350" stroke-width="2"/><line x1="20" y1="23" x2="36" y2="23" stroke="#2a3350" stroke-width="2"/><line x1="20" y1="30" x2="36" y2="30" stroke="#2a3350" stroke-width="2"/></svg><div class="frames"><div class="frame"><svg viewBox="0 0 24 24" fill="none" stroke="#8baaf9" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div></div>`;
+ if(z==='z3')return `<svg width="70" height="34" viewBox="0 0 70 34"><rect x="2" y="12" width="66" height="16" rx="8" fill="#2a3350"/><rect x="6" y="4" width="58" height="12" rx="6" fill="#31405e"/><rect x="10" y="16" width="16" height="8" rx="4" fill="#3a4767"/><rect x="44" y="16" width="16" height="8" rx="4" fill="#3a4767"/></svg><div class="frames"><div class="frame"><svg viewBox="0 0 24 24" fill="none" stroke="#dfe6f5" stroke-width="1.8" stroke-linecap="round"><path d="M5 8h11v8a4 4 0 0 1 -4 4h-3a4 4 0 0 1 -4 -4z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 5v-1.5M12 5v-1.5"/></svg></div></div>`;
  if(z==='z4')return `<svg width="60" height="40" viewBox="0 0 60 40"><rect x="2" y="2" width="56" height="32" rx="4" fill="#f4f6fb"/><path d="M8 26 l10 -10 l8 6 l12 -14" stroke="#4a75e6" stroke-width="2.5" fill="none"/><line x1="8" y1="10" x2="24" y2="10" stroke="#c6d2ea" stroke-width="2"/><rect x="14" y="34" width="32" height="3" fill="#8a5a3b"/></svg>`;
- if(z==='z5')return `<div class="shelf"><div class="books"><i style="height:22px;background:#e9b44c"></i><i style="height:18px;background:#6fcf97"></i><i style="height:24px;background:#4a75e6"></i><i style="height:16px;background:#8baaf9"></i><i style="height:20px;background:#e5736a"></i></div><div class="plank"></div></div><div class="frames"><div class="frame">🪶</div></div>`;
- if(z==='z6')return `<div class="frames"><div class="frame">🗄️</div></div><div class="plantbox"><div><span class="leaf"></span><span class="leaf"></span></div><div class="pot"></div></div>`;
+ if(z==='z5')return `<div class="shelf"><div class="books"><i style="height:22px;background:#3a5fc0"></i><i style="height:18px;background:#6b7fd6"></i><i style="height:24px;background:#4a75e6"></i><i style="height:16px;background:#8baaf9"></i><i style="height:20px;background:#2f4d9e"></i></div><div class="plank"></div></div><div class="frames"><div class="frame"><svg viewBox="0 0 24 24" fill="none" stroke="#8baaf9" stroke-width="1.8" stroke-linecap="round"><path d="M18 4c-4 0-8 3-9.5 8L5 20l1.5-1.5L8 19c5-1 8.5-5 9-9.5l1-5.5z"/><line x1="9" y1="14" x2="15" y2="9"/></svg></div></div>`;
+ if(z==='z6')return `<div class="frames"><div class="frame"><svg viewBox="0 0 24 24" fill="none" stroke="#8793b3" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="10.5" y1="6" x2="13.5" y2="6"/><line x1="10.5" y1="12" x2="13.5" y2="12"/><line x1="10.5" y1="18" x2="13.5" y2="18"/></svg></div></div><div class="plantbox"><div><span class="leaf"></span><span class="leaf"></span></div><div class="pot"></div></div>`;
  return '';}
 const ZONES=[
  {cls:'z1',title:'قسم الإبداع والذكاء',sub:'الأفكار والتصميم والصوت والفيديو',items:()=>DATA.tools.slice(0,6),pre:'t'},
@@ -476,7 +477,7 @@ backdrop.onclick=hideSheet;document.getElementById('shClose').onclick=hideSheet;
 function render(){
  document.getElementById('updated').textContent='آخر تحديث '+DATA.updated;
  /* lobby books */
- document.getElementById('books').innerHTML=['#4a75e6','#e9b44c','#6fcf97','#8baaf9','#e5736a','#5b85f0'].map((c,i)=>`<i style="height:${16+((i*7)%12)}px;background:${c}"></i>`).join('');
+ document.getElementById('books').innerHTML=['#4a75e6','#3a5fc0','#5b85f0','#2f4d9e','#6b7fd6','#8baaf9'].map((c,i)=>`<i style="height:${16+((i*7)%12)}px;background:${c}"></i>`).join('');
  /* motes */
  document.getElementById('motes').innerHTML=Array.from({length:7},(_,i)=>`<i style="inset-inline-start:${8+i*13}%; top:${58+((i*17)%34)}%; animation-delay:${i*1.4}s"></i>`).join('');
  /* receptionist */
@@ -534,5 +535,5 @@ function render(){
 function open(){lockEl.style.display='none';appEl.style.display='block';render();}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
-</body>
+<script>document.getElementById("lock").style.display="none";document.getElementById("app").style.display="block";render();</script><script>document.getElementById("lock").style.display="none";document.getElementById("app").style.display="block";render();</script></body>
 </html>
