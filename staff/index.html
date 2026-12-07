@@ -32,7 +32,7 @@ body{background:var(--bg); color:var(--ink); font-family:-apple-system,"SF Arabi
 @keyframes bob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-2.5px)}}
 @keyframes blink{0%,91%,100%{transform:scaleY(1)} 94%{transform:scaleY(.08)}}
 @keyframes type{0%,100%{transform:rotate(0)} 50%{transform:rotate(-9deg)}}
-@keyframes steamUp{0%{transform:translateY(0); opacity:0} 30%{opacity:.8} 100%{transform:translateY(-10px); opacity:0}}
+@keyframes steamUp{0%{transform:translateY(0) scale(.8); opacity:0} 30%{opacity:.8} 100%{transform:translateY(-10px) scale(1.25); opacity:0}}
 @keyframes hop{0%,100%{transform:translateY(0)} 40%{transform:translateY(-14px) scale(1.05)} 70%{transform:translateY(0) scale(.96)}}
 @keyframes wobble{0%,100%{transform:rotate(0)} 25%{transform:rotate(-1.6deg)} 60%{transform:rotate(1.2deg)}}
 @keyframes sway{0%,100%{transform:rotate(-2.5deg)} 50%{transform:rotate(2.5deg)}}
@@ -43,6 +43,10 @@ body{background:var(--bg); color:var(--ink); font-family:-apple-system,"SF Arabi
 @keyframes mote{0%{transform:translateY(0); opacity:0} 15%{opacity:.5} 85%{opacity:.4} 100%{transform:translateY(-70px); opacity:0}}
 @keyframes cloudDrift{from{transform:translateX(-30px)} to{transform:translateX(130px)}}
 @keyframes fanSpin{to{transform:rotate(360deg)}}
+@keyframes scrFade{0%,42%{opacity:0}52%,88%{opacity:.9}100%{opacity:0}}
+@keyframes monPulse{0%,100%{opacity:.12} 50%{opacity:.3}}
+@keyframes rainFall{from{transform:translateY(-12px); opacity:0} 20%{opacity:.6} to{transform:translateY(88px); opacity:0}}
+@keyframes sunDrift{0%,100%{transform:translate(0,0)} 50%{transform:translate(10px,4px)}}
 @keyframes sheetup{from{transform:translateY(60px); opacity:0} to{transform:none; opacity:1}}
 @keyframes ledB{0%,100%{opacity:1} 50%{opacity:.25}}
 @keyframes lookSide{0%,88%,100%{transform:translateX(0)} 92%,96%{transform:translateX(1.6px)}}
@@ -178,6 +182,18 @@ body.night .zlamp .glowz{opacity:.85}
 .desk .glowdot{animation:flick 3s infinite}
 .desk .floaty{animation:bob 2.8s ease-in-out infinite}
 .desk .led{animation:ledB 1.6s infinite}
+.desk .scr2{animation:scrFade 6s ease-in-out infinite}
+.desk .monGlow{animation:monPulse 4s ease-in-out infinite}
+.desk.spot .zglow{opacity:1 !important}
+.desk.spot .ch{transform:translateY(-4px)}
+#zones .zone{transition:opacity .25s}
+.win .sun{animation:sunDrift 24s ease-in-out infinite}
+.win .moon{animation:sunDrift 24s ease-in-out infinite}
+.win .star{transition:opacity 1s}
+.win .rl{position:absolute; top:0; width:1.5px; height:10px; background:#bcd9f2; opacity:0; border-radius:2px}
+body.night .win .rl{animation:rainFall 1.3s linear infinite}
+.win .rl.r2{animation-delay:.4s !important}.win .rl.r3{animation-delay:.8s !important}
+body.night .glow{background:radial-gradient(520px 320px at 85% -60px,#4a75e62e,transparent 70%),radial-gradient(460px 300px at 0% 110%,#5aa9e61f,transparent 70%),linear-gradient(#1a244766,#0c0f1600)}
 .desk.dimmed{opacity:.18; filter:grayscale(.8); pointer-events:none}
 .zone.sleepy .desk .ch{animation-duration:5.5s}
 .zone.sleepy .desk{opacity:.85}
@@ -237,7 +253,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
     <div class="room-wall">
       <div class="fan"><div class="cord"></div><div class="hub"></div><div class="blades"><i></i><i></i><i></i></div></div>
       <div class="wall-row">
-        <div class="win"><i class="glass"></i><span class="sun"></span><span class="moon"></span><span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><svg class="cloud" width="34" height="16" viewBox="0 0 34 16"><path d="M6 14 a5 5 0 0 1 2-9 a6 6 0 0 1 11-2 a5 5 0 0 1 9 3 a4 4 0 0 1 -1 8 z" fill="#f4f6fb"/></svg></div>
+        <div class="win"><i class="glass"></i><span class="sun"></span><span class="moon"></span><span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><i class="rl" style="inset-inline-start:22%"></i><i class="rl r2" style="inset-inline-start:52%"></i><i class="rl r3" style="inset-inline-start:78%"></i><svg class="cloud" width="34" height="16" viewBox="0 0 34 16"><path d="M6 14 a5 5 0 0 1 2-9 a6 6 0 0 1 11-2 a5 5 0 0 1 9 3 a4 4 0 0 1 -1 8 z" fill="#f4f6fb"/></svg></div>
         <div class="frames"><div class="frame"><svg viewBox="0 0 24 24" fill="none" stroke="#e9b44c" stroke-width="1.8" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1 -10 0z"/><path d="M7 5H4.5a2.5 2.5 0 0 0 2.6 4M17 5h2.5a2.5 2.5 0 0 1 -2.6 4"/><line x1="12" y1="14" x2="12" y2="17"/><path d="M8.5 20h7l-1-3h-5z"/></svg></div><div class="frame"><svg viewBox="0 0 24 24" fill="none" stroke="#8baaf9" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="4" width="12" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="12.5" x2="15" y2="12.5"/><line x1="9" y1="16" x2="13" y2="16"/></svg></div></div>
         <div class="clockw"><span class="h" id="chH"></span><span class="m" id="chM"></span></div>
         <div class="shelf"><div class="books" id="books"></div><div class="plank"></div></div>
@@ -290,7 +306,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
   <div class="sheet-role" id="shRole"></div>
   <span class="sheet-status" id="shStatus"></span>
   <p class="sheet-detail" id="shDetail"></p>
-  <a class="btn" id="shLink" target="_blank" rel="noopener" style="display:none"></a>
+  <div id="shLinks" style="display:grid;gap:10px"></div>
   <button class="sheet-close" id="shClose" type="button">قفل</button>
 </div>
 
@@ -345,11 +361,18 @@ const META={
  p12:{r:'منظم اليوم',a:'check',s:'بتتحدث كل يوم'}
 };
 const LINKS={
- p1:{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/',t:'فتح برنامج مدار'},
- p3:{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/office/',t:'فتح لوحة المكتب'},
- p4:{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/guide/',t:'فتح دليل العملاء'},
- p6:{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/english/',t:'فتح برنامج الإنجليزي'},
- hub:{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/list/',t:'فتح قائمة شغلنا وأدواتنا'}
+ p1:[{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/',t:'فتح برنامج مدار'},{u:'https://files.instinct.com/k0mnkt3e5z0r',t:'متابعة ديون العملاء'}],
+ p2:[{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/team/',t:'فتح نسخة الزملاء'}],
+ p3:[{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/office/',t:'فتح لوحة المكتب'}],
+ p4:[{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/guide/',t:'فتح دليل العملاء'}],
+ p5:[{u:'https://masrybadran.gumroad.com',t:'فتح متجر ريشة وحكاية'}],
+ p6:[{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/english/',t:'فتح برنامج الإنجليزي'}],
+ p7:[{u:'https://files.instinct.com/rlwtzf9z4uth',t:'فتح برنامج العربي'}],
+ p8:[{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/',t:'فتح مدار (نسخة اللاب)'}],
+ p9:[{u:'https://drive.google.com/drive/folders/1n-NisJl36GxxF2cAp0VwvG09brkIPp4e',t:'فتح حلقات الفيديو'}],
+ p10:[{u:'https://files.instinct.com/lb9olyoudld4',t:'فتح مصروفي'}],
+ p12:[{u:'https://files.instinct.com/pusuepbxri9x',t:'فتح لوحة المهام'}],
+ hub:[{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/list/',t:'فتح قائمة شغلنا وأدواتنا'}]
 };
 function acc(a){
  if(a==='ai')return `<line x1="60" y1="14" x2="60" y2="4" stroke="#4a75e6" stroke-width="2.5"/><circle class="glowdot" cx="60" cy="4" r="3.4" fill="#8baaf9"/><rect x="50" y="66" width="20" height="11" rx="2" fill="#0d1220"/><circle class="glowdot" cx="55" cy="71.5" r="1.4" fill="#4a75e6"/><circle class="glowdot" cx="60" cy="71.5" r="1.4" fill="#4a75e6" style="animation-delay:.3s"/><circle class="glowdot" cx="65" cy="71.5" r="1.4" fill="#4a75e6" style="animation-delay:.6s"/>`;
@@ -412,10 +435,12 @@ function charSVG(key,seed){
  <rect x="18" y="98" width="104" height="16" rx="5" fill="#3a2c1e"/>
  <rect x="18" y="98" width="104" height="6" rx="3" fill="#54402a"/>
  <rect x="18" y="104" width="104" height="2" fill="#2a2016" opacity=".7"/>
+ <ellipse class="monGlow" cx="105" cy="86" rx="18" ry="12" fill="#4a75e6"/>
  <rect x="92" y="76" width="26" height="17" rx="2.5" fill="#11151f"/>
  <rect x="94.5" y="78.5" width="21" height="12" rx="1.5" fill="#4a75e6" opacity=".85"/>
  <line x1="97" y1="82" x2="110" y2="82" stroke="#8baaf9" stroke-width="1.4" opacity=".9"/>
  <line x1="97" y1="85.5" x2="107" y2="85.5" stroke="#8baaf9" stroke-width="1.4" opacity=".6"/>
+ <g class="scr2" opacity="0"><rect x="97" y="86" width="3" height="3.5" fill="#bcd9f2"/><rect x="101.5" y="83.5" width="3" height="6" fill="#bcd9f2"/><rect x="106" y="81" width="3" height="8.5" fill="#bcd9f2"/><rect x="110.5" y="84.5" width="3" height="5" fill="#bcd9f2"/></g>
  <rect x="102" y="93" width="6" height="5" fill="#2a3350"/>
  <rect x="34" y="91" width="22" height="6" rx="2" fill="#2a3350"/>
  <rect x="27" y="88" width="10" height="8" rx="2.5" fill="#e9b44c"/>
@@ -459,7 +484,7 @@ function desk(it,pre){
  const d=document.createElement('button');
  d.type='button';d.className='desk';d.dataset.t=it.name+' '+it.detail+' '+m.r;
  d.innerHTML=`<span class="dot ${dotClass(it)}"></span><span class="scene">${charSVG(key,seed)}</span><span class="plate">${it.name}<small>${m.r}</small></span>`;
- d.onclick=()=>{
+ d.onclick=()=>{lastDesk=d;
   d.classList.remove('hop','wobble');void d.offsetWidth;d.classList.add(Math.random()<.5?'hop':'wobble');
   const old=d.querySelector('.bub');if(old)old.remove();
   const b=document.createElement('span');b.className='bub';b.textContent=m.s;d.appendChild(b);
@@ -467,6 +492,7 @@ function desk(it,pre){
   setTimeout(()=>showSheet(it,key),380);};
  return d;}
 const backdrop=document.getElementById('backdrop'),sheet=document.getElementById('sheet');
+let lastDesk=null;
 function showSheet(it,key){
  const m=META[key]||{r:'موظف'};
  document.getElementById('shChar').innerHTML=charSVG(key,((it.number||1)*3)+5);
@@ -476,12 +502,16 @@ function showSheet(it,key){
  if(it.value){st.style.display='';st.textContent=it.value;st.className='sheet-status '+(it.ok?'on':(/مستني/.test(it.value)?'wait':'off'));}
  else st.style.display='none';
  document.getElementById('shDetail').textContent=it.detail;
- const lk=LINKS[key];const lb=document.getElementById('shLink');
- if(lk){lb.style.display='';lb.href=lk.u;lb.textContent=lk.t;}else lb.style.display='none';
+ const lk=LINKS[key]||[];const lb=document.getElementById('shLinks');
+ lb.innerHTML=lk.map(x=>`<a class="btn" target="_blank" rel="noopener" href="${x.u}">${x.t}</a>`).join('');
  backdrop.classList.add('open');sheet.classList.add('open');
- document.querySelectorAll('.desk,.drawer').forEach(x=>{if(!x.classList.contains('dimmed'))x.style.opacity='.35';});}
+ document.querySelectorAll('#zones .zone').forEach(z=>{z.style.opacity=(lastDesk&&z.contains(lastDesk))?'1':'.45';});
+ document.querySelectorAll('.desk,.drawer').forEach(x=>{if(x!==lastDesk)x.style.opacity='.45';});
+ if(lastDesk){lastDesk.style.opacity='1';lastDesk.classList.add('spot');}}
 function hideSheet(){backdrop.classList.remove('open');sheet.classList.remove('open');
- document.querySelectorAll('.desk,.drawer').forEach(x=>x.style.opacity='');}
+ document.querySelectorAll('#zones .zone').forEach(z=>z.style.opacity='');
+ document.querySelectorAll('.desk,.drawer').forEach(x=>x.style.opacity='');
+ if(lastDesk)lastDesk.classList.remove('spot');}
 backdrop.onclick=hideSheet;document.getElementById('shClose').onclick=hideSheet;
 function render(){
  document.getElementById('updated').textContent='آخر تحديث '+DATA.updated;
@@ -490,7 +520,13 @@ function render(){
  /* motes */
  document.getElementById('motes').innerHTML=Array.from({length:7},(_,i)=>`<i style="inset-inline-start:${8+i*13}%; top:${58+((i*17)%34)}%; animation-delay:${i*1.4}s"></i>`).join('');
  /* receptionist */
- document.getElementById('reception').innerHTML=charSVG('p12',29);
+ const rec=document.getElementById('reception');rec.innerHTML=charSVG('p12',29);
+ const hr0=new Date().getHours();
+ const greet=document.createElement('div');
+ greet.style.cssText='position:absolute; top:-6px; inset-inline-start:0; background:#f4f6fb; color:#1a2233; font-size:11px; font-weight:800; border-radius:12px 12px 12px 2px; padding:5px 10px; white-space:nowrap; animation:bubbleIn .3s .8s both';
+ greet.textContent=(hr0>=5&&hr0<12)?'صباح الخير! اتفضل':(hr0<18?'أهلاً بيك! اتفضل':'مساء الخير! اتفضل');
+ const recWrap=rec.parentElement;recWrap.style.position='relative';recWrap.appendChild(greet);
+ setTimeout(()=>{greet.style.transition='opacity .6s';greet.style.opacity='0';},5200);
  const zc=document.getElementById('zones');zc.innerHTML='';
  ZONES.forEach(z=>{
   const cls=z.cls.split(' ')[0];
@@ -521,7 +557,7 @@ function render(){
  document.getElementById('rules').innerHTML=DATA.rules.map(r=>`<li>${r}</li>`).join('');
  document.getElementById('closing').textContent=DATA.closing;
  document.getElementById('walker').innerHTML=walkerSVG();
- const hl=document.getElementById('hubLink');hl.href=LINKS.hub.u;hl.textContent='قائمة الأدوات ←';
+ const hl=document.getElementById('hubLink');hl.href=LINKS.hub[0].u;hl.textContent='قائمة الأدوات ←';
  document.getElementById('q').addEventListener('input',e=>{
   const t=e.target.value.trim();
   document.querySelectorAll('#zones .zone').forEach(z=>{
