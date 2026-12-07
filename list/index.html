@@ -4,51 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>شغلنا وأدواتنا</title>
-<meta name="description" content="قائمة شغلنا وأدواتنا، محدثة يوميًا">
-<meta name="theme-color" content="#f4efec">
+<meta name="description" content="مكتب شغلنا وأدواتنا، محدث يوميًا">
+<meta name="theme-color" content="#0c0f16">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="شغلنا وأدواتنا">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
 :root{
-  --sand:#f4efec; --page:#ffffff; --ink:#251f21; --ink2:#585254;
-  --teal:#73a89a; --teal-ink:#4f7f71; --red:#ed313e; --hair:#eae9ea;
+  --bg:#0c0f16; --bg2:#11151f; --card:#161b28; --card2:#1b2130;
+  --line:#ffffff14; --ink:#e6ebf8; --mut:#8793b3;
+  --blue:#4a75e6; --blue2:#8baaf9; --on:#6fcf97; --wait:#e9b44c; --off:#8793b3; --bad:#e5736a;
+  --r:22px; --sb:env(safe-area-inset-bottom); --st:env(safe-area-inset-top);
 }
-*{box-sizing:border-box; margin:0; padding:0}
-body{background:var(--sand); color:var(--ink); font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; line-height:1.7; -webkit-text-size-adjust:100%}
-.wrap{max-width:640px; margin:0 auto; padding:16px 16px 48px}
-.card{background:var(--page); border-radius:20px; padding:20px; margin-top:14px; box-shadow:0 1px 3px rgba(37,31,33,.06)}
-h1{font-size:26px; font-weight:700}
-h2{font-size:19px; font-weight:700; margin-bottom:6px}
-.date{color:var(--teal-ink); font-weight:600; font-size:14px; margin-top:6px}
-.intro{color:var(--ink2); font-size:14px; margin-top:10px}
-.row{display:flex; gap:10px; align-items:flex-start; padding:12px 0; border-top:1px solid var(--hair)}
-.row:first-of-type{border-top:none}
-.num{color:var(--ink2); font-size:13px; min-width:20px; padding-top:2px}
-.body{flex:1}
-.name{font-weight:700; font-size:15px}
-.detail{color:var(--ink2); font-size:13.5px; margin-top:2px}
-.pill{white-space:nowrap; font-size:12px; font-weight:700; border-radius:999px; padding:2px 10px; margin-top:2px}
-.pill.on{background:#e7f0ed; color:var(--teal-ink)}
-.pill.off{background:#f3f1f0; color:var(--ink2)}
-.filter{width:100%; padding:12px 14px; border:1px solid var(--hair); border-radius:12px; font-size:15px; font-family:inherit; margin-top:12px; background:#fff}
-a.btn{display:block; text-align:center; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; border-radius:12px; padding:12px; margin-top:10px; font-size:15px}
-.small{font-size:12.5px; color:var(--ink2)}
-ol.rules{padding-right:20px}
-ol.rules li{margin:8px 0; font-size:14px}
+*{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none}
+body{background:var(--bg); color:var(--ink); font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif; line-height:1.7; min-height:100dvh}
+.glow{position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(520px 320px at 85% -60px,#4a75e626,transparent 70%),
+             radial-gradient(460px 300px at 0% 110%,#5aa9e61a,transparent 70%)}
+.wrap{max-width:560px; margin:0 auto; padding:calc(var(--st) + 18px) 16px calc(40px + var(--sb)); position:relative; z-index:1}
+
+@keyframes up{from{opacity:0; transform:translateY(16px) scale(.98)} to{opacity:1; transform:none}}
+@keyframes pop{0%{transform:scale(.6); opacity:0} 70%{transform:scale(1.08)} 100%{transform:scale(1); opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #6fcf9766} 50%{box-shadow:0 0 0 6px #6fcf9700}}
+@keyframes bob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)}}
+@keyframes sheetup{from{transform:translateY(60px); opacity:0} to{transform:none; opacity:1}}
+.stg>*{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.stg>*:nth-child(1){animation-delay:.04s}.stg>*:nth-child(2){animation-delay:.09s}.stg>*:nth-child(3){animation-delay:.14s}.stg>*:nth-child(4){animation-delay:.19s}.stg>*:nth-child(5){animation-delay:.24s}.stg>*:nth-child(6){animation-delay:.29s}.stg>*:nth-child(7){animation-delay:.34s}.stg>*:nth-child(8){animation-delay:.39s}
+
+.top{margin-bottom:14px}
+.hello{font-size:13px; color:var(--mut)}
+h1{font-size:28px; line-height:1.2; font-weight:800; background:linear-gradient(120deg,var(--ink),var(--blue2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.date{color:var(--on); font-size:13px; font-weight:700; margin-top:2px}
+.intro{color:var(--mut); font-size:13.5px; margin-top:8px}
+.search{width:100%; margin-top:12px; padding:13px 16px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:15px; font-family:inherit; outline:none}
+.search::placeholder{color:var(--mut)}
+
+.zone{margin-top:26px}
+.zone-head{display:flex; align-items:center; gap:10px; margin-bottom:12px}
+.zone-emoji{font-size:22px}
+.zone-title{font-size:17px; font-weight:800}
+.zone-count{color:var(--mut); font-size:12.5px; font-weight:600}
+.lamp{position:relative; height:4px; border-radius:99px; background:linear-gradient(90deg,#4a75e600,#4a75e655,#4a75e600); margin-bottom:12px}
+
+.desks{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.desk{position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px 12px 12px; cursor:pointer; transition:transform .15s ease, border-color .15s ease; text-align:right; font-family:inherit; color:inherit; width:100%}
+.desk:active{transform:scale(.97); border-color:#4a75e655}
+.desk-emoji{font-size:26px; display:block; animation:bob 3.4s ease-in-out infinite}
+.desk:nth-child(2n) .desk-emoji{animation-delay:.6s}
+.desk:nth-child(3n) .desk-emoji{animation-delay:1.2s}
+.desk-name{font-size:13.5px; font-weight:700; margin-top:8px; line-height:1.4}
+.dot{position:absolute; top:12px; inset-inline-end:12px; width:9px; height:9px; border-radius:99px}
+.dot.on{background:var(--on); animation:pulse 2.2s infinite}
+.dot.wait{background:var(--wait)}
+.dot.off{background:#3a4360}
+
+.archive .desk{opacity:.85}
+.rules-card, .install-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px}
+ol.rules{padding-inline-start:20px}
+ol.rules li{margin:8px 0; font-size:13.5px; color:var(--ink)}
+.note{margin-top:12px; background:var(--card2); border-radius:14px; padding:10px 12px; font-size:12.5px; color:var(--mut)}
+a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--blue),var(--blue2)); color:#fff; text-decoration:none; font-weight:800; border-radius:16px; padding:13px; margin-top:12px; font-size:15px}
+.foot{text-align:center; color:var(--mut); font-size:12px; margin-top:22px}
+
+/* detail sheet */
+.backdrop{position:fixed; inset:0; background:#06080db3; z-index:20; opacity:0; pointer-events:none; transition:opacity .2s}
+.backdrop.open{opacity:1; pointer-events:auto}
+.sheet{position:fixed; inset-inline:0; bottom:0; z-index:21; max-width:560px; margin:0 auto;
+  background:var(--bg2); border:1px solid var(--line); border-bottom:none; border-radius:26px 26px 0 0;
+  padding:18px 20px calc(24px + var(--sb)); transform:translateY(105%); transition:transform .28s cubic-bezier(.2,.8,.2,1); max-height:78dvh; overflow-y:auto}
+.sheet.open{transform:none; animation:sheetup .28s cubic-bezier(.2,.8,.2,1)}
+.grip{width:44px; height:5px; border-radius:99px; background:#ffffff2b; margin:0 auto 14px}
+.sheet-emoji{font-size:34px}
+.sheet-name{font-size:19px; font-weight:800; margin-top:6px}
+.sheet-status{display:inline-block; margin-top:8px; font-size:12px; font-weight:800; border-radius:999px; padding:3px 12px}
+.sheet-status.on{background:#6fcf9722; color:var(--on)}
+.sheet-status.wait{background:#e9b44c22; color:var(--wait)}
+.sheet-status.off{background:#ffffff14; color:var(--mut)}
+.sheet-detail{color:var(--mut); font-size:14px; margin-top:12px}
+.sheet-close{width:100%; margin-top:16px; padding:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:14px; font-size:14px; font-weight:700; font-family:inherit; cursor:pointer}
+
 /* lock */
-#lock{position:fixed; inset:0; background:var(--sand); display:flex; align-items:center; justify-content:center; padding:20px; z-index:10}
-#lock .box{background:#fff; border-radius:20px; padding:28px 22px; width:100%; max-width:360px; text-align:center; box-shadow:0 2px 10px rgba(37,31,33,.08)}
-#lock h1{font-size:22px}
-#lock p{color:var(--ink2); font-size:14px; margin:10px 0 16px}
-#lock input{width:100%; padding:14px; font-size:22px; text-align:center; letter-spacing:6px; border:1px solid var(--hair); border-radius:12px; font-family:inherit}
-#lock button{width:100%; margin-top:12px; padding:13px; border:none; border-radius:12px; background:var(--teal); color:#fff; font-size:16px; font-weight:700; font-family:inherit; cursor:pointer}
-#lock .err{color:var(--red); font-size:13px; margin-top:10px; min-height:18px}
+#lock{position:fixed; inset:0; background:var(--bg); display:flex; align-items:center; justify-content:center; padding:20px; z-index:30}
+#lock .box{background:var(--card); border:1px solid var(--line); border-radius:26px; padding:28px 22px; width:100%; max-width:360px; text-align:center; animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
+#lock h1{font-size:22px; -webkit-text-fill-color:var(--ink); color:var(--ink); background:none}
+#lock p{color:var(--mut); font-size:14px; margin:10px 0 16px}
+#lock input{width:100%; padding:14px; font-size:22px; text-align:center; letter-spacing:6px; border:1px solid var(--line); border-radius:14px; background:var(--bg2); color:var(--ink); font-family:inherit; outline:none}
+#lock button{width:100%; margin-top:12px; padding:13px; border:none; border-radius:14px; background:linear-gradient(120deg,var(--blue),var(--blue2)); color:#fff; font-size:16px; font-weight:800; font-family:inherit; cursor:pointer}
+#lock .err{color:var(--bad); font-size:13px; margin-top:10px; min-height:18px}
 #app{display:none}
-.note{background:#faf7f5; border-radius:12px; padding:12px 14px; font-size:13px; color:var(--ink2); margin-top:12px}
+.empty{color:var(--mut); text-align:center; padding:18px; font-size:13.5px; display:none}
 </style>
 </head>
 <body>
@@ -56,48 +104,80 @@ ol.rules li{margin:8px 0; font-size:14px}
 <div id="lock">
   <div class="box">
     <h1>شغلنا وأدواتنا</h1>
-    <p id="lockMsg">اكتب الكود عشان تفتح القائمة</p>
+    <p id="lockMsg">اكتب الكود عشان تفتح المكتب</p>
     <input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
     <button id="go" type="button">فتح</button>
     <div class="err" id="lockErr"></div>
-    <p class="small" style="margin-top:14px">القائمة دي فيها أسماء حساباتنا ومشاريعنا، عشان كده مقفولة بكود.</p>
+    <p style="margin-top:14px; font-size:12px">المكتب ده فيه أسماء حساباتنا ومشاريعنا، عشان كده مقفول بكود.</p>
   </div>
 </div>
 
 <div id="app">
+<div class="glow"></div>
 <div class="wrap">
-  <div class="card">
-    <h1>قائمة شغلنا وأدواتنا</h1>
+  <div class="top stg">
+    <div class="hello">مكتب الشغل</div>
+    <h1>شغلنا وأدواتنا</h1>
     <div class="date" id="updated"></div>
-    <p class="intro">كل اللي اشتغلنا عليه من أول ديسمبر، وكل أداة بنستخدمها وليه وإزاي وحالتها، في مكان واحد. القائمة بتتحدث يوميًا.</p>
-    <input class="filter" id="q" type="search" placeholder="دوّر على أداة أو مشروع...">
+    <p class="intro">كل أداة ومشروع قاعد على مكتبه. دوس على أي مكتب تشوف تفاصيله. المكتب بيتحدث يوميًا.</p>
+    <input class="search" id="q" type="search" placeholder="دوّر على أداة أو مشروع...">
   </div>
 
-  <div class="card"><h2 id="toolsTitle"></h2><div id="tools"></div></div>
-  <div class="card"><h2 id="projectsTitle"></h2><div id="projects"></div>
-    <a class="btn" id="mainLink" target="_blank" rel="noopener">فتح برامج مدار</a>
-    <p class="small" style="margin-top:8px">الرابط الثابت للبرنامج ونسخة الزملاء ولوحة المكتب والدليل.</p>
-  </div>
-  <div class="card"><h2>شغل خلص أو اتلغى</h2><div id="closed"></div></div>
-  <div class="card"><h2>قواعد شغلنا</h2><ol class="rules" id="rules"></ol>
-    <div class="note">لقيت حاجة ناقصة أو غلط؟ قولها في الشات وأنا أصلحها في نفس اليوم.</div>
+  <div class="zone">
+    <div class="zone-head"><span class="zone-emoji">🛠️</span><span class="zone-title">مكتب الأدوات</span><span class="zone-count" id="toolsCount"></span></div>
+    <div class="lamp"></div>
+    <div class="desks stg" id="tools"></div>
+    <div class="empty" id="toolsEmpty">مفيش نتيجة بالاسم ده</div>
   </div>
 
-  <div class="card">
-    <h2>تثبيت التطبيق على الآيفون</h2>
-    <ol class="rules">
-      <li>افتح اللينك في سفاري (مش جوه واتساب).</li>
-      <li>دوس زر المشاركة (المربع اللي فيه سهم فوق).</li>
-      <li>اختار «إضافة إلى الشاشة الرئيسية».</li>
-      <li>دوس «إضافة». هتلاقي الأيقونة على شاشتك زي أي تطبيق، وتشتغل حتى من غير نت بعد أول فتحة.</li>
-    </ol>
+  <div class="zone">
+    <div class="zone-head"><span class="zone-emoji">🏗️</span><span class="zone-title">المشاريع الشغالة</span><span class="zone-count" id="projectsCount"></span></div>
+    <div class="lamp"></div>
+    <div class="desks stg" id="projects"></div>
+    <div class="empty" id="projectsEmpty">مفيش نتيجة بالاسم ده</div>
   </div>
 
-  <p class="small" style="text-align:center; margin-top:18px" id="closing"></p>
+  <div class="zone archive">
+    <div class="zone-head"><span class="zone-emoji">🗄️</span><span class="zone-title">الأرشيف</span><span class="zone-count">خلص أو اتلغى</span></div>
+    <div class="lamp"></div>
+    <div class="desks stg" id="closed"></div>
+  </div>
+
+  <div class="zone stg">
+    <div class="zone-head"><span class="zone-emoji">📏</span><span class="zone-title">قواعد شغلنا</span></div>
+    <div class="rules-card"><ol class="rules" id="rules"></ol>
+      <div class="note">لقيت حاجة ناقصة أو غلط؟ قولها في الشات وأنا أصلحها في نفس اليوم.</div>
+    </div>
+  </div>
+
+  <div class="zone stg">
+    <div class="zone-head"><span class="zone-emoji">📲</span><span class="zone-title">تثبيت المكتب على الآيفون</span></div>
+    <div class="install-card">
+      <ol class="rules">
+        <li>افتح اللينك في سفاري (مش جوه واتساب).</li>
+        <li>دوس زر المشاركة (المربع اللي فيه سهم فوق).</li>
+        <li>اختار «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li>
+        <li>هتلاقي الأيقونة على شاشتك زي أي تطبيق، ويشتغل حتى من غير نت بعد أول فتحة.</li>
+      </ol>
+      <a class="btn" id="mainLink" target="_blank" rel="noopener">فتح برامج مدار</a>
+    </div>
+  </div>
+
+  <p class="foot" id="closing"></p>
 </div>
 </div>
 
-<script src="data.js"></script>
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet">
+  <div class="grip"></div>
+  <div class="sheet-emoji" id="shEmoji"></div>
+  <div class="sheet-name" id="shName"></div>
+  <span class="sheet-status" id="shStatus"></span>
+  <p class="sheet-detail" id="shDetail"></p>
+  <button class="sheet-close" id="shClose" type="button">قفل</button>
+</div>
+
+<script src="data.js?v=2"></script>
 <script>
 const SALT = 'master-list-ahmed-v1';
 const KEY = 'ml-code-hash';
@@ -108,9 +188,8 @@ async function hash(t){
 const lockEl = document.getElementById('lock'), appEl = document.getElementById('app');
 const codeEl = document.getElementById('code'), msgEl = document.getElementById('lockMsg'), errEl = document.getElementById('lockErr');
 const saved = localStorage.getItem(KEY);
-let settingUp = !saved;
+let settingUp = !saved, firstTry = '';
 if (settingUp) msgEl.textContent = 'أول مرة: اختار كود من 4 أرقام أو أكتر، وهتفتح بيه كل مرة';
-let firstTry = '';
 async function submit(){
   const v = codeEl.value.trim();
   errEl.textContent = '';
@@ -128,26 +207,61 @@ async function submit(){
 document.getElementById('go').onclick = submit;
 codeEl.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
 
-function row(item, i){
-  const pill = item.value ? `<span class="pill ${item.ok ? 'on' : 'off'}">${item.value}</span>` : '';
-  const num = item.number ? `<span class="num">${item.number}</span>` : '';
-  return `<div class="row" data-t="${(item.name+' '+item.detail).replace(/"/g,'')}">${num}<div class="body"><div class="name">${item.name}</div><div class="detail">${item.detail}</div></div>${pill}</div>`;
+function dotClass(item){
+  if (!item.value) return 'off';
+  if (item.ok) return 'on';
+  return /مستني|واقف|متوقف|متسجلناش/.test(item.value) ? (/مستني/.test(item.value) ? 'wait' : 'off') : 'off';
+}
+function desk(item, group){
+  const d = document.createElement('button');
+  d.type = 'button';
+  d.className = 'desk';
+  d.dataset.t = item.name + ' ' + item.detail;
+  d.innerHTML = `<span class="dot ${dotClass(item)}"></span><span class="desk-emoji">${item.icon || '📌'}</span><span class="desk-name">${item.name}</span>`;
+  d.onclick = () => showSheet(item);
+  return d;
+}
+const backdrop = document.getElementById('backdrop'), sheet = document.getElementById('sheet');
+function showSheet(item){
+  document.getElementById('shEmoji').textContent = item.icon || '📌';
+  document.getElementById('shName').textContent = item.name;
+  const st = document.getElementById('shStatus');
+  if (item.value){ st.style.display=''; st.textContent = item.value; st.className = 'sheet-status ' + (item.ok ? 'on' : (/مستني/.test(item.value) ? 'wait' : 'off')); }
+  else st.style.display='none';
+  document.getElementById('shDetail').textContent = item.detail;
+  backdrop.classList.add('open'); sheet.classList.add('open');
+}
+function hideSheet(){ backdrop.classList.remove('open'); sheet.classList.remove('open'); }
+backdrop.onclick = hideSheet;
+document.getElementById('shClose').onclick = hideSheet;
+
+function fill(id, items){
+  const el = document.getElementById(id);
+  el.innerHTML = '';
+  items.forEach(it => el.appendChild(desk(it)));
 }
 function render(){
   document.getElementById('updated').textContent = 'آخر تحديث ' + DATA.updated;
-  document.getElementById('toolsTitle').textContent = `الأدوات اللي بنستخدمها (${DATA.tools.length})`;
-  document.getElementById('projectsTitle').textContent = `الشغل اللي اتعمل وشغال (${DATA.projects.length})`;
-  document.getElementById('tools').innerHTML = DATA.tools.map(row).join('');
-  document.getElementById('projects').innerHTML = DATA.projects.map(row).join('');
-  document.getElementById('closed').innerHTML = DATA.closed.map(row).join('');
+  document.getElementById('toolsCount').textContent = DATA.tools.length + ' أداة';
+  document.getElementById('projectsCount').textContent = DATA.projects.length + ' مشروع';
+  fill('tools', DATA.tools);
+  fill('projects', DATA.projects);
+  fill('closed', DATA.closed);
   document.getElementById('rules').innerHTML = DATA.rules.map(r => `<li>${r}</li>`).join('');
   const link = document.getElementById('mainLink');
-  link.href = DATA.mainLink; link.textContent = 'فتح برامج مدار';
+  link.href = DATA.mainLink;
   document.getElementById('closing').textContent = DATA.closing;
   document.getElementById('q').addEventListener('input', e => {
     const t = e.target.value.trim();
-    document.querySelectorAll('.row[data-t]').forEach(el => {
-      el.style.display = !t || el.dataset.t.includes(t) ? '' : 'none';
+    ['tools','projects','closed'].forEach(id => {
+      let visible = 0;
+      document.getElementById(id).querySelectorAll('.desk').forEach(el => {
+        const show = !t || el.dataset.t.includes(t);
+        el.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      const empty = document.getElementById(id + 'Empty');
+      if (empty) empty.style.display = visible ? 'none' : 'block';
     });
   });
 }
