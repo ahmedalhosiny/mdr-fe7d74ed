@@ -320,6 +320,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
   <span class="sheet-status" id="shStatus"></span>
   <p class="sheet-detail" id="shDetail"></p>
   <div id="shOnboardWrap" style="display:none"><div style="font-size:11px;font-weight:800;opacity:.7;margin-bottom:4px">الأونبوردينج: الشغل والقواعد ونماذج من شغله</div><p class="sheet-detail" id="shOnboard" style="font-size:10.5px;line-height:1.8;opacity:.9;white-space:pre-line;max-height:190px;overflow:auto;text-align:start"></p></div>
+  <div id="shLogWrap" style="display:none"><div style="font-size:11px;font-weight:800;opacity:.7;margin-bottom:4px">سجل التحديثات</div><p class="sheet-detail" id="shLog" style="font-size:10.5px;line-height:1.8;opacity:.9;white-space:pre-line;max-height:120px;overflow:auto;text-align:start"></p></div>
   <div id="shBriefWrap" style="display:none"><div style="font-size:11px;font-weight:800;opacity:.7;margin-bottom:4px">تعليماته الثابتة (نصها الأصلي)</div><p class="sheet-detail" id="shBrief" style="font-size:10.5px;line-height:1.7;opacity:.85;white-space:pre-line;max-height:170px;overflow:auto;text-align:start;direction:ltr"></p></div>
   <div id="shLinks" style="display:grid;gap:10px"></div>
   <button class="sheet-close" id="shClose" type="button">قفل</button>
@@ -547,6 +548,8 @@ function showSheet(it,key){
  document.getElementById('shDetail').textContent=it.detail;
  const ow=document.getElementById('shOnboardWrap');
  if(it.onboard){document.getElementById('shOnboard').textContent=it.onboard;ow.style.display='block';}else{ow.style.display='none';}
+ const lw=document.getElementById('shLogWrap');
+ if(it.changelog&&it.changelog.length){document.getElementById('shLog').textContent=it.changelog.slice(-6).reverse().map(c=>c.d+': '+c.t).join('\n\n');lw.style.display='block';}else{lw.style.display='none';}
  const bw=document.getElementById('shBriefWrap');
  if(it.role){document.getElementById('shBrief').textContent=it.role;bw.style.display='block';}else{bw.style.display='none';}
  const lk=LINKS[key]||[];const lb=document.getElementById('shLinks');
