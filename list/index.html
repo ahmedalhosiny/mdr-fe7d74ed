@@ -159,7 +159,6 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
         <li>اختار «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li>
         <li>هتلاقي الأيقونة على شاشتك زي أي تطبيق، ويشتغل حتى من غير نت بعد أول فتحة.</li>
       </ol>
-      <a class="btn" id="mainLink" target="_blank" rel="noopener">فتح برامج مدار</a>
     </div>
   </div>
 
@@ -248,8 +247,6 @@ function render(){
   fill('projects', DATA.projects);
   fill('closed', DATA.closed);
   document.getElementById('rules').innerHTML = DATA.rules.map(r => `<li>${r}</li>`).join('');
-  const link = document.getElementById('mainLink');
-  link.href = DATA.mainLink;
   document.getElementById('closing').textContent = DATA.closing;
   document.getElementById('q').addEventListener('input', e => {
     const t = e.target.value.trim();

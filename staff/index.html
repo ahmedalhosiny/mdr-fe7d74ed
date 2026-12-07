@@ -275,7 +275,6 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
         <li>اختار «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li>
         <li>هتلاقي الأيقونة على شاشتك زي أي تطبيق، وتشتغل حتى من غير نت بعد أول فتحة.</li>
       </ol>
-      <a class="btn" id="mainLink" target="_blank" rel="noopener">فتح برامج مدار</a>
     </div>
   </div>
 
@@ -323,26 +322,26 @@ const META={
  t6:{r:'المخرج',a:'video',s:'٥ مقاطع في اليوم'},
  t7:{r:'أمين المخزن',a:'cloud',s:'كل حاجة محفوظة'},
  t8:{r:'مهندس الاستضافة',a:'host',s:'اللينك ثابت'},
- t9:{r:'البائع',a:'shop',s:'حروفي بـ ٦ دولار'},
- t10:{r:'مسؤول الريلز',a:'social',s:'٣ ريلز شغالة'},
+ t9:{r:'البائع',a:'shop',s:'أول كتاب لينا معروض'},
+ t10:{r:'مسؤول الريلز',a:'social',s:'الريلز شغالة'},
  t11:{r:'مسؤول البايو',a:'social',s:'اللينك في البايو'},
  t12:{r:'ساعي البريد',a:'mail',s:'وصلك إيميل'},
  t13:{r:'في انتظار القناة',a:'video',s:'...💤'},
  t14:{r:'معلق عند الدخول',a:'ai',s:'...💤'},
  t15:{r:'مستني التحقق',a:'ai',s:'...💤'},
  t16:{r:'لسه ماسجلش',a:'ai',s:'...💤'},
- p1:{r:'المدير العام',a:'toolbox',s:'نسخة ٧٦ شغالة'},
+ p1:{r:'المدير العام',a:'toolbox',s:'الشغل ماشي يوميًا'},
  p2:{r:'مسؤول الفريق',a:'team',s:'عروض وطلبات بس'},
  p3:{r:'مراقب الشغل',a:'monitor',s:'جرّبني على موبايلك'},
  p4:{r:'مرشد العملاء',a:'book',s:'بيتراجع دلوقتي'},
  p5:{r:'صاحب البراند',a:'feather',s:'حروفي على جامرود'},
  p6:{r:'مدرس الإنجليزي',a:'speaker',s:'١٠ دقايق يوميًا'},
  p7:{r:'مدرس العربي',a:'pencil',s:'٣٠ درس للترمين'},
- p8:{r:'صياد العملاء',a:'chart',s:'٩٦٤ عميل في جدة'},
+ p8:{r:'صياد العملاء',a:'chart',s:'قائمة جدة الجاهزة'},
  p9:{r:'المنتج',a:'video',s:'مستني تقييمك'},
  p10:{r:'المحاسب',a:'money',s:'متوقف مؤقتًا'},
- p11:{r:'مراقب الأسعار',a:'tv',s:'لحد ٢١٠٠ ريال'},
- p12:{r:'منظم اليوم',a:'check',s:'١١:٣٠ الصبح يوميًا'}
+ p11:{r:'مراقب الأسعار',a:'tv',s:'ضمن الميزانية'},
+ p12:{r:'منظم اليوم',a:'check',s:'بتتحدث كل يوم'}
 };
 function acc(a){
  if(a==='ai')return `<line x1="60" y1="14" x2="60" y2="4" stroke="#4a75e6" stroke-width="2.5"/><circle class="glowdot" cx="60" cy="4" r="3.4" fill="#8baaf9"/><rect x="50" y="66" width="20" height="11" rx="2" fill="#0d1220"/><circle class="glowdot" cx="55" cy="71.5" r="1.4" fill="#4a75e6"/><circle class="glowdot" cx="60" cy="71.5" r="1.4" fill="#4a75e6" style="animation-delay:.3s"/><circle class="glowdot" cx="65" cy="71.5" r="1.4" fill="#4a75e6" style="animation-delay:.6s"/>`;
@@ -510,7 +509,6 @@ function render(){
   cab.appendChild(dr);});
  zc.appendChild(az);
  document.getElementById('rules').innerHTML=DATA.rules.map(r=>`<li>${r}</li>`).join('');
- document.getElementById('mainLink').href=DATA.mainLink;
  document.getElementById('closing').textContent=DATA.closing;
  document.getElementById('walker').innerHTML=walkerSVG();
  document.getElementById('q').addEventListener('input',e=>{
