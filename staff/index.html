@@ -58,6 +58,12 @@ h1{font-size:27px; line-height:1.2; font-weight:800; background:linear-gradient(
 .date{color:var(--on); font-size:13px; font-weight:700; margin-top:2px}
 .intro{color:var(--mut); font-size:13.5px; margin-top:6px}
 .search{width:100%; margin-top:12px; padding:13px 16px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:15px; font-family:inherit; outline:none}
+.quicknav{position:sticky; top:8px; z-index:6; display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; margin-top:10px; scrollbar-width:none}
+.quicknav::-webkit-scrollbar{display:none}
+.quicknav button{flex:0 0 auto; background:var(--card); border:1px solid var(--line); color:var(--ink); border-radius:999px; padding:8px 15px; font-size:12.5px; font-weight:800; font-family:inherit; cursor:pointer}
+.quicknav button:active{background:var(--card2); transform:scale(.96)}
+.zone{scroll-margin-top:70px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s !important; animation-iteration-count:1 !important; transition-duration:.01s !important}}
 .search::placeholder{color:var(--mut)}
 .foot{text-align:center; color:var(--mut); font-size:12px; margin-top:22px}
 .empty{color:var(--mut); text-align:center; padding:14px; font-size:13.5px; display:none}
@@ -230,7 +236,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
   <div class="box">
     <h1>مكتب شغلنا</h1>
     <p id="lockMsg">اكتب الكود عشان تفتح المكتب</p>
-    <input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+    <input id="code" type="password" inputmode="numeric" enterkeyhint="go" autocomplete="off" placeholder="••••">
     <button id="go" type="button">فتح</button>
     <div class="err" id="lockErr"></div>
     <p style="margin-top:14px; font-size:12px">المكتب ده فيه أسماء حساباتنا ومشاريعنا، عشان كده مقفول بكود.</p>
@@ -245,8 +251,9 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
     <h1>مكتب شغلنا</h1>
     <div class="date" id="updated"></div>
     <p class="intro">كل أداة ومشروع موظف قاعد على مكتبه. دوس على أي موظف يسلّم عليك ويقولك حكايته. المكتب بيتحدث يوميًا.</p>
-    <input class="search" id="q" type="search" placeholder="دوّر على موظف بالاسم...">
+    <input class="search" id="q" type="search" enterkeyhint="search" placeholder="دوّر على موظف بالاسم...">
   </div>
+  <div class="quicknav" id="quicknav"></div>
 
   <div class="lobby stg">
     <div class="motes" id="motes"></div>
@@ -529,9 +536,18 @@ function render(){
  const recWrap=rec.parentElement;recWrap.style.position='relative';recWrap.appendChild(greet);
  setTimeout(()=>{greet.style.transition='opacity .6s';greet.style.opacity='0';},5200);
  const zc=document.getElementById('zones');zc.innerHTML='';
+ const qn=document.getElementById('quicknav');
+ qn.innerHTML='';
+ ZONES.forEach(z=>{
+  const b=document.createElement('button');b.type='button';b.textContent=z.title;
+  b.onclick=()=>document.getElementById('zone-'+z.cls.split(' ')[0]).scrollIntoView({behavior:'smooth',block:'start'});
+  qn.appendChild(b);});
+ const ba=document.createElement('button');ba.type='button';ba.textContent='الأرشيف';
+ ba.onclick=()=>document.getElementById('zone-z6').scrollIntoView({behavior:'smooth',block:'start'});
+ qn.appendChild(ba);
  ZONES.forEach(z=>{
   const cls=z.cls.split(' ')[0];
-  const sec=document.createElement('section');sec.className='zone stg '+z.cls;
+  const sec=document.createElement('section');sec.className='zone stg '+z.cls;sec.id='zone-'+z.cls.split(' ')[0];
   const items=z.items();
   sec.innerHTML=`<div class="zlamp"><div class="cord"></div><div class="shade"></div><div class="glowz"></div></div>
    <div class="zone-head"><span class="zone-title">${z.title}</span></div>
@@ -543,7 +559,7 @@ function render(){
   const g=sec.querySelector('.desks');
   items.forEach(it=>g.appendChild(desk(it,z.pre)));
   zc.appendChild(sec);});
- const az=document.createElement('section');az.className='zone stg z6';
+ const az=document.createElement('section');az.className='zone stg z6';az.id='zone-z6';
  az.innerHTML=`<div class="zone-head"><span class="zone-title">الأرشيف</span></div>
   <div class="zone-sub">مشاريع خلصت أو اتقفلت · ${DATA.closed.length}</div>
   <div class="room"><div class="rwall"><div class="deco">${zoneDeco('z6')}</div><div class="wbase"></div></div>
