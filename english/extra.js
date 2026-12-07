@@ -59,7 +59,7 @@ function parent(app){tabs('more');var m=S().min||{},bars=[],mx=10,i,d,k,v;
  h+='<div class="card"><h3>💾 نسخة احتياطية</h3><p class="sm">التقدم محفوظ على الجوال ده بس. سفاري ممكن يمسحه لو التطبيق ما اتفتحش أسبوع. انسخ الكود ده واحفظه في ملاحظاتك، ولو ضاع التقدم الصقه هنا واضغط استرجاع.</p><textarea id="bk" dir="ltr" rows="3" style="width:100%;border-radius:12px;border:2px solid #cfe1f7;padding:8px;font-size:13px"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="bkx" style="flex:1">📋 اعمل كود</button><button class="btn alt" id="bki" style="flex:1">♻️ استرجاع</button></div><div class="sm" id="bkm"></div></div>';
  h+='<a class="btn alt" href="#/">رجوع</a>';app.innerHTML=h;
  var bk=$('#bk'),bm=$('#bkm');
- $('#bkx').onclick=function(){try{bk.value='HZ1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S()))));bk.select();bm.textContent='الكود جاهز. انسخه واحفظه.'}catch(e){bm.textContent='ما نفعش'}};
+ $('#bkx').onclick=function(){try{bk.value='HZ1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S()))));bk.select();S().bk=Date.now();E.save();bm.textContent='الكود جاهز. انسخه واحفظه.'}catch(e){bm.textContent='ما نفعش'}};
  $('#bki').onclick=function(){try{var v=bk.value.trim();if(v.indexOf('HZ1:')!==0)throw 0;var o=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));if(!o||typeof o!=='object'||!o.done)throw 0;if(!confirm('تسترجع التقدم من الكود؟ ده هيستبدل اللي موجود.'))return;try{localStorage.setItem('eng_hamza_v1',JSON.stringify(o))}catch(e){}location.hash='#/';location.reload()}catch(e){bm.textContent='الكود مش صح. انسخه كامل.'}}}
 /* ---------- stickers & owl ---------- */
 function rewards(app){tabs('home');var tt=total(),w=hat(),h='<div class="owlhero"><div class="owlbox"><img class="oimg" src="icons/owl.jpg" alt="" width="150" height="150">'+(w?'<span class="hat">'+w+'</span>':'')+'</div><div class="obub">عندك '+tt+' ⭐ · كل نجمة بتفتح حاجة جديدة!</div></div>';
@@ -70,7 +70,7 @@ function rewards(app){tabs('home');var tt=total(),w=hat(),h='<div class="owlhero
 function homeExtras(){var app=$('#app');if(!app||location.hash!==''&&location.hash!=='#/')return;var o=app.querySelector('.owlhero .oimg');if(!o||app.querySelector('.hat'))return;
  var w=hat(),bx=document.createElement('div');bx.className='owlbox';o.parentNode.insertBefore(bx,o);bx.appendChild(o);if(w){var s=document.createElement('span');s.className='hat';s.textContent=w;bx.appendChild(s)}
  var n=dueList().length,st=app.querySelector('.stats'),x='';
- if(st){x='<div class="pills">'+(n?'<a class="pill hot" href="#/review">🔁 مراجعة جاهزة ('+n+')</a>':(pending()?'<span class="pill">🔁 مراجعة بكرة</span>':''))+'<a class="pill" href="#/stories">🎭 قصص</a><a class="pill" href="#/rewards">🎁 جوائزي ('+total()+'⭐)</a><a class="pill" href="#/parent">👨‍👩‍👦 ولي الأمر</a></div>';st.insertAdjacentHTML('beforebegin',x)}}
+ if(st){var bkOld=doneN()>0&&(Date.now()-(S().bk||0)>7*DAY);x=(bkOld?'<a class="pill hot" href="#/parent" style="display:block;margin-bottom:8px;text-align:center">💾 احفظ نسخة احتياطية من التقدم</a>':'')+'<div class="pills">'+(n?'<a class="pill hot" href="#/review">🔁 مراجعة جاهزة ('+n+')</a>':(pending()?'<span class="pill">🔁 مراجعة بكرة</span>':''))+'<a class="pill" href="#/stories">🎭 قصص</a><a class="pill" href="#/rewards">🎁 جوائزي ('+total()+'⭐)</a><a class="pill" href="#/parent">👨‍👩‍👦 ولي الأمر</a></div>';st.insertAdjacentHTML('beforebegin',x)}}
 function route(h,app){
  if(h!=='#/review')cur=null;
  if(h==='#/review'){review(app);return true}

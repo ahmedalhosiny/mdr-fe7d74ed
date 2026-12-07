@@ -62,7 +62,7 @@ function pickVoice(){if(!TTS)return;var vs=speechSynthesis.getVoices()||[];var e
  voice=en[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0]||null}
 if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 var AV={n:{},s:{}},cp=null;
-try{var xr=new XMLHttpRequest();xr.open('GET','a/c/avail.json?'+Date.now(),false);xr.send();if(xr.status===200)AV=JSON.parse(xr.responseText)}catch(e){}
+try{var xr=new XMLHttpRequest();xr.open('GET','a/c/avail.json?v='+(document.getElementById('ver').textContent||''),false);xr.send();if(xr.status===200)AV=JSON.parse(xr.responseText)}catch(e){}
 function tts(text,rate,done){
  var fin=false,f=function(){if(fin)return;fin=true;clearTimeout(tm);done&&done()};
  var tm=setTimeout(f,Math.max(4500,text.length*190/(rate||.7)));
