@@ -22,7 +22,7 @@ var listeners=[];
 function emit(k){curKey=k;listeners.forEach(function(f){f(k)})}
 function play(key,onErr){
  if(curKey===key){AUD.stop();emit('');return}
- emit(key);AUD.play('a/'+key+'.mp3',{onend:function(){emit('')},onerr:function(){emit('');onErr&&onErr('ما اشتغل الصوت. تأكد أن الجوال مو على الصامت وارفع الصوت، ثم اضغط مرة ثانية.')}})}
+ emit(key);AUD.play('a/'+key+'.mp3',{onend:function(){emit('')},onerr:function(){emit('');onErr&&onErr('ما اشتغل الصوت. اتأكد إن الجوال مش على الصامت وارفع الصوت، وبعدين اضغط تاني.')}})}
 function stopAudio(){AUD.stop();emit('');}
 function bindPhrases(root){
  root.querySelectorAll('[data-k]').forEach(function(b){
@@ -55,16 +55,16 @@ function plan(){
  h+='<p class="sm">اليوم ٣ وـ٥ وـ٦ فيها اختبارات. الدرس المكتمل يتلون بالأخضر.</p>';
  app.innerHTML=h;listeners=[]}
 function callList(){
- setTab('call');var h='<div class="card"><h3>📞 مكالمات مع مستر سام</h3><p class="sm">مستر سام بيتصل ويسأل حمزة بالإنجليزي، وحمزة يرد بصوته. الأسئلة من جمل الأسابيع. كل مكالمة دقيقتين.</p><p class="sm">'+(CALL.supports.sr?'المايك مدعوم على الجهاز ده. لو ما اشتغل، المكالمة تكمل بالأزرار.':'⚠️ الجهاز ده ما يدعمش التعرف على الصوت، فالمكالمة بالأزرار (قل الجملة بصوت عالي ثم اضغط ✅). افتح الرابط في Chrome أو Safari.')+'</p></div>';
+ setTab('call');var h='<div class="card"><h3>📞 مكالمات مع مستر سام</h3><p class="sm">مستر سام بيتصل ويسأل حمزة بالإنجليزي، وحمزة يرد بصوته. الأسئلة من جمل الأسابيع. كل مكالمة دقيقتين.</p><p class="sm">'+(CALL.supports.sr?'المايك مدعوم على الجهاز ده. لو ما اشتغل، المكالمة تكمل بالأزرار.':'⚠️ الجهاز ده مش بيدعم التعرف على الصوت، فالمكالمة بالأزرار (قل الجملة بصوت عالي ثم اضغط ✅). افتح الرابط في Chrome أو Safari.')+'</p></div>';
  for(var w=0;w<4;w++){CALL.CALLS[w].forEach(function(c,ci){var r=(S.calls||{})['c'+w+'_'+ci];h+='<a class="card callrow c'+W[w].n+'" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit" href="#/call/'+w+'/'+ci+'"><span style="font-size:34px">📞</span><span style="flex:1"><b>'+esc(c.t)+'</b><br><span class="sm">أسبوع '+W[w].n+' · '+c.turns.length+' أسئلة'+(r?' · أفضل نتيجة '+r.best+'/'+r.of+' ⭐':'')+'</span></span><span>◀</span></a>'}) }
  app.innerHTML=h;listeners=[]}
 function more(){
  setTab('more');var h='<div class="card"><h3>🗺️ خطة السنة</h3><p class="sm">الأسابيع الأربعة الأولى جاهزة في التطبيق. باقي المراحل خطة للأب، وتتحول لدروس هنا مع الوقت.</p></div>';
  D.stages.forEach(function(s){h+='<div class="card"><h3>'+esc(s.name)+' <span class="badge">'+esc(s.when)+'</span></h3><p>'+esc(s.what)+'</p><ul class="l">'+s.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul><p style="margin-top:8px"><b>الهدف:</b> '+esc(s.goal)+'</p></div>'});
  h+='<div class="card"><h3>📚 مصادر مجانية</h3><ul class="l">'+D.resources.map(function(r){return '<li><b>'+esc(r.name)+'</b><br><span class="sm">'+esc(r.detail)+'</span></li>'}).join('')+'</ul></div>';
- h+='<div class="card"><h3>🔄 إعادة البداية</h3><p class="sm">يمسح تقدم الدروس والنجوم على هذا الجوال.</p><button class="btn alt" id="reset">امسح التقدم</button></div>';
+ h+='<div class="card"><h3>🔄 إعادة البداية</h3><p class="sm">يمسح تقدم الدروس والنجوم والمراجعة والجوايز على الجوال ده.</p><button class="btn alt" id="reset">امسح التقدم</button></div>';
  app.innerHTML=h;listeners=[];
- $('#reset').onclick=function(){if(confirm('تمسح كل التقدم؟')){S={done:{},quiz:{},days:{}};save();location.hash='#/';route()}}}
+ $('#reset').onclick=function(){if(confirm('تمسح كل التقدم والمراجعة والنجوم؟')){S={done:{},quiz:{},days:{}};save();location.hash='#/';route()}}}
 function phraseCard(wk,i,id){var p=wk.phrases[i],key='w'+wk.n+'p'+(i+1);
  return '<div class="pcard"><button class="pic" data-k="'+key+'n" data-id="'+key+'" aria-label="'+esc(p.en)+'"><img src="p/'+key+'.jpg" alt="'+esc(p.en)+'" width="360" height="360"><span class="cap">'+esc(p.en)+'</span></button>'+
  '<div class="prow"><button class="ph" data-k="'+key+'n" data-id="'+key+'"><span class="en">'+esc(p.en)+'</span><span class="ar">'+esc(p.ar)+'</span><span class="sp">🔊</span></button><button class="slow" data-k="'+key+'s" data-id="'+key+'" aria-label="بطيء">🐢<small>بطيء</small></button></div><div class="msg" id="msg-'+key+'"></div></div>'}
@@ -78,7 +78,7 @@ function day(w,d){
  if(qs>0)h+='<div id="quiz"></div>';
  if(d===4)h+='<div class="card"><h3>🏆 مراجعة نهاية الأسبوع</h3><ul class="l"><li>علّم كل جملة: قالها لوحده، بمساعدة، أو لسه.</li><li>٥ من ٦ لوحده: انتقل للأسبوع الجاي.</li><li>أقل: أعد الأسبوع، وبدون ضغط.</li></ul></div>';
  if(d>=4)h+='<div class="card"><h3>🎲 لعبة الأسبوع</h3><p>'+esc(wk.game)+'</p></div>';
- h+='<button class="btn'+(S.done[i]?' done':'')+'" id="fin">'+(S.done[i]?'✅ خلصنا هذا الدرس':'خلصنا درس اليوم ✅')+'</button>';
+ h+='<button class="btn'+(S.done[i]?' done':'')+'" id="fin">'+(S.done[i]?'✅ خلصنا الدرس ده':'خلصنا درس اليوم ✅')+'</button>';
  var pw=i>0?i-1:-1,nx=i<23?i+1:-1;
  h+='<div class="pager" style="margin-top:12px">'+(pw>=0?'<a class="btn alt" href="#/day/'+Math.floor(pw/6)+'/'+(pw%6)+'">▶ السابق</a>':'<span></span>')+(nx>=0?'<a class="btn alt" href="#/day/'+Math.floor(nx/6)+'/'+(nx%6)+'">التالي ◀</a>':'<span></span>')+'</div></div>';
  app.innerHTML=h;bindPhrases(app);app.querySelectorAll('.lplay').forEach(function(b){b.onclick=function(){CALL.say(b.dataset.say,.8)}});
@@ -96,7 +96,7 @@ function quiz(el,wk,ids,title,dayI){
   if(done){var sc='⭐'.repeat(score)+'☆'.repeat(qs.length-score);var m=score===qs.length?'ممتاز! كل الإجابات صح!':score>=Math.ceil(qs.length*.6)?'شاطر! كمل كذا.':'ما عليك، نعيدها بكرة ونتحسن.';
    h+='<div class="score">'+score+' من '+qs.length+'</div><div class="stars">'+sc+'</div><p class="big" style="text-align:center">'+m+'</p><button class="btn" id="qa">أعد الاختبار ↻</button></div>';el.innerHTML=h;$('#qa').onclick=function(){i=0;pick=null;score=0;done=false;r()};return}
   var q=qs[i];h+='<div class="qprog">'+qs.map(function(_,k){return '<span class="qd'+(k<i?' d':k===i?' c':'')+'"></span>'}).join('')+'</div><p class="sm">السؤال '+(i+1)+' من '+qs.length+'</p>';
-  if(q.mode==='listen')h+='<p class="qq">🔊 اسمع الجملة، وش معناها؟</p><button class="btn alt" id="ql">🔊 اسمع</button>';else h+='<p class="qq">كيف تقول: '+esc(wk.phrases[q.idx].ar)+'</p>';
+  if(q.mode==='listen')h+='<p class="qq">🔊 اسمع الجملة، معناها إيه؟</p><button class="btn alt" id="ql">🔊 اسمع</button>';else h+='<p class="qq">إزاي تقول: '+esc(wk.phrases[q.idx].ar)+'</p>';
   h+=q.opts.map(function(o){var c=pick===null?'':o===q.idx?' r':o===pick?' w':' dim';return '<button class="opt'+c+'" data-o="'+o+'"'+(pick!==null?' disabled':'')+'>'+(q.mode==='listen'?esc(wk.phrases[o].ar):'<bdi>'+esc(wk.phrases[o].en)+'</bdi>')+(pick!==null&&o===q.idx?' ✅':'')+(pick!==null&&o===pick&&o!==q.idx?' ❌':'')+'</button>'}).join('');
   if(pick!==null)h+='<p class="big" style="margin-top:10px">'+(pick===q.idx?'برافو! إجابة صح 🎉':'قريب! الجواب الصح عليه علامة ✅')+'</p><p class="sm"><bdi>'+esc(wk.phrases[q.idx].en)+'</bdi> = '+esc(wk.phrases[q.idx].ar)+'</p><button class="btn" id="qn">'+(i+1>=qs.length?'شوف النتيجة':'السؤال التالي ◀')+'</button>';
   h+='</div>';el.innerHTML=h;

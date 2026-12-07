@@ -21,19 +21,19 @@ function story(app,id){var s=ST.filter(function(x){return x.id===id})[0];if(!s)r
   app.querySelectorAll('.sopt').forEach(function(b){b.onclick=function(){choose(+b.dataset.o)}});
   var m=document.getElementById('smic');if(m)m.onclick=listen;
   window.scrollTo(0,document.body.scrollHeight)}
- function choose(i){if(busy)return;busy=true;var o,reply;
-  if(pick1===null){pick1=i;stage=1;o=s.t1[i]}else{pick2=i;stage=2;o=s.t2[i]}
+ function choose(i){if(busy)return;busy=true;setTimeout(function(){busy=false},20000);var o,reply;
+  if(pick1===null){pick1=i;stage=1;o=s.t1[i]}else{pick2=i;stage=2;o=s.t2[i];E.S.stories=E.S.stories||{};if(!E.S.stories[id]){E.S.stories[id]=1;E.save();if(window.CONF)setTimeout(function(){CONF.go(90)},300)}}
   if(window.SND)SND.ok();r();
-  say(o[0],false,function(){setTimeout(function(){say(o[1],false,function(){busy=false;if(pick2!==null){E.S.stories=E.S.stories||{};E.S.stories[id]=1;E.save();if(window.CONF)CONF.go(90)}})},250)})}
- function listen(){var msg=document.getElementById('smsg'),opts=pick1===null?s.t1:s.t2;
+  say(o[0],false,function(){setTimeout(function(){say(o[1],false,function(){busy=false})},250)})}
+ var lis=false;function listen(){if(lis||busy)return;var msg=document.getElementById('smsg'),opts=pick1===null?s.t1:s.t2;
   if(!SR){msg.innerHTML='<div class="sayhint">المايك مش شغال هنا. اضغط على إجابة.</div>';return}
-  var rc=new SR(),alts=[];rc.lang='en-US';rc.interimResults=false;rc.maxAlternatives=4;msg.innerHTML='<div class="sayhint">تكلم دلوقتي 👂</div>';
+  var rc=new SR(),alts=[];lis=true;if(window.AUD)AUD.stop();rc.lang='en-US';rc.interimResults=false;rc.maxAlternatives=4;msg.innerHTML='<div class="sayhint">تكلم دلوقتي 👂</div>';
   rc.onresult=function(e){var l=e.results[e.results.length-1];for(var k=0;k<l.length;k++)alts.push(l[k].transcript)};
-  rc.onerror=function(e){msg.innerHTML='<div class="sayhint">'+(e.error==='not-allowed'?'المايك مش مسموح. افتح من Safari واسمح بالمايك.':'ما سمعتش. جرب تاني أو اضغط إجابة.')+'</div>'};
-  rc.onend=function(){if(!alts.length&&!msg.querySelector('.sayhint:not(:first-child)')&&msg.textContent.indexOf('تكلم')>=0)msg.innerHTML='<div class="sayhint">ما سمعتش. جرب تاني أو اضغط إجابة.</div>';
+  rc.onerror=function(e){lis=false;msg.innerHTML='<div class="sayhint">'+(e.error==='not-allowed'?'المايك مش مسموح. افتح من Safari واسمح بالمايك.':'ما سمعتش. جرب تاني أو اضغط إجابة.')+'</div>'};
+  rc.onend=function(){lis=false;if(!alts.length&&!msg.querySelector('.sayhint:not(:first-child)')&&msg.textContent.indexOf('تكلم')>=0)msg.innerHTML='<div class="sayhint">ما سمعتش. جرب تاني أو اضغط إجابة.</div>';
    if(!alts.length)return;var best=-1,bs=0;opts.forEach(function(o,i){var sc=SAYC.score(o[0],alts);var q=sc?sc.hit.filter(Boolean).length/sc.tw.length:0;if(q>bs){bs=q;best=i}});
    if(best>=0&&bs>=.6)choose(best);else msg.innerHTML='<div class="sayhint">سمعتك: <span dir="ltr">'+esc(alts[0])+'</span><br>مش واضح. جرب تاني أو اضغط إجابة.</div>'};
-  try{rc.start()}catch(e){}}
+  try{rc.start()}catch(e){lis=false}}
  r();setTimeout(function(){say(s.o1)},200)}
 window.STORY={route:function(h,app){if(h==='#/stories'){list(app);return true}var m=h.match(/^#\/story\/(\w+)$/);if(m){story(app,m[1]);return true}return false}};
 })();
