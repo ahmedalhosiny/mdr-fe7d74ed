@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فتح حساب آجل مع مدار</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b1226">
+
+<style>
+:root{--bg:#0b1226;--card:#121b38;--line:#26345f;--blue:#5b8cff;--blue2:#3a67e0;--txt:#eef2ff;--mut:#9fb0dc;--ok:#46c28a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(900px 500px at 70% -10%,#1a2a5c 0,transparent 60%),var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;padding:0 0 90px}
+.w{max-width:620px;margin:0 auto;padding:0 16px}
+.top{padding:30px 0 10px}.brand{color:var(--mut);font-size:13px;letter-spacing:.3px}
+h1{font-size:28px;line-height:1.35;margin:6px 0 10px}
+.lead{color:#cdd8f7;font-size:16px;margin:0 0 14px}
+.pill{display:inline-flex;gap:6px;align-items:center;background:#16224a;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:#cfe0ff;margin:0 0 6px 6px}
+.prog{position:sticky;top:0;z-index:5;background:rgba(11,18,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0;margin:10px 0 14px}
+.bar{height:8px;border-radius:8px;background:#1b274f;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue2),var(--blue));transition:width .3s}
+.prog small{color:var(--mut);display:flex;justify-content:space-between;margin-top:6px;font-size:13px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:12px 0;overflow:hidden}
+.sh{display:flex;gap:12px;align-items:center;padding:14px 14px;cursor:pointer;user-select:none}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--blue));display:grid;place-items:center;font-weight:800}
+.sh b{font-size:17px;flex:1}.sh em{font-style:normal;color:var(--mut);font-size:13px}
+.chev{color:var(--mut);transition:transform .2s}.step.open .chev{transform:rotate(180deg)}
+.sb{display:none;padding:0 14px 16px;color:#d6e0fb}.step.open .sb{display:block}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;margin:8px 0;background:#0f1832;border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border-radius:8px;border:2px solid #4a5d99;margin-top:2px;display:grid;place-items:center;background:transparent}
+.chk input:checked{background:var(--ok);border-color:var(--ok)}.chk input:checked::after{content:"✓";color:#06231a;font-weight:900;font-size:15px}
+.chk span{flex:1}.chk small{display:block;color:var(--mut);font-size:13px}
+.chk.done span{opacity:.6}
+.note{background:#101a3a;border-inline-start:4px solid var(--blue);border-radius:12px;padding:10px 12px;margin:10px 0;color:#cfdcff;font-size:14.5px}
+.clause{background:#0d1530;border:1px dashed #3a4c86;border-radius:14px;padding:12px;margin:10px 0;font-size:15px;color:#e5ecff}
+button,.btn{font:inherit;border:0;border-radius:14px;padding:11px 16px;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.ghost{background:#17244d;border:1px solid var(--line);color:#cfe0ff}
+ol.a{padding-inline-start:20px;margin:8px 0}ol.a li{margin:7px 0}
+.ok{color:var(--ok);font-weight:700}
+.foot{color:var(--mut);font-size:13px;margin:22px 0 10px;text-align:center}
+.fab{position:fixed;inset-inline:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 60%,transparent);display:none}
+.fab .btn{display:block;text-align:center;max-width:620px;margin:0 auto}
+</style></head><body>
+<div class="w">
+<div class="top"><div class="brand">مدار للعدد والأدوات</div>
+<h1>فتح حساب آجل معنا: طلب واحد وخلاص</h1>
+<p class="lead">جهزنا لك الخطوات بالترتيب عشان تخلصها مرة واحدة من غير رسائل كتير. تاخد حوالي 15 دقيقة لو الأوراق جاهزة.</p>
+<span class="pill">📋 4 خطوات بس</span><span class="pill">📱 كله من الجوال</span><span class="pill">🔒 بياناتك ما بتتخزن هنا</span></div>
+
+<div class="prog"><div class="bar"><i id="pb"></i></div><small><span id="pt">0 من 0 جاهز</span><span>علّم اللي جهزته</span></small></div>
+
+<div class="step open" id="s1"><div class="sh"><div class="num">1</div><b>جهّز الأوراق والبيانات</b><em>10 دقايق</em><span class="chev">⌄</span></div><div class="sb">
+<div class="note">اللي تحت هو المطلوب كله مرة واحدة. علّم على كل بند لما يكون جاهز.</div>
+<label class="chk"><input type="checkbox" data-k="cr"><span>السجل التجاري<small>الرقم من الـ QR في السجل (المركز السعودي للأعمال)</small></span></label>
+<label class="chk"><input type="checkbox" data-k="uni"><span>الرقم الوطني الموحد للمنشأة (700)<small>الرقم اللي يبدأ بـ 7</small></span></label>
+<label class="chk"><input type="checkbox" data-k="name"><span>الاسم الرسمي للشركة أو المؤسسة<small>زي ما هو مكتوب في السجل</small></span></label>
+<label class="chk"><input type="checkbox" data-k="own"><span>المالك أو المفوض بالتوقيع<small>الاسم الرباعي ورقم الهوية</small></span></label>
+<label class="chk"><input type="checkbox" data-k="ph"><span>رقم جوال المالك أو المفوض<small>لازم يكون نفس الرقم المربوط بأبشر / نفاذ، عليه بيجي رمز التحقق</small></span></label>
+<label class="chk"><input type="checkbox" data-k="em"><span>البريد الإلكتروني للشركة وللمالك<small>لاستقبال الإشعارات</small></span></label>
+<label class="chk"><input type="checkbox" data-k="two"><span>مفوض ثاني (لو عقد التأسيس يطلب توقيع الاثنين مع بعض)<small>رقم الهوية ورقم الجوال. تجاوز البند لو التوقيع منفرد</small></span></label>
+<label class="chk"><input type="checkbox" data-k="guar"><span>بيانات الكفيل / الضامن<small>الاسم الرباعي، رقم الهوية، الجوال، البريد الإلكتروني</small></span></label>
+<label class="chk"><input type="checkbox" data-k="dig"><span>الهوية الرقمية للمالك من أبشر<small>الخطوة 3 تحت تشرح طريقة جلبها</small></span></label>
+</div></div>
+
+<div class="step" id="s2"><div class="sh"><div class="num">2</div><b>راجع عقد التأسيس</b><em>دقيقتين</em><span class="chev">⌄</span></div><div class="sb">
+<p>لازم عقد التأسيس يعطي صلاحية السندات الإلكترونية. لو هو كذلك، ما تحتاج تعمل شي زيادة. هذا النص المطلوب:</p>
+<div class="clause" id="cl">صلاحية إنشاء سندات الأمر الإلكترونية وتحريرها وتوقيعها وإدارتها وإلغائها، وذلك عبر منصة «نافذ» المعتمدة من وزارة العدل.</div>
+<button class="ghost" id="cp">نسخ النص</button>
+<div class="note">هذا البند خاص بالشركات. لو العقد ما فيه الصلاحية، قل لمندوبك ونوضح لك أسهل طريقة لتعديله.</div>
+<label class="chk"><input type="checkbox" data-k="clause"><span>تأكدت إن العقد فيه الصلاحية</span></label>
+</div></div>
+
+<div class="step" id="s3"><div class="sh"><div class="num">3</div><b>الهوية الرقمية من أبشر</b><em>3 دقايق</em><span class="chev">⌄</span></div><div class="sb">
+<ol class="a"><li>ادخل على تطبيق أو موقع <b>أبشر</b> بحسابك.</li>
+<li>من القائمة الجانبية اختر <b>«عرض الوثائق الرقمية»</b>.</li>
+<li>اختر وثيقتك (الهوية أو الإقامة).</li>
+<li>خذ لقطة شاشة واضحة، وتأكد إن الاسم والرقم مقروءين.</li></ol>
+<div class="note">ما تحتاج تبعتها على أي جهة غير مندوبك. نستخدمها بس لطلب السند.</div>
+<label class="chk"><input type="checkbox" data-k="shot"><span>جهزت لقطة الشاشة</span></label>
+</div></div>
+
+<div class="step" id="s4"><div class="sh"><div class="num">4</div><b>ابعتها مرة واحدة واقبل السند</b><em>دقيقتين + رمز</em><span class="chev">⌄</span></div><div class="sb">
+<ol class="a"><li>ابعت كل البيانات واللقطة <b>في رسالة واحدة</b> لمندوبك.</li>
+<li>مندوبك يراجعها ويرفع الطلب لمدير المنطقة. السند ما يتفعل إلا بعد اعتماد مدير المنطقة، لأن له أثر مالي.</li>
+<li>بعدها يجيك <b>رمز تحقق على الجوال المربوط بأبشر / نفاذ</b>. ادخله لقبول السند.</li>
+<li>بعد القبول والاعتماد يتفتح الحساب الآجل.</li></ol>
+<div class="note">وقت الاعتماد وحد الائتمان يقررهم مدار حسب حالة كل عميل، وما نقدر نوعد بهم من هنا. مندوبك يبلغك أول بأول.</div>
+</div></div>
+
+<p class="foot">هذه الصفحة للإرشاد فقط ولا تجمع أي بيانات. التعليم على البنود محفوظ على جوالك بس.</p>
+</div>
+<div class="fab" id="fab"><a class="btn" id="wa" target="_blank" rel="noopener">ابعت البيانات لمندوبك على واتساب</a></div>
+<script>
+(function(){var K="mdr_guide_v1",S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+var cs=[].slice.call(document.querySelectorAll(".chk input"));
+function upd(){var n=0;cs.forEach(function(c){c.closest(".chk").classList.toggle("done",c.checked);if(c.checked)n++});var p=Math.round(n/cs.length*100);document.getElementById("pb").style.width=p+"%";document.getElementById("pt").textContent=n+" من "+cs.length+" جاهز"}
+cs.forEach(function(c){c.checked=!!S[c.dataset.k];c.addEventListener("change",function(){S[c.dataset.k]=c.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}upd()})});upd();
+[].forEach.call(document.querySelectorAll(".sh"),function(h){h.addEventListener("click",function(){h.parentNode.classList.toggle("open")})});
+document.getElementById("cp").onclick=function(){var t=document.getElementById("cl").innerText,b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}).then(function(){b.textContent="اتنسخ ✓";setTimeout(function(){b.textContent="نسخ النص"},1600)})};
+var m=/[?&]w=(\d{9,15})/.exec(location.search);if(m){var f=document.getElementById("fab");f.style.display="block";document.getElementById("wa").href="https://wa.me/"+m[1]+"?text="+encodeURIComponent("السلام عليكم، جهزت بيانات فتح الحساب الآجل وهبعتها لك الآن.")}
+})();
+</script></body></html>
