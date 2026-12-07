@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شغلنا وأدواتنا</title>
+<meta name="description" content="قائمة شغلنا وأدواتنا، محدثة يوميًا">
+<meta name="theme-color" content="#f4efec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="شغلنا وأدواتنا">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{
+  --sand:#f4efec; --page:#ffffff; --ink:#251f21; --ink2:#585254;
+  --teal:#73a89a; --teal-ink:#4f7f71; --red:#ed313e; --hair:#eae9ea;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+body{background:var(--sand); color:var(--ink); font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; line-height:1.7; -webkit-text-size-adjust:100%}
+.wrap{max-width:640px; margin:0 auto; padding:16px 16px 48px}
+.card{background:var(--page); border-radius:20px; padding:20px; margin-top:14px; box-shadow:0 1px 3px rgba(37,31,33,.06)}
+h1{font-size:26px; font-weight:700}
+h2{font-size:19px; font-weight:700; margin-bottom:6px}
+.date{color:var(--teal-ink); font-weight:600; font-size:14px; margin-top:6px}
+.intro{color:var(--ink2); font-size:14px; margin-top:10px}
+.row{display:flex; gap:10px; align-items:flex-start; padding:12px 0; border-top:1px solid var(--hair)}
+.row:first-of-type{border-top:none}
+.num{color:var(--ink2); font-size:13px; min-width:20px; padding-top:2px}
+.body{flex:1}
+.name{font-weight:700; font-size:15px}
+.detail{color:var(--ink2); font-size:13.5px; margin-top:2px}
+.pill{white-space:nowrap; font-size:12px; font-weight:700; border-radius:999px; padding:2px 10px; margin-top:2px}
+.pill.on{background:#e7f0ed; color:var(--teal-ink)}
+.pill.off{background:#f3f1f0; color:var(--ink2)}
+.filter{width:100%; padding:12px 14px; border:1px solid var(--hair); border-radius:12px; font-size:15px; font-family:inherit; margin-top:12px; background:#fff}
+a.btn{display:block; text-align:center; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; border-radius:12px; padding:12px; margin-top:10px; font-size:15px}
+.small{font-size:12.5px; color:var(--ink2)}
+ol.rules{padding-right:20px}
+ol.rules li{margin:8px 0; font-size:14px}
+/* lock */
+#lock{position:fixed; inset:0; background:var(--sand); display:flex; align-items:center; justify-content:center; padding:20px; z-index:10}
+#lock .box{background:#fff; border-radius:20px; padding:28px 22px; width:100%; max-width:360px; text-align:center; box-shadow:0 2px 10px rgba(37,31,33,.08)}
+#lock h1{font-size:22px}
+#lock p{color:var(--ink2); font-size:14px; margin:10px 0 16px}
+#lock input{width:100%; padding:14px; font-size:22px; text-align:center; letter-spacing:6px; border:1px solid var(--hair); border-radius:12px; font-family:inherit}
+#lock button{width:100%; margin-top:12px; padding:13px; border:none; border-radius:12px; background:var(--teal); color:#fff; font-size:16px; font-weight:700; font-family:inherit; cursor:pointer}
+#lock .err{color:var(--red); font-size:13px; margin-top:10px; min-height:18px}
+#app{display:none}
+.note{background:#faf7f5; border-radius:12px; padding:12px 14px; font-size:13px; color:var(--ink2); margin-top:12px}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="box">
+    <h1>شغلنا وأدواتنا</h1>
+    <p id="lockMsg">اكتب الكود عشان تفتح القائمة</p>
+    <input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+    <button id="go" type="button">فتح</button>
+    <div class="err" id="lockErr"></div>
+    <p class="small" style="margin-top:14px">القائمة دي فيها أسماء حساباتنا ومشاريعنا، عشان كده مقفولة بكود.</p>
+  </div>
+</div>
+
+<div id="app">
+<div class="wrap">
+  <div class="card">
+    <h1>قائمة شغلنا وأدواتنا</h1>
+    <div class="date" id="updated"></div>
+    <p class="intro">كل اللي اشتغلنا عليه من أول ديسمبر، وكل أداة بنستخدمها وليه وإزاي وحالتها، في مكان واحد. القائمة بتتحدث يوميًا.</p>
+    <input class="filter" id="q" type="search" placeholder="دوّر على أداة أو مشروع...">
+  </div>
+
+  <div class="card"><h2 id="toolsTitle"></h2><div id="tools"></div></div>
+  <div class="card"><h2 id="projectsTitle"></h2><div id="projects"></div>
+    <a class="btn" id="mainLink" target="_blank" rel="noopener">فتح برامج مدار</a>
+    <p class="small" style="margin-top:8px">الرابط الثابت للبرنامج ونسخة الزملاء ولوحة المكتب والدليل.</p>
+  </div>
+  <div class="card"><h2>شغل خلص أو اتلغى</h2><div id="closed"></div></div>
+  <div class="card"><h2>قواعد شغلنا</h2><ol class="rules" id="rules"></ol>
+    <div class="note">لقيت حاجة ناقصة أو غلط؟ قولها في الشات وأنا أصلحها في نفس اليوم.</div>
+  </div>
+
+  <div class="card">
+    <h2>تثبيت التطبيق على الآيفون</h2>
+    <ol class="rules">
+      <li>افتح اللينك في سفاري (مش جوه واتساب).</li>
+      <li>دوس زر المشاركة (المربع اللي فيه سهم فوق).</li>
+      <li>اختار «إضافة إلى الشاشة الرئيسية».</li>
+      <li>دوس «إضافة». هتلاقي الأيقونة على شاشتك زي أي تطبيق، وتشتغل حتى من غير نت بعد أول فتحة.</li>
+    </ol>
+  </div>
+
+  <p class="small" style="text-align:center; margin-top:18px" id="closing"></p>
+</div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const SALT = 'master-list-ahmed-v1';
+const KEY = 'ml-code-hash';
+async function hash(t){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + ':' + t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+}
+const lockEl = document.getElementById('lock'), appEl = document.getElementById('app');
+const codeEl = document.getElementById('code'), msgEl = document.getElementById('lockMsg'), errEl = document.getElementById('lockErr');
+const saved = localStorage.getItem(KEY);
+let settingUp = !saved;
+if (settingUp) msgEl.textContent = 'أول مرة: اختار كود من 4 أرقام أو أكتر، وهتفتح بيه كل مرة';
+let firstTry = '';
+async function submit(){
+  const v = codeEl.value.trim();
+  errEl.textContent = '';
+  if (v.length < 4){ errEl.textContent = 'الكود 4 أرقام على الأقل'; return; }
+  if (settingUp){
+    if (!firstTry){ firstTry = v; codeEl.value=''; msgEl.textContent = 'اكتب الكود تاني للتأكيد'; return; }
+    if (firstTry !== v){ firstTry=''; codeEl.value=''; msgEl.textContent='اختار كود من 4 أرقام أو أكتر'; errEl.textContent='الكودين مش زي بعض، جرّب من الأول'; return; }
+    localStorage.setItem(KEY, await hash(v));
+    open();
+  } else {
+    if (await hash(v) === saved){ open(); }
+    else { codeEl.value=''; errEl.textContent = 'الكود غلط'; }
+  }
+}
+document.getElementById('go').onclick = submit;
+codeEl.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+
+function row(item, i){
+  const pill = item.value ? `<span class="pill ${item.ok ? 'on' : 'off'}">${item.value}</span>` : '';
+  const num = item.number ? `<span class="num">${item.number}</span>` : '';
+  return `<div class="row" data-t="${(item.name+' '+item.detail).replace(/"/g,'')}">${num}<div class="body"><div class="name">${item.name}</div><div class="detail">${item.detail}</div></div>${pill}</div>`;
+}
+function render(){
+  document.getElementById('updated').textContent = 'آخر تحديث ' + DATA.updated;
+  document.getElementById('toolsTitle').textContent = `الأدوات اللي بنستخدمها (${DATA.tools.length})`;
+  document.getElementById('projectsTitle').textContent = `الشغل اللي اتعمل وشغال (${DATA.projects.length})`;
+  document.getElementById('tools').innerHTML = DATA.tools.map(row).join('');
+  document.getElementById('projects').innerHTML = DATA.projects.map(row).join('');
+  document.getElementById('closed').innerHTML = DATA.closed.map(row).join('');
+  document.getElementById('rules').innerHTML = DATA.rules.map(r => `<li>${r}</li>`).join('');
+  const link = document.getElementById('mainLink');
+  link.href = DATA.mainLink; link.textContent = 'فتح برامج مدار';
+  document.getElementById('closing').textContent = DATA.closing;
+  document.getElementById('q').addEventListener('input', e => {
+    const t = e.target.value.trim();
+    document.querySelectorAll('.row[data-t]').forEach(el => {
+      el.style.display = !t || el.dataset.t.includes(t) ? '' : 'none';
+    });
+  });
+}
+function open(){ lockEl.style.display='none'; appEl.style.display='block'; render(); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
