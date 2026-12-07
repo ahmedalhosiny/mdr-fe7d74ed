@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>مدار للعدد والأدوات</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مدار للعدد والأدوات"><meta name="theme-color" content="#ede9e2"><meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" sizes="180x180" href="icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png">
-<style>body{margin:0;background:#ede9e2;color:#1f1d1a;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
-.c{background:#fbf9f5;border-radius:24px;padding:28px 22px;width:min(92vw,380px);box-shadow:0 1px 3px #0001;text-align:center}
-h1{font-size:22px;margin:0 0 6px}p{color:#6b655d;font-size:15px;margin:6px 0 14px}
-input{width:100%;box-sizing:border-box;font-size:20px;padding:12px;border:1px solid #ddd6ca;border-radius:12px;text-align:center;direction:ltr;letter-spacing:2px;background:#fff}
-button{margin-top:12px;width:100%;font-size:18px;padding:13px;border:0;border-radius:12px;background:#1f1d1a;color:#fbf9f5;font-family:inherit}
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مدار"><meta name="theme-color" content="#0b0f1d"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="mobile-web-app-capable" content="yes"><meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" sizes="180x180" href="madar-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="madar-192.png">
+<style>body{margin:0;background:#0b0f1d;color:#e9edfb;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.c{background:#121a38;border-radius:24px;padding:28px 22px;width:min(92vw,380px);box-shadow:0 1px 3px #0001;text-align:center}
+h1{font-size:22px;margin:0 0 6px}p{color:#9aa7d6;font-size:15px;margin:6px 0 14px}
+input{width:100%;box-sizing:border-box;font-size:20px;padding:12px;border:1px solid #ddd6ca;border-radius:12px;text-align:center;direction:ltr;letter-spacing:2px;background:#fff;color:#1f1d1a}
+button{margin-top:12px;width:100%;font-size:18px;padding:13px;border:0;border-radius:12px;background:#4f72f5;color:#fff;font-family:inherit}
 #e{color:#8f2e2e;font-size:15px;min-height:20px;margin-top:10px}</style></head><body>
-<div class="c" id="c"><img src="icon.png" alt="شعار مدار" width="72" height="72" style="border-radius:16px;display:block;margin:0 auto 10px"><h1>شركة مدار للعدد والأدوات</h1><p id="m">جاري التحميل...</p>
+<div class="c" id="c"><img src="madar-180.png" alt="شعار مدار" width="72" height="72" style="border-radius:16px;display:block;margin:0 auto 10px"><h1>شركة مدار للعدد والأدوات</h1><p id="m">جاري التحميل...</p>
 <form id="f" style="display:none"><input id="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="كود الفتح"><button type="submit">افتح</button></form><div id="e"></div></div>
 <script>
 (function(){
@@ -17,7 +17,8 @@ function idb(){return new Promise(function(res,rej){var r=indexedDB.open(DBN,1);
 function get(k){return idb().then(function(d){return new Promise(function(res){var q=d.transaction(ST).objectStore(ST).get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){res(undefined)}})}).catch(function(){return undefined})}
 function put(k,v){return idb().then(function(d){return new Promise(function(res){var t=d.transaction(ST,"readwrite");t.objectStore(ST).put(v,k);t.oncomplete=function(){res(true)};t.onerror=function(){res(false)}})}).catch(function(){return false})}
 function $(i){return document.getElementById(i)}
-function show(html){document.open();document.write(html);document.close()}
+function show(html){html=html.replace(/href="icon\.png"/g,'href="madar-180.png"').replace('apple-mobile-web-app-title" content="مدار للعدد والأدوات"','apple-mobile-web-app-title" content="مدار"').replace(/name="theme-color" content="#[0-9a-f]{6}"/i,'name="theme-color" content="#0b0f1d"');if(html.indexOf("status-bar-style")<0)html=html.replace(/<head>/i,'<head><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="mobile-web-app-capable" content="yes">');if(html.indexOf('rel="manifest"')<0)html=html.replace(/<head>/i,'<head><link rel="manifest" href="manifest.webmanifest">');document.open();document.write(html);document.close()}
+try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
 async function dec(buf,key){var u=new Uint8Array(buf);var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(16,28)},key,u.slice(28));return new TextDecoder().decode(pt)}
 async function fetchEnc(v){var r=await fetch("app.enc?v="+encodeURIComponent(v));if(!r.ok)throw new Error("net");return r.arrayBuffer()}
 async function start(){
