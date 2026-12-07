@@ -58,6 +58,10 @@ h1{font-size:27px; line-height:1.2; font-weight:800; background:linear-gradient(
 .date{color:var(--on); font-size:13px; font-weight:700; margin-top:2px}
 .intro{color:var(--mut); font-size:13.5px; margin-top:6px}
 .search{width:100%; margin-top:12px; padding:13px 16px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:15px; font-family:inherit; outline:none}
+.stats{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 13px; font-size:12px; font-weight:800; color:var(--mut)}
+.stat b{color:var(--ink)} .stat .on{color:var(--on)} .stat .off{color:var(--bad)} .stat .wt{color:var(--wait)}
+.hits{font-size:12px; color:var(--mut); font-weight:800; margin-top:8px; display:none}
 .quicknav{position:sticky; top:8px; z-index:6; display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; margin-top:10px; scrollbar-width:none}
 .quicknav::-webkit-scrollbar{display:none}
 .quicknav button{flex:0 0 auto; background:var(--card); border:1px solid var(--line); color:var(--ink); border-radius:999px; padding:8px 15px; font-size:12.5px; font-weight:800; font-family:inherit; cursor:pointer}
@@ -251,7 +255,9 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
     <h1>مكتب شغلنا</h1>
     <div class="date" id="updated"></div>
     <p class="intro">كل أداة ومشروع موظف قاعد على مكتبه. دوس على أي موظف يسلّم عليك ويقولك حكايته. المكتب بيتحدث يوميًا.</p>
-    <input class="search" id="q" type="search" enterkeyhint="search" placeholder="دوّر على موظف بالاسم...">
+    <input class="search" id="q" type="search" enterkeyhint="search" placeholder="دوّر على موظف أو شغل...">
+    <div class="stats" id="stats"></div>
+    <div class="hits" id="hits"></div>
   </div>
   <div class="quicknav" id="quicknav"></div>
 
@@ -523,6 +529,11 @@ function hideSheet(){backdrop.classList.remove('open');sheet.classList.remove('o
 backdrop.onclick=hideSheet;document.getElementById('shClose').onclick=hideSheet;
 function render(){
  document.getElementById('updated').textContent='آخر تحديث '+DATA.updated;
+ const all=DATA.tools.concat(DATA.projects);
+ const on=all.filter(x=>x.ok&&/شغال/.test(x.value)).length;
+ const off=all.filter(x=>!x.ok&&!/مستني/.test(x.value)).length;
+ const wt=all.filter(x=>/مستني|بيتراجع/.test(x.value)).length;
+ document.getElementById('stats').innerHTML=`<span class="stat"><b>${all.length}</b> موظف</span><span class="stat"><b class="on">${on}</b> شغال</span><span class="stat"><b class="wt">${wt}</b> مستني/بيتراجع</span><span class="stat"><b class="off">${off}</b> واقف</span>`;
  /* lobby books */
  document.getElementById('books').innerHTML=['#4a75e6','#3a5fc0','#5b85f0','#2f4d9e','#6b7fd6','#8baaf9'].map((c,i)=>`<i style="height:${16+((i*7)%12)}px;background:${c}"></i>`).join('');
  /* motes */
@@ -575,14 +586,19 @@ function render(){
  document.getElementById('closing').textContent=DATA.closing;
  document.getElementById('walker').innerHTML=walkerSVG();
  const hl=document.getElementById('hubLink');hl.href=LINKS.hub[0].u;hl.textContent='قائمة الأدوات ←';
+ const norm=x=>(x||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
  document.getElementById('q').addEventListener('input',e=>{
-  const t=e.target.value.trim();
+  const t=norm(e.target.value.trim());
+  let tot=0;
   document.querySelectorAll('#zones .zone').forEach(z=>{
    let vis=0;
    z.querySelectorAll('.desk,.drawer').forEach(el=>{
-    const show=!t||(el.dataset.t||el.textContent).includes(t);
-    el.classList.toggle('dimmed',!show);if(show)vis++;});
-   const em=z.querySelector('.empty');if(em)em.style.display=vis?'none':'block';});});
+    const show=!t||norm(el.dataset.t||el.textContent).includes(t);
+    el.classList.toggle('dimmed',!show);if(show){vis++;tot++;}});
+   const em=z.querySelector('.empty');if(em)em.style.display=vis?'none':'block';});
+  const hh=document.getElementById('hits');
+  hh.style.display=t?'block':'none';
+  hh.textContent=t?(tot?tot+' نتيجة':'مفيش نتايج، جرّب اسم تاني'):'';});
  /* night: desk lamps glow */
  const style=document.createElement('style');
  style.textContent='body.night .desk .zglow{opacity:1}';
