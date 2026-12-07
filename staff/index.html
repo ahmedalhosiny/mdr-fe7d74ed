@@ -249,7 +249,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
     <div class="wall-band"></div>
     <div class="room" style="border:none; border-radius:0"><div class="rfloor" style="padding:10px 12px">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
-        <div style="font-size:11px; color:var(--mut)">الاستقبال · اتفضل دوس على أي قسم تحته</div>
+        <div style="font-size:11px; color:var(--mut)">الاستقبال · اتفضل دوس على أي قسم تحته · <a id="hubLink" href="#" style="color:var(--blue2); font-weight:800; text-decoration:none"></a></div>
         <div id="reception" style="width:110px"></div>
       </div>
     </div></div>
@@ -290,6 +290,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
   <div class="sheet-role" id="shRole"></div>
   <span class="sheet-status" id="shStatus"></span>
   <p class="sheet-detail" id="shDetail"></p>
+  <a class="btn" id="shLink" target="_blank" rel="noopener" style="display:none"></a>
   <button class="sheet-close" id="shClose" type="button">قفل</button>
 </div>
 
@@ -342,6 +343,13 @@ const META={
  p10:{r:'المحاسب',a:'money',s:'متوقف مؤقتًا'},
  p11:{r:'مراقب الأسعار',a:'tv',s:'ضمن الميزانية'},
  p12:{r:'منظم اليوم',a:'check',s:'بتتحدث كل يوم'}
+};
+const LINKS={
+ p1:{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/',t:'فتح برنامج مدار'},
+ p3:{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/office/',t:'فتح لوحة المكتب'},
+ p4:{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/guide/',t:'فتح دليل العملاء'},
+ p6:{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/english/',t:'فتح برنامج الإنجليزي'},
+ hub:{u:'https://ahmedalhosiny.github.io/mdr-fe7d74ed/list/',t:'فتح قائمة شغلنا وأدواتنا'}
 };
 function acc(a){
  if(a==='ai')return `<line x1="60" y1="14" x2="60" y2="4" stroke="#4a75e6" stroke-width="2.5"/><circle class="glowdot" cx="60" cy="4" r="3.4" fill="#8baaf9"/><rect x="50" y="66" width="20" height="11" rx="2" fill="#0d1220"/><circle class="glowdot" cx="55" cy="71.5" r="1.4" fill="#4a75e6"/><circle class="glowdot" cx="60" cy="71.5" r="1.4" fill="#4a75e6" style="animation-delay:.3s"/><circle class="glowdot" cx="65" cy="71.5" r="1.4" fill="#4a75e6" style="animation-delay:.6s"/>`;
@@ -468,6 +476,8 @@ function showSheet(it,key){
  if(it.value){st.style.display='';st.textContent=it.value;st.className='sheet-status '+(it.ok?'on':(/مستني/.test(it.value)?'wait':'off'));}
  else st.style.display='none';
  document.getElementById('shDetail').textContent=it.detail;
+ const lk=LINKS[key];const lb=document.getElementById('shLink');
+ if(lk){lb.style.display='';lb.href=lk.u;lb.textContent=lk.t;}else lb.style.display='none';
  backdrop.classList.add('open');sheet.classList.add('open');
  document.querySelectorAll('.desk,.drawer').forEach(x=>{if(!x.classList.contains('dimmed'))x.style.opacity='.35';});}
 function hideSheet(){backdrop.classList.remove('open');sheet.classList.remove('open');
@@ -511,6 +521,7 @@ function render(){
  document.getElementById('rules').innerHTML=DATA.rules.map(r=>`<li>${r}</li>`).join('');
  document.getElementById('closing').textContent=DATA.closing;
  document.getElementById('walker').innerHTML=walkerSVG();
+ const hl=document.getElementById('hubLink');hl.href=LINKS.hub.u;hl.textContent='قائمة الأدوات ←';
  document.getElementById('q').addEventListener('input',e=>{
   const t=e.target.value.trim();
   document.querySelectorAll('#zones .zone').forEach(z=>{
