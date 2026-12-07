@@ -419,20 +419,39 @@ function hair(hv,hr){
  if(hv===2)return `<path d="M46 26 Q52 12 62 13 Q74 14 75 27 Q68 18 58 19 Q49 20 46 26Z" fill="${hr}"/>`;
  if(hv===3)return `<path d="M44 29 Q46 15 60 15 Q74 15 76 29 L73 29 Q71 19 60 19 Q49 19 47 29Z" fill="${hr}"/>`;
  return `<circle cx="52" cy="17" r="4" fill="${hr}"/><circle cx="60" cy="14" r="4.5" fill="${hr}"/><circle cx="68" cy="17" r="4" fill="${hr}"/><path d="M46 28 Q50 17 60 17 Q70 17 74 28 Q66 21 60 21 Q54 21 46 28Z" fill="${hr}"/>`;}
+const OUTFIT_A={
+ toolbox:{c:'#e07b39',k:'vest'},team:{c:'#6d4c41',k:'suit'},monitor:{c:'#2ea6a0',k:'hoodie'},
+ book:{c:'#b3455e',k:'collar'},feather:{c:'#d4587a',k:'apron'},speaker:{c:'#7e57c2',k:'tie'},
+ pencil:{c:'#b8932e',k:'collar'},chart:{c:'#2e7d32',k:'tie'},video:{c:'#546e7a',k:'scarf'},
+ money:{c:'#1f6f43',k:'suit'},tv:{c:'#455a64',k:'polo'},check:{c:'#7cb342',k:'polo'},
+ host:{c:'#8d6e63',k:'vest'},ai:{c:'#5c6bc0',k:'hoodie'},design:{c:'#c26fd4',k:'apron'},
+ voice:{c:'#ef6c00',k:'hoodie'},translate:{c:'#00838f',k:'scarf'},social:{c:'#ab47bc',k:'polo'},
+ mail:{c:'#4a75e6',k:'tie'},shop:{c:'#ad3b3b',k:'collar'},cloud:{c:'#3d8bfd',k:'hoodie'}};
+const OUTFIT_KEY={p13:{c:'#8e24aa',k:'tie'}};
+function outfit(k){
+ if(k==='tie')return `<path d="M52 66 L60 74 L68 66 L68 70 L60 78 L52 70Z" fill="#f2f4fa"/><rect x="58" y="72" width="4" height="4" rx="1" fill="#232c42"/><path d="M58 76 L62 76 L61 90 L60 93.5 L59 90Z" fill="#232c42"/>`;
+ if(k==='suit')return `<path d="M53 66 L67 66 L60 88Z" fill="#eef1f8"/><path d="M58.6 67.5 L61.4 67.5 L60.7 80 L60 83 L59.3 80Z" fill="#232c42"/><path d="M53 66 L60 88 L52 80Z" fill="#00000030"/><path d="M67 66 L60 88 L68 80Z" fill="#00000030"/>`;
+ if(k==='vest')return `<path d="M52 66 Q60 74 68 66 L68 70 Q60 78 52 70Z" fill="#f2f4fa"/><path d="M41 68 Q36 82 37 100 L52 100 Q47 82 51 69Z" fill="#00000038"/><path d="M79 68 Q84 82 83 100 L68 100 Q73 82 69 69Z" fill="#00000038"/><circle cx="60" cy="80" r="1.6" fill="#f2f4fa" opacity=".85"/><circle cx="60" cy="88" r="1.6" fill="#f2f4fa" opacity=".85"/>`;
+ if(k==='hoodie')return `<path d="M44 64 Q60 50 76 64 Q75 70 71 70 L49 70 Q45 70 44 64Z" fill="#00000030"/><line x1="56.5" y1="72" x2="56.5" y2="82" stroke="#f2f4fa" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><line x1="63.5" y1="72" x2="63.5" y2="82" stroke="#f2f4fa" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><rect x="50" y="86" width="20" height="11" rx="4" fill="#00000024"/>`;
+ if(k==='apron')return `<line x1="53" y1="66" x2="49" y2="80" stroke="#f7ead7" stroke-width="3"/><line x1="67" y1="66" x2="71" y2="80" stroke="#f7ead7" stroke-width="3"/><path d="M49 78 L71 78 L74 100 L46 100Z" fill="#f7ead7" opacity=".92"/>`;
+ if(k==='scarf')return `<rect x="47" y="60" width="26" height="8" rx="4" fill="#f2f4fa"/><rect x="63" y="65" width="7" height="15" rx="3" fill="#e3e8f4"/>`;
+ if(k==='polo')return `<path d="M53 66 L60 75 L67 66 L67 70 L60 79 L53 70Z" fill="#00000030"/><line x1="60" y1="79" x2="60" y2="92" stroke="#00000026" stroke-width="1.6"/><circle cx="60" cy="83" r="1.4" fill="#f2f4fa" opacity=".9"/><circle cx="60" cy="88.5" r="1.4" fill="#f2f4fa" opacity=".9"/>`;
+ return `<path d="M51 66 Q60 75 69 66 L69 71 Q60 79 51 71Z" fill="#f2f4fa"/>`;}
 function charSVG(key,seed){
  const m=META[key]||{r:'موظف',a:'',s:'أهلاً!'};
  const sk=SKIN[seed%4],hr=HAIR[(seed*3)%5],sh=SHIRT[(seed*7)%6],hv=(seed*5)%5;
+ const o=OUTFIT_KEY[key]||OUTFIT_A[m.a]||{c:sh,k:'collar'};
  const d=(seed%4)*0.7;
  const beard=(seed%6===2)?`<path d="M50 42 Q60 52 70 42 Q68 50 60 50 Q52 50 50 42Z" fill="${hr}" opacity=".85"/>`:'';
  const glasses=(seed%5===3&&m.a!=='translate')?`<circle cx="54" cy="34" r="5" fill="none" stroke="#dfe6f5" stroke-width="1.4"/><circle cx="66" cy="34" r="5" fill="none" stroke="#dfe6f5" stroke-width="1.4"/><line x1="59" y1="34" x2="61" y2="34" stroke="#dfe6f5" stroke-width="1.4"/>`:'';
  return `<svg viewBox="0 0 140 122" width="100%" aria-hidden="true">
  <ellipse cx="70" cy="116" rx="54" ry="6" fill="#0008"/>
  <g class="ch" style="animation-delay:${d}s">
- <path d="M46 92 Q60 66 74 92Z" fill="${sh}"/>
- <rect x="42" y="86" width="36" height="14" rx="7" fill="${sh}"/>
- <path d="M60 88 l-5 10 h10 z" fill="#ffffff22"/>
- <rect class="armL" x="34" y="90" width="15" height="6" rx="3" fill="${sk}"/>
- <rect class="armR" x="71" y="90" width="15" height="6" rx="3" fill="${sk}"/>
+ <rect x="54" y="46" width="12" height="20" rx="5" fill="${sk}"/>
+ <path d="M60 66 Q34 66 33 100 L87 100 Q86 66 60 66Z" fill="${o.c}"/>
+ ${outfit(o.k)}
+ <g class="armL"><rect x="30" y="88" width="16" height="7" rx="3.5" fill="${o.c}"/><circle cx="31" cy="91.5" r="3.6" fill="${sk}"/></g>
+ <g class="armR"><rect x="74" y="88" width="16" height="7" rx="3.5" fill="${o.c}"/><circle cx="89" cy="91.5" r="3.6" fill="${sk}"/></g>
  <circle cx="60" cy="34" r="16" fill="${sk}"/>
  ${hair(hv,hr)}
  <g class="eye" style="animation-delay:${d+0.4}s"><circle class="pupil" cx="54" cy="34" r="2.4" fill="#1c2333" style="animation-delay:${d}s"/></g>
