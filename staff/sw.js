@@ -1,4 +1,4 @@
-const CACHE = 'staff-office-v21';
+const CACHE = 'staff-office-v22';
 const ASSETS = [
   './',
   './index.html',
