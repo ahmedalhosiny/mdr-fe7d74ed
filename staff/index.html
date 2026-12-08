@@ -21,7 +21,7 @@
 }
 *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior:none; touch-action:manipulation}
-body{background:var(--bg); color:var(--ink); font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif; line-height:1.7; min-height:100dvh}
+body{background:var(--bg); color:var(--ink); font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif; line-height:1.7; min-height:100dvh; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
 .glow{position:fixed; inset:0; pointer-events:none; z-index:0;
   background:radial-gradient(520px 320px at 85% -60px,#4a75e626,transparent 70%),
              radial-gradient(460px 300px at 0% 110%,#5aa9e61a,transparent 70%)}
@@ -156,7 +156,7 @@ body.night .win .cloud{opacity:.35}
 .motes{position:absolute; inset:0; pointer-events:none; overflow:hidden}
 .motes i{position:absolute; width:3px; height:3px; border-radius:99px; background:#8baaf9; opacity:0; animation:mote 9s linear infinite}
 /* ===== zones as rooms ===== */
-.zone{margin-top:22px; position:relative; content-visibility:auto; contain-intrinsic-size:auto 340px}
+.zone{margin-top:22px; position:relative}
 .zone-head{display:flex; align-items:center; gap:8px; margin-bottom:4px}
 .zone-title{font-size:16px; font-weight:800}
 .zone-sub{color:var(--mut); font-size:12px; margin-bottom:10px}
@@ -245,6 +245,23 @@ ol.rules{padding-inline-start:20px}
 ol.rules li{margin:8px 0; font-size:13.5px}
 .note{margin-top:12px; background:var(--card2); border-radius:14px; padding:10px 12px; font-size:12.5px; color:var(--mut)}
 a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--blue),var(--blue2)); color:#fff; text-decoration:none; font-weight:800; border-radius:16px; padding:13px; margin-top:12px; font-size:15px}
+::selection{background:#4a75e655; color:#fff}
+.sheet::-webkit-scrollbar{width:8px}
+.sheet::-webkit-scrollbar-thumb{background:#2a3350; border-radius:99px}
+:focus-visible{outline:2px solid var(--blue2); outline-offset:2px; border-radius:8px}
+@media (hover:hover){
+ .desk:hover{transform:translateY(-3px)}
+ .stat:hover{border-color:var(--blue2); color:var(--ink)}
+ a.btn:hover{opacity:.92}
+ .sheet-close:hover{border-color:var(--blue2)}
+}
+@media (min-width:960px){
+ .wrap{max-width:980px}
+ .desks{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01s!important; animation-iteration-count:1!important; transition-duration:.01s!important}
+}
 </style>
 </head>
 <body>
@@ -339,7 +356,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
   <button class="sheet-close" id="shClose" type="button">قفل</button>
 </div>
 
-<script src="data.js?v=6"></script>
+<script src="data.js?v=7"></script>
 <script>
 const SALT='staff-office-ahmed-v1', KEY='st-code-hash';
 async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+':'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
@@ -578,6 +595,7 @@ function hideSheet(){sheet.style.transform='';sheet.style.transition='';backdrop
  document.querySelectorAll('.desk,.drawer').forEach(x=>x.style.opacity='');
  if(lastDesk)lastDesk.classList.remove('spot');}
 backdrop.onclick=hideSheet;document.getElementById('shClose').onclick=hideSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))hideSheet();});
 /* swipe down to dismiss (iOS feel) */
 let _sy=0,_dy=0,_drag=false;
 sheet.addEventListener('touchstart',e=>{

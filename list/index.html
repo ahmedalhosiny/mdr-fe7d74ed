@@ -21,7 +21,7 @@
 }
 *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior:none; touch-action:manipulation}
-body{background:var(--bg); color:var(--ink); font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif; line-height:1.7; min-height:100dvh}
+body{background:var(--bg); color:var(--ink); font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif; line-height:1.7; min-height:100dvh; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
 .glow{position:fixed; inset:0; pointer-events:none; z-index:0;
   background:radial-gradient(520px 320px at 85% -60px,#4a75e626,transparent 70%),
              radial-gradient(460px 300px at 0% 110%,#5aa9e61a,transparent 70%)}
@@ -46,7 +46,7 @@ h1{font-size:28px; line-height:1.2; font-weight:800; background:linear-gradient(
 .search{width:100%; margin-top:12px; padding:13px 16px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:16px; font-family:inherit; outline:none; transition:border-color .2s ease, box-shadow .2s ease}
 .search::placeholder{color:var(--mut)}
 
-.zone{margin-top:26px; content-visibility:auto; contain-intrinsic-size:auto 380px}
+.zone{margin-top:26px}
 .zone-head{display:flex; align-items:center; gap:10px; margin-bottom:12px}
 .zone-emoji{font-size:22px}
 .zone-title{font-size:17px; font-weight:800}
@@ -102,6 +102,23 @@ a.btn:active,.sheet-close:active,#lock button:active{transform:scale(.97);opacit
 #lock .err{color:var(--bad); font-size:13px; margin-top:10px; min-height:18px}
 #app{display:none}
 .empty{color:var(--mut); text-align:center; padding:18px; font-size:13.5px; display:none}
+::selection{background:#4a75e655; color:#fff}
+.sheet::-webkit-scrollbar{width:8px}
+.sheet::-webkit-scrollbar-thumb{background:#2a3350; border-radius:99px}
+:focus-visible{outline:2px solid var(--blue2); outline-offset:2px; border-radius:8px}
+@media (hover:hover){
+ .desk:hover{transform:translateY(-3px)}
+ .stat:hover{border-color:var(--blue2); color:var(--ink)}
+ a.btn:hover{opacity:.92}
+ .sheet-close:hover{border-color:var(--blue2)}
+}
+@media (min-width:960px){
+ .wrap{max-width:980px}
+ .desks{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01s!important; animation-iteration-count:1!important; transition-duration:.01s!important}
+}
 </style>
 </head>
 <body>
@@ -181,7 +198,7 @@ a.btn:active,.sheet-close:active,#lock button:active{transform:scale(.97);opacit
   <button class="sheet-close" id="shClose" type="button">قفل</button>
 </div>
 
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script>
 const SALT = 'master-list-ahmed-v1';
 const KEY = 'ml-code-hash';
@@ -240,6 +257,7 @@ function showSheet(item){
 function hideSheet(){ backdrop.classList.remove('open'); sheet.classList.remove('open'); }
 backdrop.onclick = hideSheet;
 document.getElementById('shClose').onclick = hideSheet;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('open')) hideSheet(); });
 
 function fill(id, items){
   const el = document.getElementById(id);
