@@ -176,7 +176,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
   <button class="sheet-close" id="shClose" type="button">قفل</button>
 </div>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 const SALT = 'master-list-ahmed-v1';
 const KEY = 'ml-code-hash';
@@ -208,8 +208,9 @@ codeEl.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
 
 function dotClass(item){
   if (!item.value) return 'off';
+  if (/مستني|قيد|بيتراجع/.test(item.value)) return 'wait';
   if (item.ok) return 'on';
-  return /مستني|قيد|واقف|متوقف|متسجلناش/.test(item.value) ? (/مستني|قيد/.test(item.value) ? 'wait' : 'off') : 'off';
+  return 'off';
 }
 function desk(item, group){
   const d = document.createElement('button');
@@ -225,7 +226,7 @@ function showSheet(item){
   document.getElementById('shEmoji').textContent = item.icon || '📌';
   document.getElementById('shName').textContent = item.name;
   const st = document.getElementById('shStatus');
-  if (item.value){ st.style.display=''; st.textContent = item.value; st.className = 'sheet-status ' + (item.ok ? 'on' : (/مستني|قيد/.test(item.value) ? 'wait' : 'off')); }
+  if (item.value){ st.style.display=''; st.textContent = item.value; st.className = 'sheet-status ' + dotClass(item); }
   else st.style.display='none';
   document.getElementById('shDetail').textContent = item.detail;
   backdrop.classList.add('open'); sheet.classList.add('open');
@@ -248,12 +249,13 @@ function render(){
   fill('closed', DATA.closed);
   document.getElementById('rules').innerHTML = DATA.rules.map(r => `<li>${r}</li>`).join('');
   document.getElementById('closing').textContent = DATA.closing;
+  const norm = x => (x||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
   document.getElementById('q').addEventListener('input', e => {
-    const t = e.target.value.trim();
+    const t = norm(e.target.value.trim());
     ['tools','projects','closed'].forEach(id => {
       let visible = 0;
       document.getElementById(id).querySelectorAll('.desk').forEach(el => {
-        const show = !t || el.dataset.t.includes(t);
+        const show = !t || norm(el.dataset.t).includes(t);
         el.style.display = show ? '' : 'none';
         if (show) visible++;
       });

@@ -334,7 +334,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
   <button class="sheet-close" id="shClose" type="button">قفل</button>
 </div>
 
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script>
 const SALT='staff-office-ahmed-v1', KEY='st-code-hash';
 async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+':'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
@@ -523,8 +523,8 @@ function zoneDeco(z){
  return '';}
 const ZONES=[
  {cls:'z1',title:'قسم الإبداع والذكاء',sub:'الأفكار والتصميم والصوت والفيديو',items:()=>DATA.tools.slice(0,7),pre:'t'},
- {cls:'z2',title:'قسم التشغيل والقنوات',sub:'التخزين والنشر والمتجر والسوشيال',items:()=>DATA.tools.slice(7,13),pre:'t'},
- {cls:'z3 sleepy',title:'ركن الانتظار',sub:'واقفين لحد قرار أو خطوة منك',items:()=>DATA.tools.slice(13),pre:'t'},
+ {cls:'z2',title:'قسم التشغيل والقنوات',sub:'التخزين والنشر والمتجر والسوشيال',items:()=>DATA.tools.slice(7,14),pre:'t'},
+ {cls:'z3 sleepy',title:'ركن الانتظار',sub:'واقفين لحد قرار أو خطوة منك',items:()=>DATA.tools.slice(14),pre:'t'},
  {cls:'z4',title:'مشاريع مدار والشغل',sub:'العروض والأجل والمكتب',items:()=>DATA.projects.slice(0,4),pre:'p'},
  {cls:'z5',title:'مشاريعنا الخاصة',sub:'ريشة وحكاية والتعليم والمتابعة',items:()=>DATA.projects.slice(4),pre:'p'}
 ];
