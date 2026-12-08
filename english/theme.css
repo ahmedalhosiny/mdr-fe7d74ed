@@ -68,3 +68,4 @@ details summary{color:var(--blue)}
 
 a,button,.tile,.opt,.chip,.sb{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .goal{margin:6px 4px 10px;font-size:14px;color:#1d3b66}.gbar{height:10px;background:#d6e8fb;border-radius:9px;overflow:hidden;margin-top:4px}.gbar i{display:block;height:100%;background:#0fa89a;border-radius:9px}
+.wod{display:flex;align-items:center;gap:8px;background:#fff;border-radius:22px;padding:10px 14px;margin:6px 0 10px;box-shadow:0 4px 0 #d6e8fb}.wod>div{flex:1}.wod small{display:block;color:#f28a1a;font-size:12px}.wod b{display:block;font-size:26px;color:#1d3b66;text-align:left}.wod span{color:#55708f;font-size:14px}
