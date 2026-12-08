@@ -96,3 +96,6 @@ body{background:linear-gradient(180deg,#e9f0fb,#f6f9fe 60%) fixed}
 @media(prefers-reduced-motion:reduce){#app{animation:none}}
 .oimg{filter:drop-shadow(0 8px 14px rgba(15,35,80,.25))}
 .chip.on{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important;box-shadow:0 3px 0 #081634!important}
+:focus-visible{outline:3px solid #2d56a8;outline-offset:2px;border-radius:12px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+img{-webkit-user-drag:none}.tile,.btn,.sb{-webkit-user-select:none;user-select:none}
