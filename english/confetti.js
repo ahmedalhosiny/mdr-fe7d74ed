@@ -1,5 +1,5 @@
 (function(){
-var C=['#1e6fe0','#0fa89a','#f28a1a','#ffd23f','#2fa65a','#ffffff'];
+var C=['#0f2350','#1b3a7a','#2d56a8','#8fb0e8','#ffffff','#d7e3f8'];
 function go(n){n=n||70;if(window.SND)SND.win();var cv=document.getElementById('conf');if(!cv){cv=document.createElement('canvas');cv.id='conf';document.body.appendChild(cv)}
  var w=cv.width=innerWidth,h=cv.height=innerHeight,x=cv.getContext('2d'),P=[],i;
  for(i=0;i<n;i++)P.push({x:w/2+(Math.random()-.5)*80,y:h*.55,vx:(Math.random()-.5)*11,vy:-Math.random()*13-4,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:C[i%C.length]});
