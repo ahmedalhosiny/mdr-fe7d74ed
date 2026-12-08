@@ -62,6 +62,13 @@ h1{font-size:27px; line-height:1.2; font-weight:800; background:linear-gradient(
 .stat{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 13px; font-size:12px; font-weight:800; color:var(--mut)}
 .stat b{color:var(--ink)} .stat .on{color:var(--on)} .stat .off{color:var(--bad)} .stat .wt{color:var(--wait)}
 .hits{font-size:12px; color:var(--mut); font-weight:800; margin-top:8px; display:none}
+.stat{font-family:inherit; cursor:pointer}
+.stat.act{border-color:var(--blue2); background:var(--card2); color:var(--ink)}
+.news{margin-top:12px; background:linear-gradient(180deg,#1a2136,#12172a); border:1px solid var(--line); border-radius:16px; padding:11px 14px; display:none}
+.news h3{font-size:12.5px; font-weight:800; color:var(--wait); margin-bottom:5px}
+.news ul{list-style:none}
+.news li{font-size:12px; color:var(--mut); line-height:1.75; padding-inline-start:15px; position:relative}
+.news li::before{content:"\2726"; position:absolute; inset-inline-start:0; top:3px; color:var(--blue2); font-size:9px}
 .quicknav{position:sticky; top:8px; z-index:6; display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; margin-top:10px; scrollbar-width:none}
 .quicknav::-webkit-scrollbar{display:none}
 .quicknav button{flex:0 0 auto; background:var(--card); border:1px solid var(--line); color:var(--ink); border-radius:999px; padding:8px 15px; font-size:12.5px; font-weight:800; font-family:inherit; cursor:pointer}
@@ -258,6 +265,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
     <input class="search" id="q" type="search" enterkeyhint="search" placeholder="دوّر على موظف أو شغل...">
     <div class="stats" id="stats"></div>
     <div class="hits" id="hits"></div>
+    <div class="news" id="news"></div>
   </div>
   <div class="quicknav" id="quicknav"></div>
 
@@ -326,7 +334,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
   <button class="sheet-close" id="shClose" type="button">قفل</button>
 </div>
 
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script>
 const SALT='staff-office-ahmed-v1', KEY='st-code-hash';
 async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+':'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
@@ -520,13 +528,13 @@ const ZONES=[
  {cls:'z4',title:'مشاريع مدار والشغل',sub:'العروض والأجل والمكتب',items:()=>DATA.projects.slice(0,4),pre:'p'},
  {cls:'z5',title:'مشاريعنا الخاصة',sub:'ريشة وحكاية والتعليم والمتابعة',items:()=>DATA.projects.slice(4),pre:'p'}
 ];
-function dotClass(it){if(!it.value)return 'off';if(it.ok)return 'on';return /مستني|قيد/.test(it.value)?'wait':'off';}
+function dotClass(it){if(!it.value)return 'off';if(/مستني|قيد|بيتراجع/.test(it.value))return 'wait';if(it.ok)return 'on';return 'off';}
 let seed=0;
 function desk(it,pre){
  seed++;
  const key=pre+(it.number||''),m=META[key]||{r:'موظف',s:'أهلاً!'};
  const d=document.createElement('button');
- d.type='button';d.className='desk';d.dataset.t=it.name+' '+it.detail+' '+m.r;
+ d.type='button';d.className='desk';d.dataset.t=it.name+' '+it.detail+' '+m.r;d.dataset.st=dotClass(it);
  d.innerHTML=`<span class="dot ${dotClass(it)}"></span><span class="scene">${charSVG(key,seed)}</span><span class="plate">${it.name}<small>${m.r}</small></span>`;
  d.onclick=()=>{lastDesk=d;
   d.classList.remove('hop','wobble');void d.offsetWidth;d.classList.add(Math.random()<.5?'hop':'wobble');
@@ -536,14 +544,14 @@ function desk(it,pre){
   setTimeout(()=>showSheet(it,key),380);};
  return d;}
 const backdrop=document.getElementById('backdrop'),sheet=document.getElementById('sheet');
-let lastDesk=null;
+let lastDesk=null,filterSt='',applyFilter=function(){};
 function showSheet(it,key){
  const m=META[key]||{r:'موظف'};
  document.getElementById('shChar').innerHTML=charSVG(key,((it.number||1)*3)+5);
  document.getElementById('shName').textContent=it.name;
  document.getElementById('shRole').textContent=m.r;
  const st=document.getElementById('shStatus');
- if(it.value){st.style.display='';st.textContent=it.value;st.className='sheet-status '+(it.ok?'on':(/مستني/.test(it.value)?'wait':'off'));}
+ if(it.value){st.style.display='';st.textContent=it.value;st.className='sheet-status '+dotClass(it);}
  else st.style.display='none';
  document.getElementById('shDetail').textContent=it.detail;
  const ow=document.getElementById('shOnboardWrap');
@@ -554,22 +562,48 @@ function showSheet(it,key){
  if(it.role){document.getElementById('shBrief').textContent=it.role;bw.style.display='block';}else{bw.style.display='none';}
  const lk=LINKS[key]||[];const lb=document.getElementById('shLinks');
  lb.innerHTML=lk.map(x=>`<a class="btn" target="_blank" rel="noopener" href="${x.u}">${x.t}</a>`).join('');
+ sheet.style.animation='';sheet.style.transform='';sheet.style.transition='';
  backdrop.classList.add('open');sheet.classList.add('open');
  document.querySelectorAll('#zones .zone').forEach(z=>{z.style.opacity=(lastDesk&&z.contains(lastDesk))?'1':'.45';});
  document.querySelectorAll('.desk,.drawer').forEach(x=>{if(x!==lastDesk)x.style.opacity='.45';});
  if(lastDesk){lastDesk.style.opacity='1';lastDesk.classList.add('spot');}}
-function hideSheet(){backdrop.classList.remove('open');sheet.classList.remove('open');
+function hideSheet(){sheet.style.transform='';sheet.style.transition='';backdrop.classList.remove('open');sheet.classList.remove('open');
  document.querySelectorAll('#zones .zone').forEach(z=>z.style.opacity='');
  document.querySelectorAll('.desk,.drawer').forEach(x=>x.style.opacity='');
  if(lastDesk)lastDesk.classList.remove('spot');}
 backdrop.onclick=hideSheet;document.getElementById('shClose').onclick=hideSheet;
+/* swipe down to dismiss (iOS feel) */
+let _sy=0,_dy=0,_drag=false;
+sheet.addEventListener('touchstart',e=>{
+ if(sheet.scrollTop>4)return;
+ const sc=e.target.closest('#shOnboard,#shLog,#shBrief');
+ if(sc&&sc.scrollTop>0)return;
+ _drag=true;_sy=e.touches[0].clientY;_dy=0;
+ sheet.style.animation='none';sheet.style.transition='none';},{passive:true});
+sheet.addEventListener('touchmove',e=>{
+ if(!_drag)return;
+ _dy=e.touches[0].clientY-_sy;
+ if(_dy>0){sheet.style.transform='translateY('+_dy+'px)';if(e.cancelable)e.preventDefault();}},{passive:false});
+sheet.addEventListener('touchend',()=>{
+ if(!_drag)return;_drag=false;
+ sheet.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';
+ if(_dy>90){sheet.style.transform='translateY(105%)';setTimeout(hideSheet,180);}
+ else sheet.style.transform='';});
 function render(){
  document.getElementById('updated').textContent='آخر تحديث '+DATA.updated;
  const all=DATA.tools.concat(DATA.projects);
  const on=all.filter(x=>x.ok&&/شغال/.test(x.value)).length;
  const off=all.filter(x=>!x.ok&&!/مستني/.test(x.value)).length;
  const wt=all.filter(x=>/مستني|بيتراجع|قيد/.test(x.value)).length;
- document.getElementById('stats').innerHTML=`<span class="stat"><b>${all.length}</b> موظف</span><span class="stat"><b class="on">${on}</b> شغال</span><span class="stat"><b class="wt">${wt}</b> قيد المراجعة</span><span class="stat"><b class="off">${off}</b> واقف</span>`;
+ const chips=[['','موظف',all.length,''],['on','شغال',on,'on'],['wait','قيد المراجعة',wt,'wt'],['off','واقف',off,'off']];
+ document.getElementById('stats').innerHTML=chips.map(c=>`<button type="button" class="stat${filterSt===c[0]?' act':''}" data-f="${c[0]}"><b class="${c[3]}">${c[2]}</b> ${c[1]}</button>`).join('');
+ document.querySelectorAll('#stats .stat').forEach(b=>b.onclick=()=>{filterSt=(filterSt===b.dataset.f)?'':b.dataset.f;
+  document.querySelectorAll('#stats .stat').forEach(x=>x.classList.toggle('act',x.dataset.f===filterSt));applyFilter();});
+ /* news strip */
+ const nw=document.getElementById('news');
+ if(DATA.news&&DATA.news.length){nw.style.display='block';
+  nw.innerHTML=`<h3>✨ جديد النهارده · ${DATA.news[0].d}</h3><ul>${DATA.news.map(n=>`<li>${n.t}</li>`).join('')}</ul>`;}
+ else nw.style.display='none';
  /* lobby books */
  document.getElementById('books').innerHTML=['#4a75e6','#3a5fc0','#5b85f0','#2f4d9e','#6b7fd6','#8baaf9'].map((c,i)=>`<i style="height:${16+((i*7)%12)}px;background:${c}"></i>`).join('');
  /* motes */
@@ -613,7 +647,7 @@ function render(){
   <div class="rfloor"><div class="cab"></div></div></div>`;
  const cab=az.querySelector('.cab');
  DATA.closed.forEach(it=>{
-  const dr=document.createElement('button');dr.type='button';dr.className='drawer';
+  const dr=document.createElement('button');dr.type='button';dr.className='drawer';dr.dataset.st='arc';
   dr.innerHTML=`<span class="demoji">${it.icon||'🗄️'}</span><span class="dlabel">${it.name}</span><span class="dhand"></span>`;
   dr.onclick=()=>showSheet(it,'c');
   cab.appendChild(dr);});
@@ -623,18 +657,22 @@ function render(){
  document.getElementById('walker').innerHTML=walkerSVG();
  const hl=document.getElementById('hubLink');hl.href=LINKS.hub[0].u;hl.textContent='قائمة الأدوات ←';
  const norm=x=>(x||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
- document.getElementById('q').addEventListener('input',e=>{
-  const t=norm(e.target.value.trim());
+ applyFilter=function(){
+  const t=norm(document.getElementById('q').value.trim());
   let tot=0;
   document.querySelectorAll('#zones .zone').forEach(z=>{
    let vis=0;
    z.querySelectorAll('.desk,.drawer').forEach(el=>{
-    const show=!t||norm(el.dataset.t||el.textContent).includes(t);
+    const okT=!t||norm(el.dataset.t||el.textContent).includes(t);
+    const okS=!filterSt||el.dataset.st===filterSt;
+    const show=okT&&okS;
     el.classList.toggle('dimmed',!show);if(show){vis++;tot++;}});
    const em=z.querySelector('.empty');if(em)em.style.display=vis?'none':'block';});
   const hh=document.getElementById('hits');
-  hh.style.display=t?'block':'none';
-  hh.textContent=t?(tot?tot+' نتيجة':'مفيش نتايج، جرّب اسم تاني'):'';});
+  const lbl={on:'شغال',wait:'قيد المراجعة',off:'واقف'}[filterSt]||'';
+  hh.style.display=(t||filterSt)?'block':'none';
+  hh.textContent=(t||filterSt)?(tot?tot+' نتيجة'+(lbl?' · '+lbl:''):'مفيش نتايج بالفلتر ده، جرّب تاني'):'';};
+ document.getElementById('q').addEventListener('input',applyFilter);
  /* night: desk lamps glow */
  const style=document.createElement('style');
  style.textContent='body.night .desk .zglow{opacity:1}';

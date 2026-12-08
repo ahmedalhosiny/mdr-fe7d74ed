@@ -1,4 +1,4 @@
-const CACHE = 'master-list-v10';
+const CACHE = 'master-list-v11';
 const ASSETS = [
   './',
   './index.html',
