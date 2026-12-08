@@ -209,7 +209,7 @@ codeEl.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
 function dotClass(item){
   if (!item.value) return 'off';
   if (item.ok) return 'on';
-  return /مستني|واقف|متوقف|متسجلناش/.test(item.value) ? (/مستني/.test(item.value) ? 'wait' : 'off') : 'off';
+  return /مستني|قيد|واقف|متوقف|متسجلناش/.test(item.value) ? (/مستني|قيد/.test(item.value) ? 'wait' : 'off') : 'off';
 }
 function desk(item, group){
   const d = document.createElement('button');
@@ -225,7 +225,7 @@ function showSheet(item){
   document.getElementById('shEmoji').textContent = item.icon || '📌';
   document.getElementById('shName').textContent = item.name;
   const st = document.getElementById('shStatus');
-  if (item.value){ st.style.display=''; st.textContent = item.value; st.className = 'sheet-status ' + (item.ok ? 'on' : (/مستني/.test(item.value) ? 'wait' : 'off')); }
+  if (item.value){ st.style.display=''; st.textContent = item.value; st.className = 'sheet-status ' + (item.ok ? 'on' : (/مستني|قيد/.test(item.value) ? 'wait' : 'off')); }
   else st.style.display='none';
   document.getElementById('shDetail').textContent = item.detail;
   backdrop.classList.add('open'); sheet.classList.add('open');

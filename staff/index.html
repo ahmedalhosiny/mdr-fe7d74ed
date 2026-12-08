@@ -358,7 +358,7 @@ const META={
  t8:{r:'مهندس الاستضافة',a:'host',s:'اللينك ثابت'},
  t9:{r:'البائع',a:'shop',s:'أول كتاب لينا معروض'},
  t10:{r:'مسؤول الريلز',a:'social',s:'الريلز شغالة'},
- t11:{r:'مسؤول البايو',a:'social',s:'مستني تأكيد يدوي'},
+ t11:{r:'مسؤول البايو',a:'social',s:'قيد التجهيز'},
  t12:{r:'ساعي البريد',a:'mail',s:'وصلك إيميل'},
  t13:{r:'مسؤول القناة',a:'video',s:'القناة شغالة'},
  t14:{r:'معلق عند الدخول',a:'ai',s:'...💤'},
@@ -367,12 +367,12 @@ const META={
  p1:{r:'المدير العام',a:'toolbox',s:'الشغل ماشي يوميًا'},
  p2:{r:'مسؤول الفريق',a:'team',s:'عروض وطلبات بس'},
  p3:{r:'مراقب الشغل',a:'monitor',s:'جرّبني على موبايلك'},
- p4:{r:'مرشد العملاء',a:'book',s:'بيتراجع دلوقتي'},
+ p4:{r:'مرشد العملاء',a:'book',s:'قيد المراجعة'},
  p5:{r:'صاحب البراند',a:'feather',s:'حروفي على جامرود'},
  p6:{r:'مدرس الإنجليزي',a:'speaker',s:'١٠ دقايق يوميًا'},
  p7:{r:'مدرس العربي',a:'pencil',s:'٣٠ درس للترمين'},
- p8:{r:'صياد العملاء',a:'chart',s:'قائمة جدة الجاهزة'},
- p9:{r:'المنتج',a:'video',s:'مستني تقييمك'},
+ p8:{r:'صياد العملاء',a:'chart',s:'قائمة مرشحي جدة'},
+ p9:{r:'المنتج',a:'video',s:'بيتراجع'},
  p10:{r:'المحاسب',a:'money',s:'متوقف مؤقتًا'},
  p11:{r:'مراقب الأسعار',a:'tv',s:'ضمن الميزانية'},
  p12:{r:'منظم اليوم',a:'check',s:'بتتحدث كل يوم'},
@@ -520,7 +520,7 @@ const ZONES=[
  {cls:'z4',title:'مشاريع مدار والشغل',sub:'العروض والأجل والمكتب',items:()=>DATA.projects.slice(0,4),pre:'p'},
  {cls:'z5',title:'مشاريعنا الخاصة',sub:'ريشة وحكاية والتعليم والمتابعة',items:()=>DATA.projects.slice(4),pre:'p'}
 ];
-function dotClass(it){if(!it.value)return 'off';if(it.ok)return 'on';return /مستني/.test(it.value)?'wait':'off';}
+function dotClass(it){if(!it.value)return 'off';if(it.ok)return 'on';return /مستني|قيد/.test(it.value)?'wait':'off';}
 let seed=0;
 function desk(it,pre){
  seed++;
@@ -568,8 +568,8 @@ function render(){
  const all=DATA.tools.concat(DATA.projects);
  const on=all.filter(x=>x.ok&&/شغال/.test(x.value)).length;
  const off=all.filter(x=>!x.ok&&!/مستني/.test(x.value)).length;
- const wt=all.filter(x=>/مستني|بيتراجع/.test(x.value)).length;
- document.getElementById('stats').innerHTML=`<span class="stat"><b>${all.length}</b> موظف</span><span class="stat"><b class="on">${on}</b> شغال</span><span class="stat"><b class="wt">${wt}</b> مستني/بيتراجع</span><span class="stat"><b class="off">${off}</b> واقف</span>`;
+ const wt=all.filter(x=>/مستني|بيتراجع|قيد/.test(x.value)).length;
+ document.getElementById('stats').innerHTML=`<span class="stat"><b>${all.length}</b> موظف</span><span class="stat"><b class="on">${on}</b> شغال</span><span class="stat"><b class="wt">${wt}</b> قيد المراجعة</span><span class="stat"><b class="off">${off}</b> واقف</span>`;
  /* lobby books */
  document.getElementById('books').innerHTML=['#4a75e6','#3a5fc0','#5b85f0','#2f4d9e','#6b7fd6','#8baaf9'].map((c,i)=>`<i style="height:${16+((i*7)%12)}px;background:${c}"></i>`).join('');
  /* motes */
