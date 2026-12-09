@@ -17,26 +17,29 @@ function idb(){return new Promise(function(res,rej){var r=indexedDB.open(DBN,1);
 function get(k){return idb().then(function(d){return new Promise(function(res){var q=d.transaction(ST).objectStore(ST).get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){res(undefined)}})}).catch(function(){return undefined})}
 function put(k,v){return idb().then(function(d){return new Promise(function(res){var t=d.transaction(ST,"readwrite");t.objectStore(ST).put(v,k);t.oncomplete=function(){res(true)};t.onerror=function(){res(false)}})}).catch(function(){return false})}
 function $(i){return document.getElementById(i)}
-function show(html){html=html.replace(/href="icon\.png"/g,'href="madar-180.png"').replace('apple-mobile-web-app-title" content="مدار للعدد والأدوات"','apple-mobile-web-app-title" content="مدار"').replace(/name="theme-color" content="#[0-9a-f]{6}"/i,'name="theme-color" content="#0b0f1d"');if(html.indexOf("status-bar-style")<0)html=html.replace(/<head>/i,'<head><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="mobile-web-app-capable" content="yes">');if(html.indexOf('rel="manifest"')<0)html=html.replace(/<head>/i,'<head><link rel="manifest" href="manifest.webmanifest">');document.open();document.write(html);document.close()}
+function show(html,ver){if(ver)html=html.replace(/<head>/i,'<head><script>window.__VER='+JSON.stringify(ver)+';</'+'script>');html=html.replace(/href="icon\.png"/g,'href="madar-180.png"').replace('apple-mobile-web-app-title" content="مدار للعدد والأدوات"','apple-mobile-web-app-title" content="مدار"').replace(/name="theme-color" content="#[0-9a-f]{6}"/i,'name="theme-color" content="#0b0f1d"');if(html.indexOf("status-bar-style")<0)html=html.replace(/<head>/i,'<head><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="mobile-web-app-capable" content="yes">');if(html.indexOf('rel="manifest"')<0)html=html.replace(/<head>/i,'<head><link rel="manifest" href="manifest.webmanifest">');document.open();document.write(html);document.close()}
 try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
 async function dec(buf,key){var u=new Uint8Array(buf);var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(16,28)},key,u.slice(28));return new TextDecoder().decode(pt)}
 async function fetchEnc(v){var r=await fetch("app.enc?v="+encodeURIComponent(v));if(!r.ok)throw new Error("net");return r.arrayBuffer()}
+async function sha(buf){var h=await crypto.subtle.digest("SHA-256",buf),u=new Uint8Array(h),o="";for(var i=0;i<u.length;i++)o+=("0"+u[i].toString(16)).slice(-2);return o}
+async function fetchOk(rv){var buf=await fetchEnc(rv);if((await sha(buf)).slice(0,16)===rv.slice(0,16))return buf;buf=await fetchEnc(rv+"."+Date.now());if((await sha(buf)).slice(0,16)===rv.slice(0,16))return buf;throw new Error("stale")}
 async function start(){
-  var key=await get("key"),html=await get("html"),sver=await get("ver"),rv=null,buf=null;
+  var key=await get("key"),html=await get("html"),sver=await get("ver"),verok=await get("verok"),rv=null,buf=null;
   try{var r0=await fetch("ver.json?"+Date.now(),{cache:"no-store"});if(r0.ok)rv=(await r0.text()).trim()}catch(e){}
-  if(key&&html&&rv&&rv===sver)return show(html);
+  if(key&&html&&rv&&rv===sver&&verok)return show(html,rv);
+  if(key&&html&&rv&&rv===sver){try{buf=await fetchOk(rv);$("m").textContent="جاري فتح التطبيق...";var h0=await dec(buf,key);await put("html",h0);await put("ver",rv);await put("verok","1");return show(h0,rv)}catch(e){return show(html,rv)}}
   if(key&&rv){$("m").textContent="جاري تحميل التحديث...";
-    try{buf=await fetchEnc(rv);$("m").textContent="جاري فتح التطبيق...";var h=await dec(buf,key);await put("html",h);await put("ver",rv);return show(h)}catch(e){await put("key",null);await put("html",null);await put("ver",null);key=null;html=null}}
-  if(key&&html)return show(html);
+    try{buf=await fetchOk(rv);$("m").textContent="جاري فتح التطبيق...";var h=await dec(buf,key);await put("html",h);await put("ver",rv);await put("verok","1");return show(h,rv)}catch(e){if(html)return show(html,sver);await put("key",null);await put("html",null);await put("ver",null);await put("verok",null);key=null;html=null}}
+  if(key&&html)return show(html,sver);
   if(!rv){$("m").textContent="مفيش اتصال. افتح التطبيق مرة وانت على الإنترنت.";return}
   $("m").textContent="اكتب كود الفتح (مرة واحدة بس على التليفون ده)";$("f").style.display="block";$("p").focus();
   $("f").onsubmit=async function(ev){ev.preventDefault();$("e").textContent="";var pw=$("p").value.trim().toLowerCase().replace(/[\s-]/g,"");if(!pw)return;
-    try{$("m").textContent="جاري التحميل...";if(!buf)buf=await fetchEnc(rv);
+    try{$("m").textContent="جاري التحميل...";if(!buf)buf=await fetchOk(rv);
       $("m").textContent="جاري التحقق من الكود، ممكن ياخد ثواني أول مرة...";
       var u=new Uint8Array(buf);var km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
       var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u.slice(0,16),iterations:600000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
       $("m").textContent="جاري فتح التطبيق...";
-      var h=await dec(buf,k);await put("key",k);await put("html",h);await put("ver",rv);show(h)}catch(e){$("m").textContent="اكتب كود الفتح (مرة واحدة بس على التليفون ده)";$("e").textContent="الكود غلط أو الشبكة فصلت. جرب تاني."}};
+      var h=await dec(buf,k);await put("key",k);await put("html",h);await put("ver",rv);await put("verok","1");show(h,rv)}catch(e){$("m").textContent="اكتب كود الفتح (مرة واحدة بس على التليفون ده)";$("e").textContent="الكود غلط أو الشبكة فصلت. جرب تاني."}};
 }
 start();
 })();
