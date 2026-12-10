@@ -633,7 +633,8 @@ function render(){
   const unseen=DATA.news.filter(n=>!seen.includes(n.t)).length;
   const badge=(seen.length&&unseen)?` <span class="newbadge">${unseen===1?'خبر واحد جديد':unseen+' أخبار جديدة'} من زيارتك الأخيرة</span>`:'';
   nw.style.display='block';
-  nw.innerHTML=`<h3>✨ جديد النهارده · ${DATA.news[0].d}${badge}</h3><ul>${DATA.news.map(n=>`<li>${n.t}</li>`).join('')}</ul>`;
+  const latest=DATA.news[DATA.news.length-1];
+  nw.innerHTML=`<h3>✨ آخر الأخبار · ${latest.d}${badge}</h3><ul>${[...DATA.news].reverse().map(n=>`<li>${n.t}</li>`).join('')}</ul>`;
   try{localStorage.setItem(SK,JSON.stringify(DATA.news.map(n=>n.t)));}catch(e){}}
  else nw.style.display='none';
  /* lobby books */

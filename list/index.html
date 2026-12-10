@@ -45,6 +45,13 @@ h1{font-size:28px; line-height:1.2; font-weight:800; background:linear-gradient(
 .intro{color:var(--mut); font-size:13.5px; margin-top:8px}
 .search{width:100%; margin-top:12px; padding:13px 16px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:16px; font-family:inherit; outline:none; transition:border-color .2s ease, box-shadow .2s ease}
 .search::placeholder{color:var(--mut)}
+.news{margin-top:12px; background:linear-gradient(180deg,#1a2136,#12172a); border:1px solid var(--line); border-radius:16px; padding:11px 14px; display:none}
+.news h3{font-size:12.5px; font-weight:800; color:var(--wait); margin-bottom:5px}
+.news ul{list-style:none}
+.news li{font-size:12px; color:var(--mut); line-height:1.75; padding-inline-start:15px; position:relative}
+.news li::before{content:"\2726"; position:absolute; inset-inline-start:0; top:3px; color:var(--blue2); font-size:9px}
+.newbadge{display:inline-block; margin-inline-start:8px; background:#4a75e622; color:var(--blue2); border:1px solid #4a75e655; border-radius:999px; padding:1px 10px; font-size:10.5px; font-weight:800; animation:nbpulse 2.4s infinite}
+@keyframes nbpulse{0%,100%{box-shadow:0 0 0 0 #4a75e655} 50%{box-shadow:0 0 0 5px #4a75e600}}
 
 .zone{margin-top:26px}
 .zone-head{display:flex; align-items:center; gap:10px; margin-bottom:12px}
@@ -143,6 +150,7 @@ a.btn:active,.sheet-close:active,#lock button:active{transform:scale(.97);opacit
     <div class="date" id="updated"></div>
     <p class="intro">كل أداة ومشروع قاعد على مكتبه. دوس على أي مكتب تشوف تفاصيله. المكتب بيتحدث يوميًا.</p>
     <input class="search" id="q" type="search" placeholder="دوّر على أداة أو مشروع...">
+    <div class="news" id="news"></div>
   </div>
 
   <div class="zone">
@@ -266,6 +274,18 @@ function fill(id, items){
 }
 function render(){
   document.getElementById('updated').textContent = 'آخر تحديث ' + DATA.updated;
+  /* news strip + unseen-since-last-visit badge */
+  const nw=document.getElementById('news');
+  if(DATA.news&&DATA.news.length){
+   const SK=KEY+'_seen_news';
+   let seen=[];try{seen=JSON.parse(localStorage.getItem(SK)||'[]');}catch(e){}
+   const unseen=DATA.news.filter(n=>!seen.includes(n.t)).length;
+   const badge=(seen.length&&unseen)?` <span class="newbadge">${unseen===1?'خبر واحد جديد':unseen+' أخبار جديدة'} من زيارتك الأخيرة</span>`:'';
+   const latest=DATA.news[DATA.news.length-1];
+   nw.style.display='block';
+   nw.innerHTML=`<h3>✨ آخر الأخبار · ${latest.d}${badge}</h3><ul>${[...DATA.news].reverse().map(n=>`<li>${n.t}</li>`).join('')}</ul>`;
+   try{localStorage.setItem(SK,JSON.stringify(DATA.news.map(n=>n.t)));}catch(e){}}
+  else nw.style.display='none';
   document.getElementById('toolsCount').textContent = DATA.tools.length + ' أداة';
   document.getElementById('projectsCount').textContent = DATA.projects.length + ' مشروع';
   fill('tools', DATA.tools);
