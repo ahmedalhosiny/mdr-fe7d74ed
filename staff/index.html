@@ -358,7 +358,7 @@ a.btn{display:block; text-align:center; background:linear-gradient(120deg,var(--
   <button class="sheet-close" id="shClose" type="button">قفل</button>
 </div>
 
-<script src="data.js?v=11"></script>
+<script src="data.js?v=12"></script>
 <script>
 const SALT='staff-office-ahmed-v1', KEY='st-code-hash';
 async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+':'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
